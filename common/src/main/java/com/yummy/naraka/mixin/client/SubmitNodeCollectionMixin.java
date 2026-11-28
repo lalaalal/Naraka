@@ -2,8 +2,8 @@ package com.yummy.naraka.mixin.client;
 
 import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.yummy.naraka.client.NarakaRenderTypes;
-import com.yummy.naraka.client.renderer.RyoikiMaskExtension;
+import com.yummy.naraka.client.init.FeatureRenderPhaseRegistry;
+import com.yummy.naraka.client.renderer.FeatureRenderPhaseExtension;
 import net.minecraft.client.renderer.SubmitNodeCollection;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.feature.CustomFeatureRenderer;
@@ -11,47 +11,48 @@ import net.minecraft.client.renderer.feature.phase.FeatureRenderPhase;
 import net.minecraft.client.renderer.feature.phase.SimpleFeatureRenderPhase;
 import net.minecraft.client.renderer.feature.phase.TranslucentFeatureRenderPhase;
 import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.resources.Identifier;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import java.util.*;
 
 @Mixin(SubmitNodeCollection.class)
-public abstract class SubmitNodeCollectionMixin implements RyoikiMaskExtension<SimpleFeatureRenderPhase> {
+public abstract class SubmitNodeCollectionMixin implements FeatureRenderPhaseExtension {
     @Shadow
     @Mutable
     @Final
     private List<FeatureRenderPhase<?>> allPhases;
 
     @Unique
-    private final SimpleFeatureRenderPhase naraka$ryoikiMask = new SimpleFeatureRenderPhase();
+    private final Map<Identifier, SimpleFeatureRenderPhase> naraka$phases = new HashMap<>();
 
     @Inject(method = "<init>", at = @At("RETURN"))
     private void includeRyoikiMask(boolean useImprovedTransparency, TranslucentFeatureRenderPhase seeThrough, CallbackInfo ci) {
         List<FeatureRenderPhase<?>> extended = new ArrayList<>(allPhases);
-        extended.add(naraka$ryoikiMask);
+        Set<Identifier> narakaPhases = FeatureRenderPhaseRegistry.keys();
+        for (Identifier id : narakaPhases) {
+            SimpleFeatureRenderPhase phase = new SimpleFeatureRenderPhase();
+            naraka$phases.put(id, phase);
+            extended.add(phase);
+        }
         allPhases = Collections.unmodifiableList(extended);
     }
 
     @Override
-    public SimpleFeatureRenderPhase naraka$getRyoikiMask() {
-        return naraka$ryoikiMask;
-    }
-
-    @Override
-    public void naraka$setRyoikiMask(SimpleFeatureRenderPhase ryoikiMask) {
-        throw new UnsupportedOperationException();
+    public SimpleFeatureRenderPhase naraka$getPhase(Identifier id) {
+        return naraka$phases.get(id);
     }
 
     @Inject(method = "submitCustomGeometry", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/rendertype/RenderType;isOutline()Z"), cancellable = true)
     private void checkRyoikiMask(PoseStack poseStack, RenderType renderType, SubmitNodeCollector.CustomGeometryRenderer customGeometryRenderer, CallbackInfo ci, @Local(name = "submit") CustomFeatureRenderer.Submit submit) {
-        if (renderType == NarakaRenderTypes.ryoikiMask()) {
-            naraka$ryoikiMask.submit(submit);
+        Optional<Identifier> result = FeatureRenderPhaseRegistry.test(renderType);
+        result.ifPresent(id -> {
+            naraka$getPhase(id)
+                    .submit(submit);
             ci.cancel();
-        }
+        });
     }
 }
