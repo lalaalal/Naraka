@@ -2,8 +2,7 @@ package com.yummy.naraka.mixin.client;
 
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.resource.ResourceHandle;
-import com.yummy.naraka.client.renderer.PostChainTargetBundle;
-import com.yummy.naraka.client.renderer.RyoikiMaskExtension;
+import com.yummy.naraka.client.init.LevelRenderTargetBundleRegistry;
 import net.minecraft.client.renderer.LevelTargetBundle;
 import net.minecraft.resources.Identifier;
 import org.spongepowered.asm.mixin.*;
@@ -12,55 +11,58 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import java.util.Collections;
-import java.util.HashSet;
-import java.util.Set;
+import java.util.*;
 
 @Mixin(LevelTargetBundle.class)
-public abstract class LevelTargetBundleMixin implements RyoikiMaskExtension<ResourceHandle<RenderTarget>> {
+public abstract class LevelTargetBundleMixin {
     @Shadow
     @Final
     @Mutable
     public static Set<Identifier> MAIN_TARGETS;
 
+    @Shadow
+    @Final
+    @Mutable
+    public static Set<Identifier> OUTLINE_TARGETS;
+
     @Unique
-    private ResourceHandle<RenderTarget> naraka$ryoikiMask = ResourceHandle.invalid();
+    private final Map<Identifier, ResourceHandle<RenderTarget>> naraka$handles = new HashMap<>();
 
-    @Override
-    public ResourceHandle<RenderTarget> naraka$getRyoikiMask() {
-        return naraka$ryoikiMask;
+    @Inject(method = "<clinit>", at = @At("RETURN"))
+    private static void expandTargets(CallbackInfo ci) {
+        Set<Identifier> expandedMainTargets = new HashSet<>(MAIN_TARGETS);
+        expandedMainTargets.addAll(LevelRenderTargetBundleRegistry.get());
+        MAIN_TARGETS = Collections.unmodifiableSet(expandedMainTargets);
+
+        Set<Identifier> expandedOutlineTargets = new HashSet<>(OUTLINE_TARGETS);
+        expandedOutlineTargets.addAll(LevelRenderTargetBundleRegistry.get());
+        OUTLINE_TARGETS = Collections.unmodifiableSet(expandedOutlineTargets);
     }
 
-    @Override
-    public void naraka$setRyoikiMask(ResourceHandle<RenderTarget> ryoikiMask) {
-        this.naraka$ryoikiMask = ryoikiMask;
-    }
-
-    @Inject(method = "<clinit>", at = @At("TAIL"))
-    private static void addRyoikiMask(CallbackInfo ci) {
-        Set<Identifier> expanded = new HashSet<>(MAIN_TARGETS);
-        expanded.add(PostChainTargetBundle.RYOIKI_MASK);
-        MAIN_TARGETS = Collections.unmodifiableSet(expanded);
+    @Inject(method = "<init>", at = @At("RETURN"))
+    private void initializeTargets(CallbackInfo ci) {
+        for (Identifier id : LevelRenderTargetBundleRegistry.get())
+            naraka$handles.put(id, ResourceHandle.invalid());
     }
 
     @Inject(method = "get", at = @At("HEAD"), cancellable = true)
-    private void getRyoikiMask(Identifier id, CallbackInfoReturnable<ResourceHandle<RenderTarget>> cir) {
-        if (id.equals(PostChainTargetBundle.RYOIKI_MASK)) {
+    private void getCustomHandle(Identifier id, CallbackInfoReturnable<ResourceHandle<RenderTarget>> cir) {
+        if (naraka$handles.containsKey(id)) {
             cir.cancel();
-            cir.setReturnValue(naraka$ryoikiMask);
+            cir.setReturnValue(naraka$handles.get(id));
         }
     }
 
     @Inject(method = "replace", at = @At("HEAD"), cancellable = true)
-    private void replaceRyoikiMask(Identifier id, ResourceHandle<RenderTarget> handle, CallbackInfo ci) {
-        if (id.equals(PostChainTargetBundle.RYOIKI_MASK)) {
+    private void replaceHandle(Identifier id, ResourceHandle<RenderTarget> handle, CallbackInfo ci) {
+        if (naraka$handles.containsKey(id)) {
             ci.cancel();
-            this.naraka$ryoikiMask = handle;
+            naraka$handles.put(id, handle);
         }
     }
 
     @Inject(method = "clear", at = @At("RETURN"))
-    private void clearRyoikiMask(CallbackInfo ci) {
-        this.naraka$ryoikiMask = ResourceHandle.invalid();
+    private void clearHandles(CallbackInfo ci) {
+        naraka$handles.replaceAll((_, _) -> ResourceHandle.invalid());
     }
 }

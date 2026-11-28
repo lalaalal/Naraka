@@ -7,7 +7,7 @@ import com.mojang.renderpearl.api.commands.RenderPassDescriptor;
 import com.mojang.renderpearl.api.textures.FilterMode;
 import com.mojang.renderpearl.api.textures.GpuSampler;
 import com.yummy.naraka.client.NarakaRenderPipelines;
-import com.yummy.naraka.client.renderer.RyoikiMaskExtension;
+import com.yummy.naraka.client.renderer.RenderTargetsAccess;
 import com.yummy.naraka.client.renderer.uniform.UniformLayoutRegistry;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
@@ -49,18 +49,17 @@ public abstract class GameRendererMixin {
         naraka$uniformLayoutRegistry.close();
     }
 
-    @SuppressWarnings("unchecked")
     @Inject(method = "integrate3DHudDepth", at = @At("RETURN"))
     private void clearHandMask(CallbackInfo ci) {
-        RenderTarget ryoikiRenderTarget = ((RyoikiMaskExtension<RenderTarget>) minecraft.levelRenderer).naraka$getRyoikiMask();
+        RenderTarget ryoikiRenderTarget = RenderTargetsAccess.naraka$get().ryoikiMask;
         if (ryoikiRenderTarget.getColorTextureView() == null)
             return;
-        RenderPassDescriptor integrateDepthDescriptor = RenderPassDescriptor.builder(() -> "Clear hand from ryoiki mask")
+        RenderPassDescriptor renderPassDescriptor = RenderPassDescriptor.builder(() -> "Clear hand from ryoiki mask")
                 .withColorAttachment(ryoikiRenderTarget.getColorTextureView())
                 .build();
         GpuSampler nearestSampler = RenderSystem.getSamplerCache().getClampToEdge(FilterMode.NEAREST);
 
-        try (RenderPass renderPass = RenderSystem.getDevice().createCommandEncoder().createRenderPass(integrateDepthDescriptor)) {
+        try (RenderPass renderPass = RenderSystem.getDevice().createCommandEncoder().createRenderPass(renderPassDescriptor)) {
             renderPass.setUniform("InSampler", this.hud3DTarget.getDepthTextureView(), nearestSampler);
             renderPass.setPipeline(RenderSystem.getCompiledPipeline(NarakaRenderPipelines.CLEAR_HAND_MASK));
             renderPass.draw(3, 1, 0, 0);
