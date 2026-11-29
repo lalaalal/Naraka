@@ -91,7 +91,7 @@ public final class NarakaRenderPipelines {
                     .withLocation(NarakaMod.identifier("pipeline/bloom_mask"))
                     .withVertexBinding(0, DefaultVertexFormat.POSITION_COLOR)
                     .withPrimitiveTopology(PrimitiveTopology.QUADS)
-                    .withColorTargetState(ColorTargetState.DEFAULT)
+                    .withColorTargetState(new ColorTargetState(Optional.of(BlendFunction.TRANSLUCENT), GpuFormat.RGBA8_UNORM, ColorTargetState.WRITE_ALL))
                     .withDepthStencilState(DepthStencilState.DEFAULT)
                     .build()
     );
@@ -105,7 +105,6 @@ public final class NarakaRenderPipelines {
                     .withLocation(NarakaMod.identifier("pipeline/bloom_composite"))
                     .withPrimitiveTopology(PrimitiveTopology.TRIANGLES)
                     .withColorTargetState(new ColorTargetState(Optional.of(BlendFunction.ADDITIVE), GpuFormat.RGBA8_UNORM, ColorTargetState.WRITE_ALL))
-                    .withDepthStencilState(DepthStencilState.DEFAULT)
                     .build()
     );
 

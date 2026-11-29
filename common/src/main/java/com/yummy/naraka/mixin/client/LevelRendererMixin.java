@@ -155,7 +155,7 @@ public abstract class LevelRendererMixin implements RenderTargetsAccess, KawaseB
         Objects.requireNonNull(mainTarget.getColorTextureView());
         try (RenderPass renderPass = RenderSystem.getDevice()
                 .createCommandEncoder()
-                .createRenderPass(() -> "Bloom Composite", mainTarget.getColorTextureView(), Optional.empty(), mainTarget.getDepthTextureView(), OptionalDouble.empty())
+                .createRenderPass(() -> "Bloom Composite", mainTarget.getColorTextureView(), Optional.empty(), null, OptionalDouble.empty())
         ) {
             renderPass.setUniform("MaskSampler", naraka$renderTargets.bloomMask.getColorTextureView(), sampler);
             renderPass.setUniform("BloomSampler", naraka$renderTargets.kawase[0].getColorTextureView(), sampler);

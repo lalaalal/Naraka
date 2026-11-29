@@ -11,7 +11,7 @@ layout (location = 0) out vec4 fragColor;
 void main() {
     vec4 core = texture(MaskSampler, texCoord);
     vec3 bloom = texture(BloomSampler, texCoord).rgb;
-    bloom = pow(max(bloom, vec3(0.0)), vec3(1.6)) * 3;
+    bloom = pow(max(bloom, vec3(0.0)), vec3(1.6)) * 5;
 
     vec3 glow = (core.rgb * core.a) + bloom;
 

@@ -45,7 +45,7 @@ public abstract class GameRendererMixin {
             naraka$uniformLayoutRegistry.extract(avatarRenderState.ageInTicks, gameRenderState.requestedPostEffects);
     }
 
-    @Inject(method = "renderLevel", at = @At("RETURN"))
+    @Inject(method = "render3dHud", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/GameRenderer;renderItemInHand(Lnet/minecraft/client/renderer/state/level/CameraRenderState;Lnet/minecraft/client/renderer/state/level/PlayerRenderState;Lcom/mojang/renderpearl/api/textures/GpuTextureView;)V"))
     private void executeKawaseBloom(CallbackInfo ci) {
         KawaseBloomExecutor.naraka$cast(Minecraft.getInstance().levelRenderer)
                 .naraka$tryExecuteKawase(mainRenderTarget);
