@@ -67,7 +67,6 @@ public final class NarakaModClient {
         AnimationMapper.initialize();
 
         initializer.runAfterRegistryLoaded(NarakaModClient::onRegistryLoaded);
-        initializer.runAfterRegistryLoaded(NarakaConfig::checkIris);
     }
 
     private static void registerSpecialRenderers() {
