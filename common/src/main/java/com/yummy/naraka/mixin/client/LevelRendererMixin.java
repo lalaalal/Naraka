@@ -15,10 +15,7 @@ import com.yummy.naraka.client.NarakaClientContext;
 import com.yummy.naraka.client.NarakaRenderPipelines;
 import com.yummy.naraka.client.init.DimensionSkyRendererRegistry;
 import com.yummy.naraka.client.init.LevelRenderTargetBundleRegistry;
-import com.yummy.naraka.client.renderer.DimensionTypeProvider;
-import com.yummy.naraka.client.renderer.HerobrineSkyRenderHelper;
-import com.yummy.naraka.client.renderer.NarakaRenderTargets;
-import com.yummy.naraka.client.renderer.RenderTargetsAccess;
+import com.yummy.naraka.client.renderer.*;
 import com.yummy.naraka.client.renderer.feature.NarakaPreparedFrameExtension;
 import com.yummy.naraka.config.NarakaConfig;
 import net.minecraft.client.Minecraft;
@@ -51,7 +48,7 @@ import java.util.Optional;
 import java.util.OptionalDouble;
 
 @Mixin(LevelRenderer.class)
-public abstract class LevelRendererMixin implements RenderTargetsAccess {
+public abstract class LevelRendererMixin implements RenderTargetsAccess, KawaseBloomExecutor {
     @Shadow
     private SkyRenderer skyRenderer;
 
@@ -86,7 +83,7 @@ public abstract class LevelRendererMixin implements RenderTargetsAccess {
     private void importNarakaRenderTargets(GraphicsResourceAllocator resourceAllocator, boolean renderOutline, CameraRenderState cameraState, GpuBufferSlice terrainFog, Vector4f fogColor, boolean shouldRenderSky, boolean consistentDepthRequired, CallbackInfo ci, @Local(name = "frame") FrameGraphBuilder frame, @Local(name = "featureFrame") FeatureRenderDispatcher.PreparedFrame featureFrame) {
         for (Identifier id : LevelRenderTargetBundleRegistry.keys())
             targets.replace(id, frame.importExternal(id.getPath(), LevelRenderTargetBundleRegistry.resolve(id, naraka$renderTargets)));
-        naraka$currentFrameRendersBloom = NarakaPreparedFrameExtension.cast(featureFrame).naraka$hasAnyBloom();
+        naraka$currentFrameRendersBloom = NarakaPreparedFrameExtension.naraka$cast(featureFrame).naraka$hasAnyBloom();
     }
 
     @Inject(method = "lambda$render$0", at = @At("RETURN"))
@@ -105,13 +102,18 @@ public abstract class LevelRendererMixin implements RenderTargetsAccess {
         }
     }
 
+    /**
+     * {@link KawaseBloomExecutor#naraka$tryExecuteKawase(RenderTarget)} must be called after {@link GameRenderer#renderLevel()}
+     * for iris, vitrial...
+     */
     @Inject(method = "lambda$addMainPass$0", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/LevelRenderer;executeOutline(Lnet/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame;)V"))
     private void executeNarakaRenderPass(GpuBufferSlice terrainFog, boolean useImprovedTransparency, ChunkSectionsToRender chunkSectionsToRender, FeatureRenderDispatcher.PreparedFrame featureFrame, boolean hasAlwaysOnTopGizmos, boolean consistentDepthRequired, CallbackInfo ci) {
         NarakaPreparedFrameExtension narakaPreparedFrameExtension = (NarakaPreparedFrameExtension) featureFrame;
         RenderTarget mainTarget = this.targets.main.get();
         naraka$executeRyoikiMask(narakaPreparedFrameExtension, mainTarget);
-        if (naraka$currentFrameRendersBloom)
-            naraka$executeBloom(narakaPreparedFrameExtension, mainTarget);
+        if (naraka$currentFrameRendersBloom) {
+            naraka$executeBloomMask(narakaPreparedFrameExtension, mainTarget);
+        }
     }
 
     @Unique
@@ -127,7 +129,7 @@ public abstract class LevelRendererMixin implements RenderTargetsAccess {
     }
 
     @Unique
-    private void naraka$executeBloom(NarakaPreparedFrameExtension narakaPreparedFrameExtension, RenderTarget mainTarget) {
+    private void naraka$executeBloomMask(NarakaPreparedFrameExtension narakaPreparedFrameExtension, RenderTarget mainTarget) {
         Objects.requireNonNull(naraka$renderTargets.bloomMask.getColorTextureView());
         try (RenderPass renderPass = RenderSystem.getDevice()
                 .createCommandEncoder()
@@ -136,6 +138,12 @@ public abstract class LevelRendererMixin implements RenderTargetsAccess {
             RenderSystem.bindDefaultUniforms(renderPass);
             narakaPreparedFrameExtension.naraka$executeBloomMask(renderPass);
         }
+    }
+
+    @Override
+    public void naraka$tryExecuteKawase(RenderTarget mainTarget) {
+        if (!naraka$currentFrameRendersBloom)
+            return;
 
         naraka$drawKawase("Kawase Up", naraka$renderTargets.bloomMask, naraka$renderTargets.kawase[1], NarakaRenderPipelines.KAWASE_UP);
         for (int index = 1; index < naraka$renderTargets.kawase.length - 1; index++)

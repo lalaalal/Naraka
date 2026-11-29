@@ -6,7 +6,7 @@ import net.minecraft.client.renderer.feature.FeatureRenderDispatcher;
 import net.minecraft.resources.Identifier;
 
 public interface NarakaPreparedFrameExtension {
-    static NarakaPreparedFrameExtension cast(FeatureRenderDispatcher.PreparedFrame frame) {
+    static NarakaPreparedFrameExtension naraka$cast(FeatureRenderDispatcher.PreparedFrame frame) {
         return (NarakaPreparedFrameExtension) frame;
     }
 

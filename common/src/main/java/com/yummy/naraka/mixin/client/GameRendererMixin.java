@@ -7,6 +7,7 @@ import com.mojang.renderpearl.api.commands.RenderPassDescriptor;
 import com.mojang.renderpearl.api.textures.FilterMode;
 import com.mojang.renderpearl.api.textures.GpuSampler;
 import com.yummy.naraka.client.NarakaRenderPipelines;
+import com.yummy.naraka.client.renderer.KawaseBloomExecutor;
 import com.yummy.naraka.client.renderer.RenderTargetsAccess;
 import com.yummy.naraka.client.renderer.uniform.UniformLayoutRegistry;
 import net.minecraft.client.DeltaTracker;
@@ -22,7 +23,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(GameRenderer.class)
+@Mixin(value = GameRenderer.class, priority = 1500)
 public abstract class GameRendererMixin {
     @Shadow
     @Final
@@ -30,10 +31,10 @@ public abstract class GameRendererMixin {
 
     @Shadow
     @Final
-    private Minecraft minecraft;
+    private RenderTarget hud3DTarget;
     @Shadow
     @Final
-    private RenderTarget hud3DTarget;
+    private RenderTarget mainRenderTarget;
     @Unique
     private final UniformLayoutRegistry naraka$uniformLayoutRegistry = new UniformLayoutRegistry();
 
@@ -42,6 +43,12 @@ public abstract class GameRendererMixin {
         AvatarRenderState avatarRenderState = gameRenderState.levelRenderState.playerRenderState.avatarRenderState;
         if (avatarRenderState != null)
             naraka$uniformLayoutRegistry.extract(avatarRenderState.ageInTicks, gameRenderState.requestedPostEffects);
+    }
+
+    @Inject(method = "renderLevel", at = @At("RETURN"))
+    private void executeKawaseBloom(CallbackInfo ci) {
+        KawaseBloomExecutor.naraka$cast(Minecraft.getInstance().levelRenderer)
+                .naraka$tryExecuteKawase(mainRenderTarget);
     }
 
     @Inject(method = "close", at = @At("RETURN"))
