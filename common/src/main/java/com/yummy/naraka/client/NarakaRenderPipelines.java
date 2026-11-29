@@ -35,7 +35,7 @@ public final class NarakaRenderPipelines {
             .withBindGroupLayout(BindGroupLayouts.PROJECTION)
             .withBindGroupLayout(BindGroupLayouts.DYNAMIC_TRANSFORMS)
             .withVertexShader("core/position_color")
-            .withFragmentShader(NarakaMod.identifier("core/ryoiki_mask"))
+            .withFragmentShader("core/position_color")
             .withVertexBinding(0, DefaultVertexFormat.POSITION_COLOR)
             .withPrimitiveTopology(PrimitiveTopology.QUADS)
             .withLocation(NarakaMod.identifier("pipeline/ryoiki_mask"))
@@ -87,7 +87,7 @@ public final class NarakaRenderPipelines {
                     .withBindGroupLayout(BindGroupLayouts.PROJECTION)
                     .withBindGroupLayout(BindGroupLayouts.DYNAMIC_TRANSFORMS)
                     .withVertexShader("core/position_color")
-                    .withFragmentShader(NarakaMod.identifier("core/bloom_mask"))
+                    .withFragmentShader("core/position_color")
                     .withLocation(NarakaMod.identifier("pipeline/bloom_mask"))
                     .withVertexBinding(0, DefaultVertexFormat.POSITION_COLOR)
                     .withPrimitiveTopology(PrimitiveTopology.QUADS)
@@ -105,6 +105,7 @@ public final class NarakaRenderPipelines {
                     .withLocation(NarakaMod.identifier("pipeline/bloom_composite"))
                     .withPrimitiveTopology(PrimitiveTopology.TRIANGLES)
                     .withColorTargetState(new ColorTargetState(Optional.of(BlendFunction.ADDITIVE), GpuFormat.RGBA8_UNORM, ColorTargetState.WRITE_ALL))
+                    .withDepthStencilState(DepthStencilState.DEFAULT)
                     .build()
     );
 
