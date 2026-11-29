@@ -138,6 +138,12 @@ public abstract class LevelRendererMixin implements RenderTargetsAccess, KawaseB
             RenderSystem.bindDefaultUniforms(renderPass);
             narakaPreparedFrameExtension.naraka$executeBloomMask(renderPass);
         }
+
+        naraka$drawKawase("Bloom Mask", naraka$renderTargets.bloomMask, naraka$renderTargets.kawase[1], NarakaRenderPipelines.KAWASE_UP);
+        for (int index = 1; index < naraka$renderTargets.kawase.length - 1; index++)
+            naraka$drawKawase("Kawase Down", naraka$renderTargets.kawase[index], naraka$renderTargets.kawase[index + 1], NarakaRenderPipelines.KAWASE_DOWN);
+        for (int index = naraka$renderTargets.kawase.length - 1; index > 0; index--)
+            naraka$drawKawase("Kawase Up", naraka$renderTargets.kawase[index], naraka$renderTargets.kawase[index - 1], NarakaRenderPipelines.KAWASE_UP);
     }
 
     @Override
@@ -145,12 +151,17 @@ public abstract class LevelRendererMixin implements RenderTargetsAccess, KawaseB
         if (!naraka$currentFrameRendersBloom)
             return;
 
-        naraka$drawKawase("Bloom Mask", naraka$renderTargets.bloomMask, naraka$renderTargets.kawase[1], NarakaRenderPipelines.KAWASE_UP);
-        for (int index = 1; index < naraka$renderTargets.kawase.length - 1; index++)
-            naraka$drawKawase("Kawase Down", naraka$renderTargets.kawase[index], naraka$renderTargets.kawase[index + 1], NarakaRenderPipelines.KAWASE_DOWN);
-        for (int index = naraka$renderTargets.kawase.length - 1; index > 0; index--)
-            naraka$drawKawase("Kawase Up", naraka$renderTargets.kawase[index], naraka$renderTargets.kawase[index - 1], NarakaRenderPipelines.KAWASE_UP);
-        naraka$drawBloomComposite(mainTarget);
+        GpuSampler sampler = RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR);
+        Objects.requireNonNull(mainTarget.getColorTextureView());
+        try (RenderPass renderPass = RenderSystem.getDevice()
+                .createCommandEncoder()
+                .createRenderPass(() -> "Bloom Composite", mainTarget.getColorTextureView(), Optional.empty(), mainTarget.getDepthTextureView(), OptionalDouble.empty())
+        ) {
+            renderPass.setUniform("MaskSampler", naraka$renderTargets.bloomMask.getColorTextureView(), sampler);
+            renderPass.setUniform("BloomSampler", naraka$renderTargets.kawase[0].getColorTextureView(), sampler);
+            renderPass.setPipeline(RenderSystem.getCompiledPipeline(NarakaRenderPipelines.BLOOM_COMPOSITE));
+            renderPass.draw(3, 1, 0, 0);
+        }
     }
 
     @Unique
@@ -163,21 +174,6 @@ public abstract class LevelRendererMixin implements RenderTargetsAccess, KawaseB
         ) {
             renderPass.setUniform("InSampler", input.getColorTextureView(), sampler);
             renderPass.setPipeline(RenderSystem.getCompiledPipeline(pipeline));
-            renderPass.draw(3, 1, 0, 0);
-        }
-    }
-
-    @Unique
-    private void naraka$drawBloomComposite(RenderTarget mainTarget) {
-        GpuSampler sampler = RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR);
-        Objects.requireNonNull(mainTarget.getColorTextureView());
-        try (RenderPass renderPass = RenderSystem.getDevice()
-                .createCommandEncoder()
-                .createRenderPass(() -> "Bloom Composite", mainTarget.getColorTextureView(), Optional.empty(), mainTarget.getDepthTextureView(), OptionalDouble.empty())
-        ) {
-            renderPass.setUniform("MaskSampler", naraka$renderTargets.bloomMask.getColorTextureView(), sampler);
-            renderPass.setUniform("BloomSampler", naraka$renderTargets.kawase[0].getColorTextureView(), sampler);
-            renderPass.setPipeline(RenderSystem.getCompiledPipeline(NarakaRenderPipelines.BLOOM_COMPOSITE));
             renderPass.draw(3, 1, 0, 0);
         }
     }

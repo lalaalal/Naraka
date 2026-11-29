@@ -58,11 +58,15 @@ public abstract class GameRendererMixin {
 
     @Inject(method = "integrate3DHudDepth", at = @At("RETURN"))
     private void clearHandMask(CallbackInfo ci) {
-        RenderTarget ryoikiRenderTarget = RenderTargetsAccess.naraka$get().ryoikiMask;
-        if (ryoikiRenderTarget.getColorTextureView() == null)
+        naraka$clearHandMask("Ryoiki Mask", RenderTargetsAccess.naraka$get().ryoikiMask);
+    }
+
+    @Unique
+    private void naraka$clearHandMask(String name, RenderTarget renderTarget) {
+        if (renderTarget.getColorTextureView() == null)
             return;
-        RenderPassDescriptor renderPassDescriptor = RenderPassDescriptor.builder(() -> "Clear hand from ryoiki mask")
-                .withColorAttachment(ryoikiRenderTarget.getColorTextureView())
+        RenderPassDescriptor renderPassDescriptor = RenderPassDescriptor.builder(() -> "Clear hand from " + name)
+                .withColorAttachment(renderTarget.getColorTextureView())
                 .build();
         GpuSampler nearestSampler = RenderSystem.getSamplerCache().getClampToEdge(FilterMode.NEAREST);
 

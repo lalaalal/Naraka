@@ -76,7 +76,7 @@ public abstract class LightTailEntityRenderer<T extends LightTailEntity, S exten
         poseStack.pushPose();
         poseStack.translate(0, 0.25, 0);
         int middle = renderState.tailPositions.size() / 3;
-        submitNodeCollector.submitCustomGeometry(poseStack, NarakaRenderTypes.bloomMask(), (pose, vertexConsumer) -> {
+        submitNodeCollector.submitCustomGeometry(poseStack, NarakaRenderTypes.emissive(), (pose, vertexConsumer) -> {
             for (int index = 0; index < middle; index++)
                 renderTailPart(renderState, index, pose, vertexConsumer);
         });

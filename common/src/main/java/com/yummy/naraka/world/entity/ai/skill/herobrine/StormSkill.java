@@ -8,7 +8,6 @@ import com.yummy.naraka.world.entity.*;
 import com.yummy.naraka.world.entity.ai.skill.ComboSkill;
 import com.yummy.naraka.world.entity.ai.skill.Skill;
 import com.yummy.naraka.world.item.SoulType;
-import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -36,10 +35,7 @@ public class StormSkill extends ComboSkill<Herobrine> {
 
     @Override
     public boolean canUse(ServerLevel level) {
-        BlockPos blockPos = mob.blockPosition();
-        BlockPos floor = NarakaUtils.findFloor(level, blockPos);
-        double floorDistance = blockPos.getY() - floor.getY();
-        return mob.getTarget() != null && floorDistance <= 2 && floorDistance > 1;
+        return mob.getTarget() != null;
     }
 
     @Override
