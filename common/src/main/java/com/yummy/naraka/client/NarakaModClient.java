@@ -13,8 +13,8 @@ import com.yummy.naraka.client.init.*;
 import com.yummy.naraka.client.particle.*;
 import com.yummy.naraka.client.renderer.ItemRenderRegistry;
 import com.yummy.naraka.client.renderer.NarakaRenderPhases;
+import com.yummy.naraka.client.renderer.NarakaRenderTargets;
 import com.yummy.naraka.client.renderer.NarakaSkyRenderer;
-import com.yummy.naraka.client.renderer.PostChainTargetBundle;
 import com.yummy.naraka.client.renderer.blockentity.NarakaPortalBlockEntityRenderer;
 import com.yummy.naraka.client.renderer.blockentity.SoulSmithingBlockEntityRenderer;
 import com.yummy.naraka.client.renderer.blockentity.SoulStabilizerBlockEntityRenderer;
@@ -57,8 +57,12 @@ public final class NarakaModClient {
         registerKeyMappings();
         DimensionSkyRendererRegistry.register(NarakaDimensions.NARAKA, NarakaSkyRenderer::new);
         BuiltinResourcePackRegistry.register(NarakaMod.identifier("naraka_alternative"), Component.literal("Naraka Alternative"));
-        LevelRenderTargetBundleRegistry.register(PostChainTargetBundle.RYOIKI_MASK);
+
+        LevelRenderTargetBundleRegistry.register(NarakaRenderTargets.RYOIKI_MASK, narakaRenderTargets -> narakaRenderTargets.ryoikiMask);
+        LevelRenderTargetBundleRegistry.register(NarakaRenderTargets.BLOOM_MASK, narakaRenderTargets -> narakaRenderTargets.kawase[0]);
+
         FeatureRenderPhaseRegistry.register(NarakaRenderPhases.RYOIKI_MASK, renderType -> renderType == NarakaRenderTypes.ryoikiMask());
+        FeatureRenderPhaseRegistry.register(NarakaRenderPhases.BLOOM_MASK, renderType -> renderType == NarakaRenderTypes.bloomMask());
 
         AnimationMapper.initialize();
 

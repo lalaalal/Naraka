@@ -14,7 +14,6 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.util.LightCoordsUtil;
-import net.minecraft.util.Mth;
 
 public class ShinyEffectRenderer extends EntityRenderer<ShinyEffect, ShinyEffectRenderState> {
     public ShinyEffectRenderer(EntityRendererProvider.Context context) {
@@ -81,28 +80,9 @@ public class ShinyEffectRenderer extends EntityRenderer<ShinyEffect, ShinyEffect
         float width = NarakaUtils.interpolate(tick / lifetime, 0, 20, NarakaUtils::fastStepIn);
         float height = NarakaUtils.interpolate(tick / lifetime, 0.1f, 0, NarakaUtils::fastStepOut);
 
-        submitNodeCollector.order(0).submitCustomGeometry(poseStack, renderType, renderRhombus(width, height, 0xff, 0xffffff));
+        submitNodeCollector.order(0).submitCustomGeometry(poseStack, NarakaRenderTypes.bloomMask(), renderRhombus(width * 0.75f, height * 3f, 0x66, color));
+        submitNodeCollector.order(1).submitCustomGeometry(poseStack, renderType, renderRhombus(width, height * 0.5f, 0xff, 0xffffff));
 
-        float centerWidth = Math.min(0.5f, width);
-        float centerHeight = NarakaUtils.interpolate(tick / lifetime, 0.5f, 0, NarakaUtils::fastStepOut);
-        int alpha = 0xff;
-        int index = 1;
-        float alphaMultiplier = 0.3f;
-        if (color == 0xffffff)
-            alphaMultiplier = 0.25f;
-        while (centerWidth < width) {
-            poseStack.translate(0, 0, 0.01);
-            submitNodeCollector.order(index).submitCustomGeometry(poseStack, renderType, renderRhombus(centerWidth, centerHeight, alpha, color));
-            centerWidth *= 2;
-            alpha = (int) (alpha * alphaMultiplier);
-            centerHeight += height * 0.5f;
-            alphaMultiplier = Math.min(1, alphaMultiplier + (1 - alphaMultiplier) * 0.7f);
-            index += 1;
-        }
-        float previousCenterWidth = centerWidth / 2;
-        float delta = (width - previousCenterWidth) / (centerWidth - previousCenterWidth);
-        int lastAlpha = Mth.lerpInt(delta, 0, alpha);
-        submitNodeCollector.order(index).submitCustomGeometry(poseStack, renderType, renderRhombus(width, centerHeight, lastAlpha, color));
         poseStack.popPose();
     }
 

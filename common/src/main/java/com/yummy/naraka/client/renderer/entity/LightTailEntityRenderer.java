@@ -75,19 +75,28 @@ public abstract class LightTailEntityRenderer<T extends LightTailEntity, S exten
     protected void submitTail(S renderState, PoseStack poseStack, SubmitNodeCollector submitNodeCollector) {
         poseStack.pushPose();
         poseStack.translate(0, 0.25, 0);
+        int middle = renderState.tailPositions.size() / 3;
+        submitNodeCollector.submitCustomGeometry(poseStack, NarakaRenderTypes.bloomMask(), (pose, vertexConsumer) -> {
+            for (int index = 0; index < middle; index++)
+                renderTailPart(renderState, index, pose, vertexConsumer);
+        });
         submitNodeCollector.submitCustomGeometry(poseStack, NarakaRenderTypes.emissive(), (pose, vertexConsumer) -> {
-            float partSize = 1 / (float) renderState.tailPositions.size();
-            for (int index = 0; index < renderState.tailPositions.size() - 1; index++) {
-                Vector3f from = renderState.tailPositions.get(index);
-                Vector3f to = renderState.tailPositions.get(index + 1);
-                float delta = index / (float) renderState.tailPositions.size();
-                int alpha = renderState.tailAlphas.get(index);
-
-                renderTailPart(renderState, pose, vertexConsumer, from, to, delta, partSize, ARGB.color(alpha, renderState.tailColor));
-            }
+            for (int index = middle; index < renderState.tailPositions.size() - 1; index++)
+                renderTailPart(renderState, index, pose, vertexConsumer);
         });
 
         poseStack.popPose();
+    }
+
+    private void renderTailPart(S renderState, int index, PoseStack.Pose pose, VertexConsumer vertexConsumer) {
+        float partSize = 1 / (float) renderState.tailPositions.size();
+
+        Vector3f from = renderState.tailPositions.get(index);
+        Vector3f to = renderState.tailPositions.get(index + 1);
+        float delta = index / (float) renderState.tailPositions.size();
+        int alpha = renderState.tailAlphas.get(index);
+
+        renderTailPart(renderState, pose, vertexConsumer, from, to, delta, partSize, ARGB.color(alpha, renderState.tailColor));
     }
 
     private int calculateAlpha(float delta) {
