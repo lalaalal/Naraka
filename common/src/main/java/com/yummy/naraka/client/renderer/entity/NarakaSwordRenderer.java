@@ -2,6 +2,7 @@ package com.yummy.naraka.client.renderer.entity;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.yummy.naraka.client.NarakaRenderTypes;
 import com.yummy.naraka.client.renderer.entity.state.NarakaSwordRenderState;
 import com.yummy.naraka.client.util.NarakaRenderUtils;
 import com.yummy.naraka.world.entity.NarakaSword;
@@ -66,7 +67,7 @@ public class NarakaSwordRenderer extends EntityRenderer<NarakaSword, NarakaSword
 
     private float calculateAlpha(float delta) {
         delta = Mth.clamp(delta, 0, 1);
-        return Mth.lerp(delta, 1, 0);
+        return Mth.lerp(delta, 0.3f, 0);
     }
 
     @Override
@@ -75,7 +76,7 @@ public class NarakaSwordRenderer extends EntityRenderer<NarakaSword, NarakaSword
             return;
 
         poseStack.pushPose();
-        submitNodeCollector.order(2).submitCustomGeometry(poseStack, RenderTypes.lightning(), (pose, vertexConsumer) -> {
+        submitNodeCollector.order(2).submitCustomGeometry(poseStack, NarakaRenderTypes.bloomMask(), (pose, vertexConsumer) -> {
             renderSwordEffect(pose, vertexConsumer, entityRenderState);
         });
 
