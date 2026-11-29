@@ -95,7 +95,7 @@ public class CorruptedStarRenderer extends LightTailEntityRenderer<CorruptedStar
         if (0 <= tick && tick <= entityRenderState.shineLifetime) {
             poseStack.pushPose();
             poseStack.translate(0, 0.25f, 0);
-            ShinyEffectRenderer.submitShiny(tick, entityRenderState.shineLifetime, entityRenderState.shineScale, entityRenderState.verticalShine, entityRenderState.tailColor, poseStack, submitNodeCollector, cameraRenderState);
+            ShinyEffectRenderer.submitShiny(tick, entityRenderState.shineLifetime, entityRenderState.shineScale, entityRenderState.verticalShine, entityRenderState.tailColor, poseStack, submitNodeCollector, cameraRenderState, NarakaRenderTypes.bloomMask());
             poseStack.popPose();
         }
         submitTargetPoint(entityRenderState, poseStack, submitNodeCollector);

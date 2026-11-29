@@ -1,14 +1,14 @@
 package com.yummy.naraka.client;
 
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.renderpearl.api.pipeline.ColorTargetState;
-import com.mojang.renderpearl.api.pipeline.DepthStencilState;
-import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import com.mojang.renderpearl.api.GpuFormat;
+import com.mojang.renderpearl.api.pipeline.*;
 import com.yummy.naraka.NarakaMod;
 import com.yummy.naraka.client.init.RenderPipelineRegistry;
 import net.minecraft.client.renderer.BindGroupLayouts;
 import net.minecraft.client.renderer.RenderPipelines;
+
+import java.util.Optional;
 
 public final class NarakaRenderPipelines {
     public static final RenderPipeline.Snippet LONGINUS_SNIPPET = RenderPipeline.builder(RenderPipelines.GLOBALS_SNIPPET)
@@ -24,10 +24,17 @@ public final class NarakaRenderPipelines {
             .withShaderDefine("LONGINUS_LAYERS", 16)
             .buildSnippet();
 
+    public static final RenderPipeline.Snippet KAWASE_SNIPPET = RenderPipeline.builder()
+            .withBindGroupLayout(BindGroupLayouts.IN_SAMPLER)
+            .withVertexShader("core/screenquad")
+            .withPrimitiveTopology(PrimitiveTopology.TRIANGLES)
+            .withColorTargetState(ColorTargetState.DEFAULT)
+            .buildSnippet();
+
     public static final RenderPipeline RYOIKI_MASK = RenderPipeline.builder(RenderPipelines.GLOBALS_SNIPPET)
             .withBindGroupLayout(BindGroupLayouts.PROJECTION)
             .withBindGroupLayout(BindGroupLayouts.DYNAMIC_TRANSFORMS)
-            .withVertexShader(NarakaMod.identifier("core/ryoiki_mask"))
+            .withVertexShader("core/position_color")
             .withFragmentShader(NarakaMod.identifier("core/ryoiki_mask"))
             .withVertexBinding(0, DefaultVertexFormat.POSITION_COLOR)
             .withPrimitiveTopology(PrimitiveTopology.QUADS)
@@ -58,6 +65,46 @@ public final class NarakaRenderPipelines {
             RenderPipeline.builder(LONGINUS_SNIPPET)
                     .withLocation(NarakaMod.identifier("pipeline/longinus"))
                     .withVertexBinding(0, DefaultVertexFormat.POSITION)
+                    .build()
+    );
+
+    public static final RenderPipeline KAWASE_DOWN = RenderPipelineRegistry.register(
+            RenderPipeline.builder(KAWASE_SNIPPET)
+                    .withLocation(NarakaMod.identifier("pipeline/kawase_down"))
+                    .withFragmentShader(NarakaMod.identifier("core/kawase_down"))
+                    .build()
+    );
+
+    public static final RenderPipeline KAWASE_UP = RenderPipelineRegistry.register(
+            RenderPipeline.builder(KAWASE_SNIPPET)
+                    .withLocation(NarakaMod.identifier("pipeline/kawase_up"))
+                    .withFragmentShader(NarakaMod.identifier("core/kawase_up"))
+                    .build()
+    );
+
+    public static final RenderPipeline BLOOM_MASK = RenderPipelineRegistry.register(
+            RenderPipeline.builder()
+                    .withBindGroupLayout(BindGroupLayouts.PROJECTION)
+                    .withBindGroupLayout(BindGroupLayouts.DYNAMIC_TRANSFORMS)
+                    .withVertexShader("core/position_color")
+                    .withFragmentShader(NarakaMod.identifier("core/bloom_mask"))
+                    .withLocation(NarakaMod.identifier("pipeline/bloom_mask"))
+                    .withVertexBinding(0, DefaultVertexFormat.POSITION_COLOR)
+                    .withPrimitiveTopology(PrimitiveTopology.QUADS)
+                    .withColorTargetState(ColorTargetState.DEFAULT)
+                    .withDepthStencilState(DepthStencilState.DEFAULT)
+                    .build()
+    );
+
+    public static final RenderPipeline BLOOM_COMPOSITE = RenderPipelineRegistry.register(
+            RenderPipeline.builder()
+                    .withBindGroupLayout(NarakaBindGroupLayouts.MASK_SAMPLER)
+                    .withBindGroupLayout(NarakaBindGroupLayouts.BLOOM_SAMPLER)
+                    .withVertexShader("core/screenquad")
+                    .withFragmentShader(NarakaMod.identifier("core/bloom_composite"))
+                    .withLocation(NarakaMod.identifier("pipeline/bloom_composite"))
+                    .withPrimitiveTopology(PrimitiveTopology.TRIANGLES)
+                    .withColorTargetState(new ColorTargetState(Optional.of(BlendFunction.ADDITIVE), GpuFormat.RGBA8_UNORM, ColorTargetState.WRITE_ALL))
                     .build()
     );
 

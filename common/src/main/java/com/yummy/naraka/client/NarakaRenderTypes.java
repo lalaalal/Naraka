@@ -33,6 +33,13 @@ public final class NarakaRenderTypes {
                     .createRenderSetup()
     );
 
+    private static final RenderType BLOOM_MASK = RenderType.create(
+            "bloom_mask",
+            RenderSetup.builder(NarakaRenderPipelines.BLOOM_MASK)
+                    .sortOnUpload()
+                    .createRenderSetup()
+    );
+
     public static RenderType longinus() {
         return LONGINUS;
     }
@@ -43,6 +50,10 @@ public final class NarakaRenderTypes {
 
     public static RenderType ryoikiMask() {
         return RYOIKI_MASK;
+    }
+
+    public static RenderType bloomMask() {
+        return BLOOM_MASK;
     }
 
     public static RenderType emissive() {

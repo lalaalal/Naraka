@@ -31,17 +31,17 @@ public abstract class LevelTargetBundleMixin {
     @Inject(method = "<clinit>", at = @At("RETURN"))
     private static void expandTargets(CallbackInfo ci) {
         Set<Identifier> expandedMainTargets = new HashSet<>(MAIN_TARGETS);
-        expandedMainTargets.addAll(LevelRenderTargetBundleRegistry.get());
+        expandedMainTargets.addAll(LevelRenderTargetBundleRegistry.keys());
         MAIN_TARGETS = Collections.unmodifiableSet(expandedMainTargets);
 
         Set<Identifier> expandedOutlineTargets = new HashSet<>(OUTLINE_TARGETS);
-        expandedOutlineTargets.addAll(LevelRenderTargetBundleRegistry.get());
+        expandedOutlineTargets.addAll(LevelRenderTargetBundleRegistry.keys());
         OUTLINE_TARGETS = Collections.unmodifiableSet(expandedOutlineTargets);
     }
 
     @Inject(method = "<init>", at = @At("RETURN"))
     private void initializeTargets(CallbackInfo ci) {
-        for (Identifier id : LevelRenderTargetBundleRegistry.get())
+        for (Identifier id : LevelRenderTargetBundleRegistry.keys())
             naraka$handles.put(id, ResourceHandle.invalid());
     }
 

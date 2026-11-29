@@ -8,10 +8,18 @@ import com.mojang.blaze3d.resource.GraphicsResourceAllocator;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 import com.mojang.renderpearl.api.commands.RenderPass;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import com.mojang.renderpearl.api.textures.FilterMode;
+import com.mojang.renderpearl.api.textures.GpuSampler;
 import com.yummy.naraka.client.NarakaClientContext;
+import com.yummy.naraka.client.NarakaRenderPipelines;
 import com.yummy.naraka.client.init.DimensionSkyRendererRegistry;
-import com.yummy.naraka.client.renderer.*;
-import com.yummy.naraka.client.renderer.feature.RyoikiMaskExecutor;
+import com.yummy.naraka.client.init.LevelRenderTargetBundleRegistry;
+import com.yummy.naraka.client.renderer.DimensionTypeProvider;
+import com.yummy.naraka.client.renderer.HerobrineSkyRenderHelper;
+import com.yummy.naraka.client.renderer.NarakaRenderTargets;
+import com.yummy.naraka.client.renderer.RenderTargetsAccess;
+import com.yummy.naraka.client.renderer.feature.NarakaPreparedFrameExtension;
 import com.yummy.naraka.config.NarakaConfig;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GameRenderer;
@@ -22,6 +30,7 @@ import net.minecraft.client.renderer.chunk.ChunkSectionsToRender;
 import net.minecraft.client.renderer.feature.FeatureRenderDispatcher;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.state.level.LevelRenderState;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.dimension.DimensionType;
 import org.joml.Vector4f;
 import org.joml.Vector4fc;
@@ -65,14 +74,19 @@ public abstract class LevelRendererMixin implements RenderTargetsAccess {
     @Unique
     private final NarakaRenderTargets naraka$renderTargets = new NarakaRenderTargets(Minecraft.getInstance());
 
+    @Unique
+    private boolean naraka$currentFrameRendersBloom = false;
+
     @Override
     public NarakaRenderTargets naraka$getRenderTargets() {
         return naraka$renderTargets;
     }
 
     @Inject(method = "render", at = @At(value = "FIELD", target = "Lnet/minecraft/client/renderer/LevelTargetBundle;entityOutline:Lcom/mojang/blaze3d/resource/ResourceHandle;", opcode = Opcodes.PUTFIELD))
-    private void importRyoikiMask(GraphicsResourceAllocator resourceAllocator, boolean renderOutline, CameraRenderState cameraState, GpuBufferSlice terrainFog, Vector4f fogColor, boolean shouldRenderSky, boolean consistentDepthRequired, CallbackInfo ci, @Local(name = "frame") FrameGraphBuilder frame) {
-        targets.replace(PostChainTargetBundle.RYOIKI_MASK, frame.importExternal("ryoiki_mask", naraka$renderTargets.ryoikiMask));
+    private void importNarakaRenderTargets(GraphicsResourceAllocator resourceAllocator, boolean renderOutline, CameraRenderState cameraState, GpuBufferSlice terrainFog, Vector4f fogColor, boolean shouldRenderSky, boolean consistentDepthRequired, CallbackInfo ci, @Local(name = "frame") FrameGraphBuilder frame, @Local(name = "featureFrame") FeatureRenderDispatcher.PreparedFrame featureFrame) {
+        for (Identifier id : LevelRenderTargetBundleRegistry.keys())
+            targets.replace(id, frame.importExternal(id.getPath(), LevelRenderTargetBundleRegistry.resolve(id, naraka$renderTargets)));
+        naraka$currentFrameRendersBloom = NarakaPreparedFrameExtension.cast(featureFrame).naraka$hasAnyBloom();
     }
 
     @Inject(method = "lambda$render$0", at = @At("RETURN"))
@@ -86,20 +100,77 @@ public abstract class LevelRendererMixin implements RenderTargetsAccess {
 
     @Inject(method = "addMainPass", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/framegraph/FramePass;executes(Ljava/lang/Runnable;)V"))
     private void readTargets(FrameGraphBuilder frame, FeatureRenderDispatcher.PreparedFrame featureFrame, GpuBufferSlice terrainFog, ChunkSectionsToRender chunkSectionsToRender, boolean consistentDepthRequired, CallbackInfo ci, @Local(name = "pass") FramePass framePass) {
-        targets.replace(PostChainTargetBundle.RYOIKI_MASK, framePass.readsAndWrites(targets.getOrThrow(PostChainTargetBundle.RYOIKI_MASK)));
+        for (Identifier id : LevelRenderTargetBundleRegistry.keys()) {
+            targets.replace(id, framePass.readsAndWrites(targets.getOrThrow(id)));
+        }
     }
 
     @Inject(method = "lambda$addMainPass$0", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/LevelRenderer;executeOutline(Lnet/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame;)V"))
-    private void executeRyoikiMask(GpuBufferSlice terrainFog, boolean useImprovedTransparency, ChunkSectionsToRender chunkSectionsToRender, FeatureRenderDispatcher.PreparedFrame featureFrame, boolean hasAlwaysOnTopGizmos, boolean consistentDepthRequired, CallbackInfo ci) {
-        RyoikiMaskExecutor ryoikiMaskExecutor = (RyoikiMaskExecutor) featureFrame;
+    private void executeNarakaRenderPass(GpuBufferSlice terrainFog, boolean useImprovedTransparency, ChunkSectionsToRender chunkSectionsToRender, FeatureRenderDispatcher.PreparedFrame featureFrame, boolean hasAlwaysOnTopGizmos, boolean consistentDepthRequired, CallbackInfo ci) {
+        NarakaPreparedFrameExtension narakaPreparedFrameExtension = (NarakaPreparedFrameExtension) featureFrame;
         RenderTarget mainTarget = this.targets.main.get();
+        naraka$executeRyoikiMask(narakaPreparedFrameExtension, mainTarget);
+        if (naraka$currentFrameRendersBloom)
+            naraka$executeBloom(narakaPreparedFrameExtension, mainTarget);
+    }
+
+    @Unique
+    private void naraka$executeRyoikiMask(NarakaPreparedFrameExtension narakaPreparedFrameExtension, RenderTarget mainTarget) {
         Objects.requireNonNull(naraka$renderTargets.ryoikiMask.getColorTextureView());
         try (RenderPass renderPass = RenderSystem.getDevice()
                 .createCommandEncoder()
                 .createRenderPass(() -> "Ryoiki Mask", naraka$renderTargets.ryoikiMask.getColorTextureView(), Optional.of(ZERO_CLEAR_COLOR), mainTarget.getDepthTextureView(), OptionalDouble.empty())
         ) {
             RenderSystem.bindDefaultUniforms(renderPass);
-            ryoikiMaskExecutor.naraka$executeRyoikiMask(renderPass);
+            narakaPreparedFrameExtension.naraka$executeRyoikiMask(renderPass);
+        }
+    }
+
+    @Unique
+    private void naraka$executeBloom(NarakaPreparedFrameExtension narakaPreparedFrameExtension, RenderTarget mainTarget) {
+        Objects.requireNonNull(naraka$renderTargets.bloomMask.getColorTextureView());
+        try (RenderPass renderPass = RenderSystem.getDevice()
+                .createCommandEncoder()
+                .createRenderPass(() -> "Bloom Mask", naraka$renderTargets.bloomMask.getColorTextureView(), Optional.of(ZERO_CLEAR_COLOR), mainTarget.getDepthTextureView(), OptionalDouble.empty())
+        ) {
+            RenderSystem.bindDefaultUniforms(renderPass);
+            narakaPreparedFrameExtension.naraka$executeBloomMask(renderPass);
+        }
+
+        naraka$drawKawase("Kawase Up", naraka$renderTargets.bloomMask, naraka$renderTargets.kawase[1], NarakaRenderPipelines.KAWASE_UP);
+        for (int index = 1; index < naraka$renderTargets.kawase.length - 1; index++)
+            naraka$drawKawase("Kawase Down", naraka$renderTargets.kawase[index], naraka$renderTargets.kawase[index + 1], NarakaRenderPipelines.KAWASE_DOWN);
+        for (int index = naraka$renderTargets.kawase.length - 1; index > 0; index--)
+            naraka$drawKawase("Kawase Up", naraka$renderTargets.kawase[index], naraka$renderTargets.kawase[index - 1], NarakaRenderPipelines.KAWASE_UP);
+        naraka$drawBloomComposite(mainTarget);
+    }
+
+    @Unique
+    private void naraka$drawKawase(String name, RenderTarget input, RenderTarget output, RenderPipeline pipeline) {
+        GpuSampler sampler = RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR);
+        Objects.requireNonNull(output.getColorTextureView());
+        try (RenderPass renderPass = RenderSystem.getDevice()
+                .createCommandEncoder()
+                .createRenderPass(() -> name, output.getColorTextureView(), Optional.of(ZERO_CLEAR_COLOR), null, OptionalDouble.empty())
+        ) {
+            renderPass.setUniform("InSampler", input.getColorTextureView(), sampler);
+            renderPass.setPipeline(RenderSystem.getCompiledPipeline(pipeline));
+            renderPass.draw(3, 1, 0, 0);
+        }
+    }
+
+    @Unique
+    private void naraka$drawBloomComposite(RenderTarget mainTarget) {
+        GpuSampler sampler = RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR);
+        Objects.requireNonNull(mainTarget.getColorTextureView());
+        try (RenderPass renderPass = RenderSystem.getDevice()
+                .createCommandEncoder()
+                .createRenderPass(() -> "Bloom Composite", mainTarget.getColorTextureView(), Optional.empty(), mainTarget.getDepthTextureView(), OptionalDouble.empty())
+        ) {
+            renderPass.setUniform("MaskSampler", naraka$renderTargets.bloomMask.getColorTextureView(), sampler);
+            renderPass.setUniform("BloomSampler", naraka$renderTargets.kawase[0].getColorTextureView(), sampler);
+            renderPass.setPipeline(RenderSystem.getCompiledPipeline(NarakaRenderPipelines.BLOOM_COMPOSITE));
+            renderPass.draw(3, 1, 0, 0);
         }
     }
 
