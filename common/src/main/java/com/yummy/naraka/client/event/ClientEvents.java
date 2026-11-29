@@ -10,6 +10,7 @@ public class ClientEvents {
     public static final Event<ClientState<Minecraft>> TICK_PRE = client();
     public static final Event<ClientState<Minecraft>> TICK_POST = client();
 
+    public static final Event<ClientState<Minecraft>> CLIENT_INITIALIZED = client();
     public static final Event<ClientState<Minecraft>> CLIENT_STOPPING = client();
     public static final Event<CameraSetup> CAMERA_SETUP = Event.create(listeners -> (context, entity, deltaTracker) -> {
         for (CameraSetup listener : listeners)

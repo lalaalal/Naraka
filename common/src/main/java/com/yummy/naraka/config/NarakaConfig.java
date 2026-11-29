@@ -3,6 +3,8 @@ package com.yummy.naraka.config;
 import com.mojang.logging.LogUtils;
 import com.yummy.naraka.Platform;
 import com.yummy.naraka.client.NarakaClientContext;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.PreferredGraphicsApi;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 
@@ -12,6 +14,7 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.nio.file.*;
 import java.util.HashSet;
+import java.util.Optional;
 import java.util.Properties;
 import java.util.Set;
 import java.util.function.Supplier;
@@ -61,6 +64,13 @@ public class NarakaConfig {
             configuration.saveValues();
     }
 
+    private static boolean isUsingOpenGL() {
+        return Optional.of(Minecraft.getInstance())
+                .map(minecraft -> minecraft.options)
+                .map(options -> options.preferredGraphicsBackend().get() != PreferredGraphicsApi.VULKAN)
+                .orElse(true);
+    }
+
     public static void checkIris() {
         if (!IRIS_CONFIG_FILE.exists())
             return;
@@ -69,7 +79,7 @@ public class NarakaConfig {
             properties.load(reader);
             String value = properties.getProperty("enableShaders", "false");
             boolean irisLoaded = Platform.getInstance().modExists("iris");
-            boolean shaderEnabled = Boolean.parseBoolean(value) && irisLoaded;
+            boolean shaderEnabled = Boolean.parseBoolean(value) && irisLoaded && isUsingOpenGL();
             NarakaClientContext.SHADER_ENABLED.set(shaderEnabled);
         } catch (IOException ignore) {
 

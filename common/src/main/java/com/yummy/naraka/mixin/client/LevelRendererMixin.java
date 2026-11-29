@@ -145,7 +145,7 @@ public abstract class LevelRendererMixin implements RenderTargetsAccess, KawaseB
         if (!naraka$currentFrameRendersBloom)
             return;
 
-        naraka$drawKawase("Kawase Up", naraka$renderTargets.bloomMask, naraka$renderTargets.kawase[1], NarakaRenderPipelines.KAWASE_UP);
+        naraka$drawKawase("Bloom Mask", naraka$renderTargets.bloomMask, naraka$renderTargets.kawase[1], NarakaRenderPipelines.KAWASE_UP);
         for (int index = 1; index < naraka$renderTargets.kawase.length - 1; index++)
             naraka$drawKawase("Kawase Down", naraka$renderTargets.kawase[index], naraka$renderTargets.kawase[index + 1], NarakaRenderPipelines.KAWASE_DOWN);
         for (int index = naraka$renderTargets.kawase.length - 1; index > 0; index--)

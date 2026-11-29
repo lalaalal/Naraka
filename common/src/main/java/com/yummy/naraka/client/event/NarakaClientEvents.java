@@ -6,6 +6,8 @@ import com.yummy.naraka.client.renderer.WhiteFogRenderHelper;
 import com.yummy.naraka.config.Configuration;
 import com.yummy.naraka.config.NarakaConfig;
 import com.yummy.naraka.core.component.NarakaDataComponentTypes;
+import com.yummy.naraka.core.posteffects.DynamicPostEffectType;
+import com.yummy.naraka.core.registries.NarakaRegistries;
 import com.yummy.naraka.data.lang.LanguageKey;
 import com.yummy.naraka.event.ItemEvents;
 import com.yummy.naraka.util.ComponentStyles;
@@ -14,6 +16,7 @@ import com.yummy.naraka.world.item.reinforcement.Reinforcement;
 import com.yummy.naraka.world.item.tooltip.DynamicItemLore;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.LevelTargetBundle;
 import net.minecraft.core.component.DataComponentHolder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -37,6 +40,13 @@ public class NarakaClientEvents {
         ItemEvents.ITEM_TOOLTIP_TOP.register(NarakaClientEvents::addItemTooltipsTop);
         ItemEvents.ITEM_TOOLTIP_MIDDLE.register(NarakaClientEvents::addItemTooltipsMiddle);
         ItemEvents.ITEM_TOOLTIP_BOTTOM.register(NarakaClientEvents::addItemTooltipsBottom);
+    }
+
+    private static void onClientInitialized(Minecraft minecraft) {
+        NarakaConfig.checkIris();
+        NarakaRegistries.DYNAMIC_POST_EFFECT_TYPE.stream()
+                .map(DynamicPostEffectType::id)
+                .forEach(id -> minecraft.getShaderManager().getPostChain(id, LevelTargetBundle.MAIN_TARGETS));
     }
 
     private static void shakeCamera(ClientEvents.CameraSetup.Context context, Entity entity, DeltaTracker deltaTracker) {
