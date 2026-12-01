@@ -127,6 +127,8 @@ public class Herobrine extends AbstractHerobrine {
 
     private boolean hibernateMode = false;
 
+    private boolean allowMovementModification = false;
+
     protected int accumulatedDamageTickCount;
     protected float accumulatedHurtDamage;
 
@@ -271,9 +273,11 @@ public class Herobrine extends AbstractHerobrine {
 
     private void teleportToSpawnedPosition() {
         if (spawnPosition != null) {
+            allowMovementModification = true;
             int floor = NarakaUtils.findFloor(level(), spawnPosition).getY() + 1;
             setDeltaMovement(Vec3.ZERO);
             setPos(spawnPosition.getX() + 0.5, floor, spawnPosition.getZ() + 0.5);
+            allowMovementModification = false;
         }
     }
 
@@ -375,8 +379,17 @@ public class Herobrine extends AbstractHerobrine {
 
     @Override
     public void tick() {
+        allowMovementModification = true;
         super.tick();
+        allowMovementModification = false;
+
         afterimages.removeIf(Afterimage::tick);
+    }
+
+    @Override
+    public void setDeltaMovement(Vec3 deltaMovement) {
+        if (!isNoGravity() || allowMovementModification)
+            super.setDeltaMovement(deltaMovement);
     }
 
     @Override
