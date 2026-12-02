@@ -23,6 +23,7 @@ public final class NarakaRenderPipelines {
             .withSampler("Sampler0")
             .withSampler("Sampler1")
             .withDepthStencilState(DepthStencilState.DEFAULT)
+            .withColorTargetState(new ColorTargetState(Optional.of(BlendFunction.ADDITIVE), ColorTargetState.WRITE_ALL))
             .withShaderDefine("LONGINUS_LAYERS", 16)
             .buildSnippet();
 

@@ -98,9 +98,9 @@ public abstract class LevelRendererMixin implements RenderTargetsAccess {
     @Inject(method = "lambda$renderLevel$0", at = @At("RETURN"))
     private void clearNarakaRenderTargets(Vector4f fogColor, CallbackInfo ci) {
         naraka$clearColorAndDepth(naraka$renderTargets.longinus);
-        naraka$clearColorAndDepth(naraka$renderTargets.longinusCutout);
         naraka$clearColorAndDepth(naraka$renderTargets.ryoikiMask);
         naraka$clearColorAndDepth(naraka$renderTargets.bloomMask);
+        naraka$clearColorAndDepth(naraka$renderTargets.handItem);
     }
 
     @Unique
@@ -114,7 +114,7 @@ public abstract class LevelRendererMixin implements RenderTargetsAccess {
         } else {
             RenderSystem.getDevice()
                     .createCommandEncoder()
-                    .clearColorAndDepthTextures(renderTarget.getColorTexture(), 0, renderTarget.getDepthTexture(), 0);
+                    .clearColorAndDepthTextures(renderTarget.getColorTexture(), 0, renderTarget.getDepthTexture(), 1.0);
         }
     }
 
@@ -171,16 +171,19 @@ public abstract class LevelRendererMixin implements RenderTargetsAccess {
                                   @Local(argsOnly = true, name = "gameTime") long gameTime) {
         if (naraka$isHerobrineSkyEnabled()) {
             int speed = NarakaConfig.CLIENT.herobrineSkyCloudSpeed.getValue();
-            return () -> this.cloudRenderer.render(ARGB.white(0.8f), cloudStatus, cloudHeight, cloudRange, cameraPosition, gameTime * speed, partialTicks * speed);
+            return () -> this.cloudRenderer.render(ARGB.white(0.2f), cloudStatus, cloudHeight, cloudRange, cameraPosition, gameTime * speed, partialTicks * speed);
         }
         return original;
     }
 
     @Inject(method = {"lambda$addMainPass$0"}, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/OutlineBufferSource;endOutlineBatch()V"))
     private void executeNaraka(CallbackInfo ci) {
-        RenderSystem.outputDepthTextureOverride = minecraft.getMainRenderTarget().getDepthTextureView();
+        RenderTarget mainTarget = minecraft.getMainRenderTarget();
+        naraka$renderTargets.longinus.copyDepthFrom(mainTarget);
+        naraka$renderTargets.ryoikiMask.copyDepthFrom(mainTarget);
+        naraka$renderTargets.bloomMask.copyDepthFrom(mainTarget);
+
         NarakaRenderBuffers.naraka$get().naraka$endAllBatches();
-        RenderSystem.outputDepthTextureOverride = null;
 
         naraka$executeBloomMask();
     }

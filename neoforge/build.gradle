@@ -8,6 +8,7 @@ plugins {
 dependencies {
     implementation "maven.modrinth:jade:${jade_version}+neoforge"
     implementation "me.shedaniel.cloth:cloth-config-neoforge:${cloth_config_version}"
+    compileOnly "maven.modrinth:iris:1.11.4+26.1-neoforge"
     compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
     runtimeOnly "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
 }

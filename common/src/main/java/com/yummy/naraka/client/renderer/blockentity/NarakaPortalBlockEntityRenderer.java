@@ -57,7 +57,7 @@ public class NarakaPortalBlockEntityRenderer implements BlockEntityRenderer<Nara
         RenderType renderType = getRenderType(renderState);
         submitNodeCollector.submitCustomGeometry(poseStack, renderType, (pose, vertexConsumer) -> {
             NarakaRenderUtils.renderFlatImage(pose, vertexConsumer, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0xbbffffff, Direction.Axis.Z, false);
-            if (!NarakaClientContext.SHADER_ENABLED.getValue())
+            if (NarakaClientContext.SHADER_ENABLED.getValue())
                 NarakaRenderUtils.renderFlatImage(pose, vertexConsumer, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, -1, Direction.Axis.Z, true);
         });
         poseStack.popPose();

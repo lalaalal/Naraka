@@ -98,13 +98,12 @@ public abstract class GameRendererMixin {
         }
 
         narakaRenderTargets.longinus.blitAndBlendToTexture(mainTarget.getColorTextureView());
-        narakaRenderTargets.longinusCutout.blitAndBlendToTexture(mainTarget.getColorTextureView());
     }
 
     @Inject(method = "renderItemInHand", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/ItemInHandRenderer;renderHandsWithItems(FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/player/LocalPlayer;I)V", shift = At.Shift.AFTER))
     private void afterRenderItemInHand(CameraRenderState cameraState, float deltaPartialTick, Matrix4fc modelViewMatrix, CallbackInfo ci) {
         naraka$clearHandMask("Ryoiki Mask", RenderTargetsAccess.naraka$get().ryoikiMask);
-        NarakaRenderUtils.endNarakaBatchesAndBlit();
+        NarakaRenderUtils.endNarakaBatchesForHand();
     }
 
     @Unique
