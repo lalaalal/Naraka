@@ -14,7 +14,7 @@ public final class NarakaRenderTypes {
     private static final Function<Identifier, RenderType> LONGINUS_CUTOUT = Util.memoize(texture -> RenderType.create(
             "longinus_cutout",
             RenderSetup.builder(NarakaRenderPipelines.LONGINUS_CUTOUT)
-                    .setOutputTarget(NarakaRenderTargets.LONGINUS_TARGET)
+                    .setOutputTarget(NarakaRenderTargets.LONGINUS_CUTOUT_TARGET)
                     .withTexture("Sampler0", AbstractEndPortalRenderer.END_SKY_LOCATION)
                     .withTexture("Sampler1", NarakaTextures.LONGINUS)
                     .withTexture("Sampler2", texture)

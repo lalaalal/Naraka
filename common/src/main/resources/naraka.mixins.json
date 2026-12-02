@@ -31,6 +31,7 @@
     "client.LivingEntityRenderStateMixin",
     "client.LocalPlayerMixin",
     "client.MinecraftMixin",
+    "client.ModelFeatureRendererMixin",
     "client.ModelPartFeatureRendererMixin",
     "client.MouseHandlerMixin",
     "client.MusicManagerMixin",

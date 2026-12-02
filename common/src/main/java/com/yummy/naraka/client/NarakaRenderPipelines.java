@@ -34,7 +34,7 @@ public final class NarakaRenderPipelines {
             .buildSnippet();
 
     public static final RenderPipeline RYOIKI_MASK = RenderPipelineRegistry.register(
-            RenderPipeline.builder(RenderPipelines.MATRICES_PROJECTION_SNIPPET, RenderPipelines.GLOBALS_SNIPPET)
+            RenderPipeline.builder(RenderPipelines.MATRICES_PROJECTION_SNIPPET)
                     .withVertexShader("core/position_color")
                     .withFragmentShader("core/position_color")
                     .withVertexFormat(DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS)
@@ -86,7 +86,7 @@ public final class NarakaRenderPipelines {
     );
 
     public static final RenderPipeline BLOOM_MASK = RenderPipelineRegistry.register(
-            RenderPipeline.builder(RenderPipelines.MATRICES_PROJECTION_SNIPPET, RenderPipelines.GLOBALS_SNIPPET)
+            RenderPipeline.builder(RenderPipelines.MATRICES_PROJECTION_SNIPPET)
                     .withVertexShader("core/position_color")
                     .withFragmentShader("core/position_color")
                     .withLocation(NarakaMod.identifier("pipeline/bloom_mask"))
@@ -97,7 +97,7 @@ public final class NarakaRenderPipelines {
     );
 
     public static final RenderPipeline BLOOM_COMPOSITE = RenderPipelineRegistry.register(
-            RenderPipeline.builder(RenderPipelines.MATRICES_PROJECTION_SNIPPET)
+            RenderPipeline.builder()
                     .withVertexShader("core/screenquad")
                     .withSampler("MaskSampler")
                     .withSampler("BloomSampler")

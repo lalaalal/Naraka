@@ -7,11 +7,11 @@ import com.mojang.blaze3d.framegraph.FramePass;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.resource.GraphicsResourceAllocator;
-import com.mojang.blaze3d.resource.ResourceHandle;
 import com.mojang.blaze3d.systems.RenderPass;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.textures.FilterMode;
 import com.mojang.blaze3d.textures.GpuSampler;
+import com.mojang.blaze3d.textures.GpuTexture;
 import com.yummy.naraka.client.NarakaClientContext;
 import com.yummy.naraka.client.NarakaRenderPipelines;
 import com.yummy.naraka.client.init.DimensionSkyRendererRegistry;
@@ -96,17 +96,26 @@ public abstract class LevelRendererMixin implements RenderTargetsAccess {
     }
 
     @Inject(method = "lambda$renderLevel$0", at = @At("RETURN"))
-    private void clearRyoikiMask(Vector4f fogColor, CallbackInfo ci) {
-        Objects.requireNonNull(naraka$renderTargets.ryoikiMask.getColorTexture());
-        Objects.requireNonNull(naraka$renderTargets.ryoikiMask.getDepthTexture());
-        RenderSystem.getDevice()
-                .createCommandEncoder()
-                .clearColorAndDepthTextures(naraka$renderTargets.ryoikiMask.getColorTexture(), 0, naraka$renderTargets.ryoikiMask.getDepthTexture(), 0);
+    private void clearNarakaRenderTargets(Vector4f fogColor, CallbackInfo ci) {
+        naraka$clearColorAndDepth(naraka$renderTargets.longinus);
+        naraka$clearColorAndDepth(naraka$renderTargets.longinusCutout);
+        naraka$clearColorAndDepth(naraka$renderTargets.ryoikiMask);
+        naraka$clearColorAndDepth(naraka$renderTargets.bloomMask);
+    }
 
-        Objects.requireNonNull(naraka$renderTargets.bloomMask.getColorTexture());
-        RenderSystem.getDevice()
-                .createCommandEncoder()
-                .clearColorTexture(naraka$renderTargets.bloomMask.getColorTexture(), 0);
+    @Unique
+    private void naraka$clearColorAndDepth(RenderTarget renderTarget) {
+        Objects.requireNonNull(renderTarget.getColorTexture());
+        GpuTexture depthTexture = renderTarget.getDepthTexture();
+        if (depthTexture != null) {
+            RenderSystem.getDevice()
+                    .createCommandEncoder()
+                    .clearColorTexture(renderTarget.getColorTexture(), 0);
+        } else {
+            RenderSystem.getDevice()
+                    .createCommandEncoder()
+                    .clearColorAndDepthTextures(renderTarget.getColorTexture(), 0, renderTarget.getDepthTexture(), 0);
+        }
     }
 
     @Inject(method = "addMainPass", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/framegraph/FramePass;executes(Ljava/lang/Runnable;)V"))
@@ -167,11 +176,10 @@ public abstract class LevelRendererMixin implements RenderTargetsAccess {
         return original;
     }
 
-    @Inject(method = "lambda$addMainPass$0", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/RenderBuffers;outlineBufferSource()Lnet/minecraft/client/renderer/OutlineBufferSource;"))
-    private void executeNaraka(GpuBufferSlice terrainFog, LevelRenderState levelRenderState, ProfilerFiller profiler, ChunkSectionsToRender chunkSectionsToRender, ResourceHandle<RenderTarget> entityOutlineTarget, ResourceHandle<RenderTarget> translucentTarget, ResourceHandle<RenderTarget> mainTarget, ResourceHandle<RenderTarget> itemEntityTarget, ResourceHandle<RenderTarget> particleTarget, boolean renderOutline, Matrix4fc modelViewMatrix, CallbackInfo ci) {
+    @Inject(method = {"lambda$addMainPass$0"}, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/OutlineBufferSource;endOutlineBatch()V"))
+    private void executeNaraka(CallbackInfo ci) {
         RenderSystem.outputDepthTextureOverride = minecraft.getMainRenderTarget().getDepthTextureView();
-        NarakaRenderBuffers.naraka$get().naraka$getBloomMask().endBatch();
-        NarakaRenderBuffers.naraka$get().naraka$getRyoikiMask().endBatch();
+        NarakaRenderBuffers.naraka$get().naraka$endAllBatches();
         RenderSystem.outputDepthTextureOverride = null;
 
         naraka$executeBloomMask();

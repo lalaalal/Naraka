@@ -1,8 +1,13 @@
 package com.yummy.naraka.client.util;
 
+import com.mojang.blaze3d.pipeline.RenderTarget;
+import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
+import com.yummy.naraka.client.renderer.NarakaRenderBuffers;
+import com.yummy.naraka.client.renderer.NarakaRenderTargets;
+import com.yummy.naraka.client.renderer.RenderTargetsAccess;
 import com.yummy.naraka.util.NarakaUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -19,6 +24,7 @@ import org.joml.*;
 import java.lang.Math;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.function.BiFunction;
 
 public class NarakaRenderUtils {
@@ -189,5 +195,17 @@ public class NarakaRenderUtils {
         vertexConsumer.addVertex(pose, width, 0, 0)
                 .setNormal(pose, 0, 1, 0)
                 .setColor(ARGB.color(alpha, color));
+    }
+
+    public static void endNarakaBatchesAndBlit() {
+        Minecraft minecraft = Minecraft.getInstance();
+        RenderSystem.outputDepthTextureOverride = minecraft.getMainRenderTarget().getDepthTextureView();
+        NarakaRenderBuffers.naraka$get().naraka$endAllBatches();
+        RenderSystem.outputDepthTextureOverride = null;
+
+        RenderTarget mainTarget = minecraft.getMainRenderTarget();
+        NarakaRenderTargets narakaRenderTargets = RenderTargetsAccess.naraka$get();
+        Objects.requireNonNull(mainTarget.getColorTextureView());
+        narakaRenderTargets.longinusCutout.blitAndBlendToTexture(mainTarget.getColorTextureView());
     }
 }

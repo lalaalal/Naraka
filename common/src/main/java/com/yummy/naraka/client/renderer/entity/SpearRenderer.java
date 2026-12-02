@@ -1,7 +1,6 @@
 package com.yummy.naraka.client.renderer.entity;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.yummy.naraka.client.NarakaClientContext;
 import com.yummy.naraka.client.NarakaModelLayers;
 import com.yummy.naraka.client.NarakaRenderTypes;
 import com.yummy.naraka.client.NarakaTextures;
@@ -81,16 +80,12 @@ public class SpearRenderer extends EntityRenderer<Spear, SpearRenderState> {
         poseStack.mulPose(renderState.xRotation);
         poseStack.translate(0, yOffset, 0);
 
-        if (renderState.isLonginus && NarakaClientContext.SHADER_ENABLED.getValue()) {
-            renderNonShaderLonginus(model, renderState.ageInTicks, poseStack, submitNodeCollector);
-        } else {
-            if (renderState.isLonginus)
-                renderState.lightCoords = LightCoordsUtil.FULL_BRIGHT;
-            RenderType renderType = model.renderType(getTextureLocation(renderState));
-            submitNodeCollector.order(0).submitModel(model, renderState, poseStack, renderType, renderState.lightCoords, OverlayTexture.NO_OVERLAY, renderState.outlineColor, null);
-            if (renderState.hasFoil)
-                submitNodeCollector.order(1).submitModel(model, renderState, poseStack, RenderTypes.entityGlint(), renderState.lightCoords, OverlayTexture.NO_OVERLAY, renderState.outlineColor, null);
-        }
+        if (renderState.isLonginus)
+            renderState.lightCoords = LightCoordsUtil.FULL_BRIGHT;
+        RenderType renderType = model.renderType(getTextureLocation(renderState));
+        submitNodeCollector.order(0).submitModel(model, renderState, poseStack, renderType, renderState.lightCoords, OverlayTexture.NO_OVERLAY, renderState.outlineColor, null);
+        if (renderState.hasFoil)
+            submitNodeCollector.order(1).submitModel(model, renderState, poseStack, RenderTypes.entityGlint(), renderState.lightCoords, OverlayTexture.NO_OVERLAY, renderState.outlineColor, null);
 
         poseStack.popPose();
     }

@@ -2,7 +2,6 @@ package com.yummy.naraka.client.layer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import com.yummy.naraka.client.NarakaClientContext;
 import com.yummy.naraka.client.NarakaModelLayers;
 import com.yummy.naraka.client.NarakaRenderTypes;
 import com.yummy.naraka.client.model.AbstractHerobrineModel;
@@ -50,7 +49,7 @@ public class HerobrineScarfLayer<S extends AbstractHerobrineRenderState, M exten
     }
 
     private RenderType getInsideRenderType(S renderState, WavingScarfTexture textureInfo) {
-        if (!renderState.finalModel || NarakaClientContext.SHADER_ENABLED.getValue())
+        if (!renderState.finalModel)
             return getOutsideRenderType(renderState, textureInfo);
         if (renderState.isShadow)
             return RenderTypes.entityTranslucent(textureInfo.texture(true));
