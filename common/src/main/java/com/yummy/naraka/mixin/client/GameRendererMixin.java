@@ -7,6 +7,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.textures.FilterMode;
 import com.mojang.blaze3d.textures.GpuSampler;
 import com.yummy.naraka.client.NarakaRenderPipelines;
+import com.yummy.naraka.client.renderer.NarakaRenderTargets;
 import com.yummy.naraka.client.renderer.RenderTargetsAccess;
 import com.yummy.naraka.client.renderer.uniform.UniformLayoutRegistry;
 import com.yummy.naraka.world.entity.data.DynamicPostEffectHelper;
@@ -28,6 +29,8 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.List;
+import java.util.Objects;
+import java.util.OptionalDouble;
 import java.util.OptionalInt;
 
 @Mixin(GameRenderer.class)
@@ -73,6 +76,23 @@ public abstract class GameRendererMixin {
     @Inject(method = "close", at = @At("RETURN"))
     public void onClose(CallbackInfo ci) {
         naraka$uniformLayoutRegistry.close();
+    }
+
+    @Inject(method = "renderLevel", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/GameRenderer;renderItemInHand(Lnet/minecraft/client/renderer/state/level/CameraRenderState;FLorg/joml/Matrix4fc;)V", shift = At.Shift.AFTER))
+    private void executeBloomComposite(DeltaTracker deltaTracker, CallbackInfo ci) {
+        RenderTarget mainTarget = this.minecraft.getMainRenderTarget();
+        NarakaRenderTargets narakaRenderTargets = RenderTargetsAccess.naraka$get();
+        GpuSampler sampler = RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR);
+        Objects.requireNonNull(mainTarget.getColorTextureView());
+        try (RenderPass renderPass = RenderSystem.getDevice()
+                .createCommandEncoder()
+                .createRenderPass(() -> "Bloom Composite", mainTarget.getColorTextureView(), OptionalInt.empty(), null, OptionalDouble.empty())
+        ) {
+            renderPass.bindTexture("MaskSampler", narakaRenderTargets.bloomMask.getColorTextureView(), sampler);
+            renderPass.bindTexture("BloomSampler", narakaRenderTargets.kawase[0].getColorTextureView(), sampler);
+            renderPass.setPipeline(NarakaRenderPipelines.BLOOM_COMPOSITE);
+            renderPass.draw(0, 3);
+        }
     }
 
     @Inject(method = "renderLevel", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/MultiBufferSource$BufferSource;endBatch()V", shift = At.Shift.AFTER))
