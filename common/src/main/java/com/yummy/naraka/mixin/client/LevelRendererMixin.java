@@ -103,7 +103,7 @@ public abstract class LevelRendererMixin implements RenderTargetsAccess, KawaseB
     }
 
     /**
-     * {@link KawaseBloomExecutor#naraka$tryExecuteKawase(RenderTarget)} must be called after {@link GameRenderer#renderLevel()}
+     * {@link KawaseBloomExecutor#naraka$tryExecuteBloomComposite(RenderTarget)} must be called after {@link GameRenderer#renderLevel()}
      * for iris, vitrial...
      */
     @Inject(method = "lambda$addMainPass$0", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/LevelRenderer;executeOutline(Lnet/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame;)V"))
@@ -139,7 +139,7 @@ public abstract class LevelRendererMixin implements RenderTargetsAccess, KawaseB
             narakaPreparedFrameExtension.naraka$executeBloomMask(renderPass);
         }
 
-        naraka$drawKawase("Bloom Mask", naraka$renderTargets.bloomMask, naraka$renderTargets.kawase[1], NarakaRenderPipelines.KAWASE_UP);
+        naraka$drawKawase("Bloom Mask", naraka$renderTargets.bloomMask, naraka$renderTargets.kawase[1], NarakaRenderPipelines.KAWASE_DOWN);
         for (int index = 1; index < naraka$renderTargets.kawase.length - 1; index++)
             naraka$drawKawase("Kawase Down", naraka$renderTargets.kawase[index], naraka$renderTargets.kawase[index + 1], NarakaRenderPipelines.KAWASE_DOWN);
         for (int index = naraka$renderTargets.kawase.length - 1; index > 0; index--)
@@ -147,7 +147,7 @@ public abstract class LevelRendererMixin implements RenderTargetsAccess, KawaseB
     }
 
     @Override
-    public void naraka$tryExecuteKawase(RenderTarget mainTarget) {
+    public void naraka$tryExecuteBloomComposite(RenderTarget mainTarget) {
         if (!naraka$currentFrameRendersBloom)
             return;
 

@@ -140,7 +140,7 @@ public class OriginHerobrineRenderer extends LivingEntityRenderer<OriginHerobrin
             poseStack.pushPose();
             poseStack.rotate(Axis.YN.rotationDegrees(cameraRenderState.yRot + 180));
             poseStack.translate(xOffset, 0, -0.005);
-            poseStack.scale(6 + halfIndex, 1, 1);
+            poseStack.scale(4 + halfIndex, 1, 1);
             ShinyEffectRenderer.submitShiny(alpha * 50, 100, scale, 0, true, soulType.color, poseStack, submitNodeCollector);
             poseStack.popPose();
 

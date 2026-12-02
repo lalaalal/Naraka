@@ -36,7 +36,6 @@ public final class NarakaRenderTypes {
     private static final RenderType BLOOM_MASK = RenderType.create(
             "bloom_mask",
             RenderSetup.builder(NarakaRenderPipelines.BLOOM_MASK)
-                    .sortOnUpload()
                     .createRenderSetup()
     );
 

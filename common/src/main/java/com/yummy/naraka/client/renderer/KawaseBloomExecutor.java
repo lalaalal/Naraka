@@ -8,5 +8,5 @@ public interface KawaseBloomExecutor {
         return (KawaseBloomExecutor) levelRenderer;
     }
 
-    void naraka$tryExecuteKawase(RenderTarget mainTarget);
+    void naraka$tryExecuteBloomComposite(RenderTarget mainTarget);
 }

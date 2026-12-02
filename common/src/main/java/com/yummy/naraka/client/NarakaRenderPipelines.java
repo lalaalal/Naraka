@@ -31,26 +31,30 @@ public final class NarakaRenderPipelines {
             .withColorTargetState(ColorTargetState.DEFAULT)
             .buildSnippet();
 
-    public static final RenderPipeline RYOIKI_MASK = RenderPipeline.builder(RenderPipelines.GLOBALS_SNIPPET)
-            .withBindGroupLayout(BindGroupLayouts.PROJECTION)
-            .withBindGroupLayout(BindGroupLayouts.DYNAMIC_TRANSFORMS)
-            .withVertexShader("core/position_color")
-            .withFragmentShader("core/position_color")
-            .withVertexBinding(0, DefaultVertexFormat.POSITION_COLOR)
-            .withPrimitiveTopology(PrimitiveTopology.QUADS)
-            .withLocation(NarakaMod.identifier("pipeline/ryoiki_mask"))
-            .withColorTargetState(ColorTargetState.DEFAULT)
-            .withDepthStencilState(DepthStencilState.DEFAULT)
-            .build();
+    public static final RenderPipeline RYOIKI_MASK = RenderPipelineRegistry.register(
+            RenderPipeline.builder(RenderPipelines.GLOBALS_SNIPPET)
+                    .withBindGroupLayout(BindGroupLayouts.PROJECTION)
+                    .withBindGroupLayout(BindGroupLayouts.DYNAMIC_TRANSFORMS)
+                    .withVertexShader("core/position_color")
+                    .withFragmentShader("core/position_color")
+                    .withVertexBinding(0, DefaultVertexFormat.POSITION_COLOR)
+                    .withPrimitiveTopology(PrimitiveTopology.QUADS)
+                    .withLocation(NarakaMod.identifier("pipeline/ryoiki_mask"))
+                    .withColorTargetState(ColorTargetState.DEFAULT)
+                    .withDepthStencilState(DepthStencilState.DEFAULT)
+                    .build()
+    );
 
-    public static final RenderPipeline CLEAR_HAND_MASK = RenderPipeline.builder()
-            .withVertexShader("core/screenquad")
-            .withFragmentShader(NarakaMod.identifier("core/clear_hand_mask"))
-            .withLocation(NarakaMod.identifier("pipeline/clear_hand_mask"))
-            .withPrimitiveTopology(PrimitiveTopology.TRIANGLES)
-            .withBindGroupLayout(BindGroupLayouts.IN_SAMPLER)
-            .withColorTargetState(ColorTargetState.DEFAULT)
-            .build();
+    public static final RenderPipeline CLEAR_HAND_MASK = RenderPipelineRegistry.register(
+            RenderPipeline.builder()
+                    .withVertexShader("core/screenquad")
+                    .withFragmentShader(NarakaMod.identifier("core/clear_hand_mask"))
+                    .withLocation(NarakaMod.identifier("pipeline/clear_hand_mask"))
+                    .withPrimitiveTopology(PrimitiveTopology.TRIANGLES)
+                    .withBindGroupLayout(BindGroupLayouts.IN_SAMPLER)
+                    .withColorTargetState(ColorTargetState.DEFAULT)
+                    .build()
+    );
 
     public static final RenderPipeline LONGINUS_CUTOUT = RenderPipelineRegistry.register(
             RenderPipeline.builder(LONGINUS_SNIPPET)

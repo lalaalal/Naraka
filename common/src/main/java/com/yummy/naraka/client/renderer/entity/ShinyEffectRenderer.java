@@ -80,7 +80,7 @@ public class ShinyEffectRenderer extends EntityRenderer<ShinyEffect, ShinyEffect
         float width = NarakaUtils.interpolate(tick / lifetime, 0, 20, NarakaUtils::fastStepIn);
         float height = NarakaUtils.interpolate(tick / lifetime, 0.1f, 0, NarakaUtils::fastStepOut);
 
-        submitNodeCollector.order(1).submitCustomGeometry(poseStack, NarakaRenderTypes.bloomMask(), renderRhombus(width * 0.75f, height * 5f, 0x66, color));
+        submitNodeCollector.order(1).submitCustomGeometry(poseStack, NarakaRenderTypes.bloomMask(), renderRhombus(width * 0.75f, height * 5f, 0x88, color));
         submitNodeCollector.order(0).submitCustomGeometry(poseStack, renderType, renderRhombus(width, height, 0xff, 0xffffff));
 
         poseStack.popPose();
