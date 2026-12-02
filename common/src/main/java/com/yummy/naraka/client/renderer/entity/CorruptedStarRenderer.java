@@ -15,7 +15,6 @@ import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.util.ARGB;
@@ -86,8 +85,8 @@ public class CorruptedStarRenderer extends LightTailEntityRenderer<CorruptedStar
         poseStack.rotateAround(new Quaternionf().setAngleAxis(Mth.PI / 3, NarakaRenderUtils.SIN_45, 0, NarakaRenderUtils.SIN_45), 0, 0.25f, 0);
         poseStack.rotateAround(Axis.YP.rotationDegrees(rotation), 0, 0.25f, 0);
         poseStack.rotateAround(Axis.ZP.rotationDegrees(rotation), 0, 0.25f, 0);
-        submitNodeCollector.order(10).submitModelPart(inner, poseStack, NarakaRenderTypes.emissive(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, null, ARGB.white(0.67f * entityRenderState.alphaMultiplier), null);
-        submitNodeCollector.order(10).submitModelPart(outer, poseStack, NarakaRenderTypes.emissive(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, null, ARGB.color(0.73f * entityRenderState.alphaMultiplier, entityRenderState.tailColor), null);
+        submitNodeCollector.order(1).submitModelPart(inner, poseStack, NarakaRenderTypes.emissive(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, null, ARGB.white(0.67f * entityRenderState.alphaMultiplier), null);
+        submitNodeCollector.order(1).submitModelPart(outer, poseStack, NarakaRenderTypes.bloomMask(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, null, ARGB.color(0.73f * entityRenderState.alphaMultiplier, entityRenderState.tailColor), null);
 
         poseStack.popPose();
 
@@ -95,7 +94,7 @@ public class CorruptedStarRenderer extends LightTailEntityRenderer<CorruptedStar
         if (0 <= tick && tick <= entityRenderState.shineLifetime) {
             poseStack.pushPose();
             poseStack.translate(0, 0.25f, 0);
-            ShinyEffectRenderer.submitShiny(tick, entityRenderState.shineLifetime, entityRenderState.shineScale, entityRenderState.verticalShine, entityRenderState.tailColor, poseStack, submitNodeCollector, cameraRenderState);
+            ShinyEffectRenderer.submitShiny(tick, entityRenderState.shineLifetime, entityRenderState.shineScale, entityRenderState.verticalShine, entityRenderState.tailColor, poseStack, submitNodeCollector, cameraRenderState, NarakaRenderTypes.bloomMask());
             poseStack.popPose();
         }
         submitTargetPoint(entityRenderState, poseStack, submitNodeCollector);
@@ -117,7 +116,7 @@ public class CorruptedStarRenderer extends LightTailEntityRenderer<CorruptedStar
         poseStack.mulPose(Axis.YN.rotationDegrees(player.getYRot() + 180));
         float width = NarakaUtils.interpolate(Math.min(tickPart / 10, 1), 0, 0.05f, NarakaUtils::fastStepOut);
 
-        submitNodeCollector.submitCustomGeometry(poseStack, RenderTypes.lightning(), (pose, vertexConsumer) -> {
+        submitNodeCollector.submitCustomGeometry(poseStack, NarakaRenderTypes.bloomMask(), (pose, vertexConsumer) -> {
             renderTargetPoint(pose, vertexConsumer, 0.25f, width, 1.5f, 0xab, entityRenderState.tailColor);
         });
 

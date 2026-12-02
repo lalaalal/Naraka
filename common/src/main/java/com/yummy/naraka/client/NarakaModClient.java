@@ -12,6 +12,7 @@ import com.yummy.naraka.client.gui.hud.WhiteHud;
 import com.yummy.naraka.client.init.*;
 import com.yummy.naraka.client.particle.*;
 import com.yummy.naraka.client.renderer.ItemRenderRegistry;
+import com.yummy.naraka.client.renderer.NarakaRenderTargets;
 import com.yummy.naraka.client.renderer.NarakaSkyRenderer;
 import com.yummy.naraka.client.renderer.blockentity.NarakaPortalBlockEntityRenderer;
 import com.yummy.naraka.client.renderer.blockentity.SoulSmithingBlockEntityRenderer;
@@ -55,6 +56,9 @@ public final class NarakaModClient {
         registerKeyMappings();
         DimensionSkyRendererRegistry.register(NarakaDimensions.NARAKA, NarakaSkyRenderer::new);
         BuiltinResourcePackRegistry.register(NarakaMod.identifier("naraka_alternative"), Component.literal("Naraka Alternative"));
+
+        LevelRenderTargetBundleRegistry.register(NarakaRenderTargets.RYOIKI_MASK, narakaRenderTargets -> narakaRenderTargets.ryoikiMask);
+        LevelRenderTargetBundleRegistry.register(NarakaRenderTargets.BLOOM_MASK, narakaRenderTargets -> narakaRenderTargets.bloomMask);
 
         AnimationMapper.initialize();
 

@@ -1,6 +1,13 @@
 package com.yummy.naraka.mixin.client;
 
+import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.resource.CrossFrameResourcePool;
+import com.mojang.blaze3d.systems.RenderPass;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.textures.FilterMode;
+import com.mojang.blaze3d.textures.GpuSampler;
+import com.yummy.naraka.client.NarakaRenderPipelines;
+import com.yummy.naraka.client.renderer.RenderTargetsAccess;
 import com.yummy.naraka.client.renderer.uniform.UniformLayoutRegistry;
 import com.yummy.naraka.world.entity.data.DynamicPostEffectHelper;
 import net.minecraft.client.Camera;
@@ -21,6 +28,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.List;
+import java.util.OptionalInt;
 
 @Mixin(GameRenderer.class)
 public abstract class GameRendererMixin {
@@ -63,7 +71,28 @@ public abstract class GameRendererMixin {
     }
 
     @Inject(method = "close", at = @At("RETURN"))
-    public void closePostEffectUniformLayout(CallbackInfo ci) {
+    public void onClose(CallbackInfo ci) {
         naraka$uniformLayoutRegistry.close();
+    }
+
+    @Inject(method = "renderLevel", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/MultiBufferSource$BufferSource;endBatch()V", shift = At.Shift.AFTER))
+    private void clearHandMask(CallbackInfo ci) {
+        naraka$clearHandMask("Ryoiki Mask", RenderTargetsAccess.naraka$get().ryoikiMask);
+    }
+
+    @Unique
+    private void naraka$clearHandMask(String name, RenderTarget renderTarget) {
+        if (renderTarget.getColorTextureView() == null)
+            return;
+        RenderTarget mainTarget = this.minecraft.getMainRenderTarget();
+        GpuSampler sampler = RenderSystem.getSamplerCache().getClampToEdge(FilterMode.NEAREST);
+
+        try (RenderPass renderPass = RenderSystem.getDevice()
+                .createCommandEncoder()
+                .createRenderPass(() -> "Clear hand from " + name, renderTarget.getColorTextureView(), OptionalInt.empty())) {
+            renderPass.bindTexture("InSampler", mainTarget.getDepthTextureView(), sampler);
+            renderPass.setPipeline(NarakaRenderPipelines.CLEAR_HAND_MASK);
+            renderPass.draw(0, 3);
+        }
     }
 }
