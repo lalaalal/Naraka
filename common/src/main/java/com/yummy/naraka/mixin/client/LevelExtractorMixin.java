@@ -62,7 +62,8 @@ public abstract class LevelExtractorMixin {
 
     @ModifyExpressionValue(method = "extract", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/ARGB;colorFromVector4f(Lorg/joml/Vector4fc;)I"))
     private int modifyCloudColor(int original) {
-        if (NarakaClientContext.ENABLE_HEROBRINE_SKY.getValue()) return 0x88ffffff;
+        if (NarakaClientContext.ENABLE_HEROBRINE_SKY.getValue())
+            return 0x50ffffff;
         return original;
     }
 

@@ -88,11 +88,10 @@ public abstract class LevelRendererMixin implements RenderTargetsAccess, KawaseB
 
     @Inject(method = "lambda$render$0", at = @At("RETURN"))
     private void clearRyoikiMask(Vector4f fogColor, CallbackInfo ci) {
-        if (naraka$renderTargets.ryoikiMask.getColorTexture() == null || naraka$renderTargets.ryoikiMask.getDepthTexture() == null)
-            return;
+        Objects.requireNonNull(naraka$renderTargets.ryoikiMask.getColorTexture());
         RenderSystem.getDevice()
                 .createCommandEncoder()
-                .clearColorAndDepthTextures(naraka$renderTargets.ryoikiMask.getColorTexture(), new Vector4f(), naraka$renderTargets.ryoikiMask.getDepthTexture(), 0);
+                .clearColorTexture(naraka$renderTargets.ryoikiMask.getColorTexture(), new Vector4f());
     }
 
     @Inject(method = "addMainPass", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/framegraph/FramePass;executes(Ljava/lang/Runnable;)V"))

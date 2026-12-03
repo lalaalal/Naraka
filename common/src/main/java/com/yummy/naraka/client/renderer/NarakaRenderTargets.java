@@ -21,7 +21,7 @@ public class NarakaRenderTargets {
         int width = window.getWidth();
         int height = window.getHeight();
 
-        ryoikiMask = new TextureTarget("Ryoiki Mask", width, height, GpuFormat.RGBA8_UNORM, GpuFormat.D32_FLOAT);
+        ryoikiMask = new TextureTarget("Ryoiki Mask", width, height, GpuFormat.RGBA8_UNORM, null);
         bloomMask = new TextureTarget("Bloom Mask", width, height, GpuFormat.RGBA8_UNORM, null);
 
         int div = 1;
