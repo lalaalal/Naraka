@@ -20,6 +20,7 @@ public abstract class PostPassMixin implements PostEffectUniformExtension {
     @Shadow
     @Final
     private EffectInstance effect;
+
     @Unique
     @Nullable
     ResourceLocation naraka$dynamicPostEffect;

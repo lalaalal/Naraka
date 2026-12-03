@@ -1,0 +1,10 @@
+{
+  "vertex": "naraka:blit",
+  "fragment": "naraka:clear_hand_mask",
+  "samplers": [
+    {
+      "name": "InSampler"
+    }
+  ],
+  "uniforms": []
+}

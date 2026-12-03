@@ -13,9 +13,9 @@ public final class NarakaShaders {
     @Nullable
     private static ShaderInstance longinusCutout;
     @Nullable
-    private static ShaderInstance space;
+    private static ShaderInstance ryoikiMask;
     @Nullable
-    private static ShaderInstance spaceCutout;
+    private static ShaderInstance clearHandMask;
 
     public static ShaderInstance longinus() {
         if (longinus == null)
@@ -29,16 +29,16 @@ public final class NarakaShaders {
         return longinusCutout;
     }
 
-    public static ShaderInstance space() {
-        if (space == null)
-            throw new IllegalStateException("space shader is not initialized");
-        return space;
+    public static ShaderInstance ryoikiMask() {
+        if (ryoikiMask == null)
+            throw new IllegalStateException("ryoiki_mask is not initialized");
+        return ryoikiMask;
     }
 
-    public static ShaderInstance spaceCutout() {
-        if (spaceCutout == null)
-            throw new IllegalStateException("space_cutout shader is not initialized");
-        return spaceCutout;
+    public static ShaderInstance clearHandMask() {
+        if (clearHandMask == null)
+            throw new IllegalStateException("clear_hand_mask is not initialized");
+        return clearHandMask;
     }
 
     public static void initialize() {
@@ -48,11 +48,11 @@ public final class NarakaShaders {
         ShaderRegistry.register(NarakaMod.location("longinus_cutout"), DefaultVertexFormat.POSITION_TEX, shaderInstance -> {
             longinusCutout = shaderInstance;
         });
-        ShaderRegistry.register(NarakaMod.location("space"), DefaultVertexFormat.POSITION, shaderInstance -> {
-            space = shaderInstance;
+        ShaderRegistry.register(NarakaMod.location("ryoiki_mask"), DefaultVertexFormat.POSITION_COLOR, shaderInstance -> {
+            ryoikiMask = shaderInstance;
         });
-        ShaderRegistry.register(NarakaMod.location("space_cutout"), DefaultVertexFormat.POSITION_TEX, shaderInstance -> {
-            spaceCutout = shaderInstance;
+        ShaderRegistry.register(NarakaMod.location("clear_hand_mask"), DefaultVertexFormat.POSITION, shaderInstance -> {
+            clearHandMask = shaderInstance;
         });
     }
 }

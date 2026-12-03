@@ -50,6 +50,19 @@ public final class NarakaRenderTypes {
                     .createCompositeState(false)
     );
 
+    private static final RenderType RYOIKI_MASK = RenderType.create(
+            "ryoiki_mask",
+            DefaultVertexFormat.POSITION_COLOR,
+            VertexFormat.Mode.QUADS,
+            1536,
+            false,
+            false,
+            RenderType.CompositeState.builder()
+                    .setShaderState(new RenderStateShard.ShaderStateShard(NarakaShaders::ryoikiMask))
+                    .setOutputState(NarakaRenderStateShards.RYOIKI_MASK_TARGET)
+                    .createCompositeState(false)
+    );
+
     public static RenderType longinus() {
         return LONGINUS;
     }
@@ -60,6 +73,10 @@ public final class NarakaRenderTypes {
 
     public static RenderType emissive() {
         return RenderType.lightning();
+    }
+
+    public static RenderType ryoikiMask() {
+        return RYOIKI_MASK;
     }
 
     public static void initialize() {

@@ -1,12 +1,19 @@
 {
   "targets": [
-    "swap"
+    "swap",
+    "naraka:ryoiki_mask"
   ],
   "passes": [
     {
       "name": "naraka:ryoiki_gray",
       "intarget": "minecraft:main",
-      "outtarget": "swap"
+      "outtarget": "swap",
+      "auxtargets": [
+        {
+          "name": "RyoikiMaskSampler",
+          "id": "naraka:ryoiki_mask"
+        }
+      ]
     },
     {
       "name": "blit",

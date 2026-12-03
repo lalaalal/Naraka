@@ -105,7 +105,7 @@ public class NarakaSkillUtils {
 
     public static void sendRyoikiTenkai(ServerPlayer player, RyoikiTenkaiConfig config) {
         ResourceLocation postEffectId = config.type().id();
-        DynamicPostEffectHelper.addDynamicPostEffects(player, NarakaPostEffects.CHROMATIC_ABERRATION, postEffectId);
+        DynamicPostEffectHelper.addDynamicPostEffects(player, postEffectId, NarakaPostEffects.CHROMATIC_ABERRATION);
         NetworkManager.clientbound().send(player, new PostEffectConfigPacket(ChromaticAberrationConfig.DISTORTION_ONLY));
         registerPostEffectRemoveJob(player, NarakaPostEffects.CHROMATIC_ABERRATION, 50);
 

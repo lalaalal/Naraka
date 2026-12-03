@@ -28,6 +28,7 @@
     "client.MusicManagerMixin",
     "client.PostChainMixin",
     "client.PostPassMixin",
+    "client.RenderBuffersMixin",
     "client.ScreenEffectRendererMixin",
     "client.SoundEngineMixin",
     "client.SoundManagerMixin",

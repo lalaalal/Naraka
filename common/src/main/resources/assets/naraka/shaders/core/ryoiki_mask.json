@@ -1,11 +1,7 @@
 {
-  "vertex": "naraka:longinus",
-  "fragment": "naraka:space",
-  "samplers": [
-    {
-      "name": "Sampler0"
-    }
-  ],
+  "vertex": "minecraft:position_color",
+  "fragment": "minecraft:position_color",
+  "samplers": [],
   "uniforms": [
     {
       "name": "ModelViewMat",
@@ -54,11 +50,14 @@
       ]
     },
     {
-      "name": "GameTime",
+      "name": "ColorModulator",
       "type": "float",
-      "count": 1,
+      "count": 4,
       "values": [
-        0.0
+        1.0,
+        1.0,
+        1.0,
+        1.0
       ]
     }
   ]
