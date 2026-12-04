@@ -2,7 +2,7 @@ import com.hypherionmc.modpublisher.properties.ModLoader
 
 plugins {
     id 'multiloader-loader'
-    id 'fabric-loom'
+    id 'net.fabricmc.fabric-loom-remap'
 }
 
 dependencies {
@@ -18,15 +18,14 @@ dependencies {
     modImplementation "maven.modrinth:jade:${jade_version}+fabric"
     modImplementation "maven.modrinth:modmenu:${modmenu_version}"
     modImplementation "me.shedaniel.cloth:cloth-config-fabric:${cloth_config_version}"
+
+    modCompileOnly "maven.modrinth:iris:1.8.14-beta.1+1.21.1-fabric"
 }
 
 loom {
     def aw = file("src/main/resources/${mod_id}.fabric.accesswidener")
     if (aw.exists()) {
         accessWidenerPath.set(aw)
-    }
-    mixin {
-        defaultRefmapName.set("${mod_id}.refmap.json")
     }
     runs {
         configureEach {

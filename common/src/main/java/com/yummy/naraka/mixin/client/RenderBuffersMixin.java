@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.ByteBufferBuilder;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.yummy.naraka.client.RenderTypeGroup;
 import com.yummy.naraka.client.renderer.NarakaRenderBuffers;
+import com.yummy.naraka.util.IrisCompat;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderBuffers;
 import net.minecraft.client.renderer.RenderType;
@@ -39,6 +40,8 @@ public abstract class RenderBuffersMixin implements NarakaRenderBuffers {
 
     @Override
     public VertexConsumer naraka$getBuffer(RenderType renderType, VertexConsumer fallback) {
+        if (IrisCompat.isRenderingShadowPass())
+            return fallback;
         return RenderTypeGroup.get(renderType)
                 .map(naraka$buffers::get)
                 .map(bufferSource -> bufferSource.getBuffer(renderType))

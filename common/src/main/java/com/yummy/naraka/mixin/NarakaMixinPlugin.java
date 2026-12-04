@@ -1,5 +1,6 @@
-package com.yummy.naraka.fabric.mixin;
+package com.yummy.naraka.mixin;
 
+import com.yummy.naraka.Platform;
 import org.objectweb.asm.tree.ClassNode;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
@@ -8,20 +9,22 @@ import javax.annotation.Nullable;
 import java.util.List;
 import java.util.Set;
 
-public class NarakaMixinConfigPlugin implements IMixinConfigPlugin {
+public class NarakaMixinPlugin implements IMixinConfigPlugin {
     @Override
     public void onLoad(String mixinPackage) {
 
     }
 
-    @Override
     @Nullable
+    @Override
     public String getRefMapperConfig() {
         return null;
     }
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
+        if (mixinClassName.startsWith("com.yummy.naraka.mixin.iris"))
+            return Platform.getInstance().modExists("iris");
         return true;
     }
 

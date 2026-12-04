@@ -11,6 +11,7 @@ import com.yummy.naraka.client.NarakaShaders;
 import com.yummy.naraka.client.renderer.NarakaRenderTargets;
 import com.yummy.naraka.client.renderer.RenderTargetsAccess;
 import com.yummy.naraka.client.renderer.uniform.UniformLayoutRegistry;
+import com.yummy.naraka.util.IrisCompat;
 import com.yummy.naraka.world.entity.data.DynamicPostEffectHelper;
 import net.minecraft.client.Camera;
 import net.minecraft.client.DeltaTracker;
@@ -104,6 +105,9 @@ public abstract class GameRendererMixin {
 
     @Inject(method = "renderItemInHand", at = @At(value = "INVOKE", target = "Lorg/joml/Matrix4fStack;popMatrix()Lorg/joml/Matrix4fStack;"))
     private void clearRyoikiHandMask(Camera camera, float partialTick, Matrix4f projectionMatrix, CallbackInfo ci) {
+        if (IrisCompat.IRIS_LOADED)
+            return;
+
         RenderTarget mainTarget = Minecraft.getInstance().getMainRenderTarget();
         RenderTarget ryoikiMask = RenderTargetsAccess.naraka$get().ryoikiMask;
 
@@ -135,10 +139,7 @@ public abstract class GameRendererMixin {
 
         RenderSystem.disableDepthTest();
         RenderSystem.enableBlend();
-        RenderSystem.blendFunc(
-                GlStateManager.SourceFactor.SRC_ALPHA,
-                GlStateManager.DestFactor.ONE
-        );
+        RenderSystem.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE);
 
         ShaderInstance shaderInstance = Objects.requireNonNull(NarakaShaders.bloomComposite());
         shaderInstance.setSampler("MaskSampler", narakaRenderTargets.bloomMask.getColorTextureId());

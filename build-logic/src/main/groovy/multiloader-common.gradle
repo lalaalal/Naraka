@@ -48,7 +48,6 @@ repositories {
             includeGroup "maven.modrinth"
         }
     }
-
     maven {
         name = 'BlameJared'
         url = 'https://maven.blamejared.com'

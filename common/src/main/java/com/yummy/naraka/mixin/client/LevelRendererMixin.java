@@ -33,7 +33,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import javax.annotation.Nullable;
 
-@Mixin(LevelRenderer.class)
+@Mixin(value = LevelRenderer.class, priority = 900)
 public abstract class LevelRendererMixin implements RenderTargetsAccess {
     @Shadow
     @Nullable
@@ -61,8 +61,8 @@ public abstract class LevelRendererMixin implements RenderTargetsAccess {
         naraka$renderTargets.clear();
     }
 
-    @Inject(method = "renderLevel", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Options;getCloudsType()Lnet/minecraft/client/CloudStatus;"))
-    private void endRyoikiMaskBuffer(DeltaTracker deltaTracker, boolean renderBlockOutline, Camera camera, GameRenderer gameRenderer, LightTexture lightTexture, Matrix4f frustumMatrix, Matrix4f projectionMatrix, CallbackInfo ci) {
+    @Inject(method = "renderLevel", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/MultiBufferSource$BufferSource;endLastBatch()V", shift = At.Shift.AFTER))
+    private void endBatches(DeltaTracker deltaTracker, boolean renderBlockOutline, Camera camera, GameRenderer gameRenderer, LightTexture lightTexture, Matrix4f frustumMatrix, Matrix4f projectionMatrix, CallbackInfo ci) {
         naraka$renderTargets.ryoikiMask.copyDepthFrom(minecraft.getMainRenderTarget());
         NarakaRenderBuffers.naraka$get()
                 .naraka$getBufferSource(RenderTypeGroup.RYOIKI_MASK)
