@@ -1,9 +1,7 @@
 package com.yummy.naraka.client.renderer.entity;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import com.yummy.naraka.client.NarakaClientContext;
 import com.yummy.naraka.client.NarakaModelLayers;
 import com.yummy.naraka.client.NarakaTextures;
 import com.yummy.naraka.client.model.SpearModel;
@@ -19,7 +17,6 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntityType;
@@ -74,36 +71,12 @@ public class SpearRenderer<T extends Spear> extends EntityRenderer<T> {
         poseStack.mulPose(xRotation);
         poseStack.translate(0, yOffset, 0);
 
-        float ageInTicks = entity.tickCount + partialTick;
         boolean isLonginus = entity.getType() == NarakaEntityTypes.THROWN_SPEAR_OF_LONGINUS.get();
-        if (isLonginus && NarakaClientContext.SHADER_ENABLED.getValue()) {
-            renderNonShaderLonginus(model, ageInTicks, poseStack, bufferSource);
-        } else {
-            if (isLonginus)
-                packedLight = LightTexture.FULL_BRIGHT;
-            RenderType renderType = model.renderType(getTextureLocation(entity));
-            NarakaRenderUtils.submitModelWithFoilRenderTypes(model, poseStack, renderType, bufferSource, packedLight, entity.hasFoil());
-        }
+        if (isLonginus)
+            packedLight = LightTexture.FULL_BRIGHT;
+        RenderType renderType = model.renderType(getTextureLocation(entity));
+        NarakaRenderUtils.submitModelWithFoilRenderTypes(model, poseStack, renderType, bufferSource, packedLight, entity.hasFoil());
 
-        poseStack.popPose();
-    }
-
-    public static void renderNonShaderLonginus(EntityModel<? extends Spear> model, float ageInTicks, PoseStack poseStack, MultiBufferSource bufferSource) {
-        poseStack.pushPose();
-        VertexConsumer vertexConsumer = bufferSource.getBuffer(RenderType.entityCutout(NarakaTextures.LONGINUS));
-        model.renderToBuffer(poseStack, vertexConsumer, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0xff000000);
-        poseStack.popPose();
-
-        renderLonginus(model, ageInTicks, 0.001f, 0.01f, poseStack, bufferSource);
-        renderLonginus(model, ageInTicks, 0.002f, 0.005f, poseStack, bufferSource);
-        renderLonginus(model, ageInTicks, 0.0015f, 0.0025f, poseStack, bufferSource);
-    }
-
-    private static void renderLonginus(EntityModel<? extends Spear> model, float ageInTicks, float uMultiplier, float vMultiplier, PoseStack poseStack, MultiBufferSource bufferSource) {
-        poseStack.pushPose();
-        RenderType renderType = RenderType.energySwirl(NarakaTextures.LONGINUS, (ageInTicks * uMultiplier) % 1, (ageInTicks * vMultiplier) % 1);
-        VertexConsumer vertexConsumer = bufferSource.getBuffer(renderType);
-        model.renderToBuffer(poseStack, vertexConsumer, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
         poseStack.popPose();
     }
 }

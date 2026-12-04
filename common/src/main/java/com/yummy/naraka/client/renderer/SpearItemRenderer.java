@@ -7,7 +7,6 @@ import com.yummy.naraka.client.NarakaModelLayers;
 import com.yummy.naraka.client.NarakaTextures;
 import com.yummy.naraka.client.model.SpearModel;
 import com.yummy.naraka.client.model.SpearOfLonginusModel;
-import com.yummy.naraka.client.renderer.entity.SpearRenderer;
 import com.yummy.naraka.world.entity.Spear;
 import com.yummy.naraka.world.item.NarakaItems;
 import net.minecraft.client.Minecraft;
@@ -94,21 +93,11 @@ public class SpearItemRenderer implements CustomRenderManager.CustomItemRenderer
             poseStack.pushPose();
             applyTransform(item, context, poseStack);
 
-            if (item == NarakaItems.SPEAR_OF_LONGINUS_ITEM.get())
-                renderNonShaderLonginus(model, poseStack, bufferSource);
             RenderType renderType = model.renderType(textureLocation);
             VertexConsumer vertexConsumer = getBuffer(bufferSource, renderType, stack);
             model.renderToBuffer(poseStack, vertexConsumer, packedLight, packedOverlay, 0xffffffff);
             poseStack.popPose();
         }
-    }
-
-    private void renderNonShaderLonginus(EntityModel<? extends Spear> model, PoseStack poseStack, MultiBufferSource bufferSource) {
-        if (minecraft.player == null)
-            return;
-        int tickCount = minecraft.player.tickCount;
-        float partialTicks = minecraft.getTimer().getGameTimeDeltaPartialTick(true);
-        SpearRenderer.renderNonShaderLonginus(model, tickCount + partialTicks, poseStack, bufferSource);
     }
 
     private void applyTransform(Item item, ItemDisplayContext context, PoseStack poseStack) {

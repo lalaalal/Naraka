@@ -3,7 +3,6 @@ package com.yummy.naraka.client.renderer.entity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import com.yummy.naraka.client.NarakaClientContext;
 import com.yummy.naraka.client.NarakaRenderTypes;
 import com.yummy.naraka.client.NarakaTextures;
 import com.yummy.naraka.client.util.NarakaRenderUtils;
@@ -34,8 +33,6 @@ public class NarakaPortalRenderer extends EntityRenderer<NarakaPortal> {
     }
 
     private RenderType getRenderType() {
-        if (NarakaClientContext.SHADER_ENABLED.getValue())
-            return RenderType.entityTranslucent(NarakaTextures.AREA_EFFECT);
         return NarakaRenderTypes.longinus();
     }
 

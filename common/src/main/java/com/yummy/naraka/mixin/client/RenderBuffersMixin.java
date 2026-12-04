@@ -20,20 +20,37 @@ import java.util.Map;
 
 @Mixin(RenderBuffers.class)
 public abstract class RenderBuffersMixin implements NarakaRenderBuffers {
+    @SuppressWarnings("NotNullFieldNotInitialized")
     @Unique
-    private final Map<RenderTypeGroup, MultiBufferSource.BufferSource> naraka$buffers = new HashMap<>();
+    private Map<RenderTypeGroup, MultiBufferSource.BufferSource> naraka$buffers;
+
+    @SuppressWarnings("NotNullFieldNotInitialized")
+    @Unique
+    private MultiBufferSource.BufferSource naraka$handBuffer;
 
     @Unique
-    private void naraka$register(RenderTypeGroup group) {
+    private BufferSourceExtension naraka$register(RenderTypeGroup group) {
         MultiBufferSource.BufferSource bufferSource = MultiBufferSource.immediate(new ByteBufferBuilder(1536));
-        ((BufferSourceExtension) bufferSource).naraka$disableEarlyFlush();
+        BufferSourceExtension extension = (BufferSourceExtension) bufferSource;
+        extension.naraka$disableEarlyFlush();
         naraka$buffers.put(group, bufferSource);
+
+        return extension;
     }
 
     @Inject(method = "<init>", at = @At("RETURN"))
     private void initialize(int bufferCount, CallbackInfo ci) {
+        naraka$buffers = new HashMap<>();
+        naraka$handBuffer = MultiBufferSource.immediate(new ByteBufferBuilder(1536));
+
         naraka$register(RenderTypeGroup.RYOIKI_MASK);
         naraka$register(RenderTypeGroup.BLOOM_MASK);
+        naraka$register(RenderTypeGroup.LONGINUS).naraka$alwaysFixedBufferBuilder();
+    }
+
+    @Override
+    public MultiBufferSource.BufferSource naraka$getHandBuffer() {
+        return naraka$handBuffer;
     }
 
     @Override
@@ -45,6 +62,8 @@ public abstract class RenderBuffersMixin implements NarakaRenderBuffers {
     public VertexConsumer naraka$getBuffer(RenderType renderType, VertexConsumer fallback) {
         if (IrisCompat.isRenderingShadowPass())
             return fallback;
+        if (IrisCompat.isRenderingHand())
+            return naraka$handBuffer.getBuffer(renderType);
         return RenderTypeGroup.get(renderType)
                 .map(naraka$buffers::get)
                 .map(bufferSource -> bufferSource.getBuffer(renderType))

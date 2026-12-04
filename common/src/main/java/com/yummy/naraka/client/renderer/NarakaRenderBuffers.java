@@ -11,6 +11,8 @@ public interface NarakaRenderBuffers {
         return (NarakaRenderBuffers) Minecraft.getInstance().renderBuffers();
     }
 
+    MultiBufferSource.BufferSource naraka$getHandBuffer();
+
     MultiBufferSource.BufferSource naraka$getBufferSource(RenderTypeGroup group);
 
     VertexConsumer naraka$getBuffer(RenderType renderType, VertexConsumer fallback);

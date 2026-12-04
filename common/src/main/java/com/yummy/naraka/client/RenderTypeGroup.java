@@ -11,6 +11,7 @@ public class RenderTypeGroup {
 
     public static final RenderTypeGroup RYOIKI_MASK = create();
     public static final RenderTypeGroup BLOOM_MASK = create();
+    public static final RenderTypeGroup LONGINUS = create();
 
     private final Set<RenderType> renderTypes = new HashSet<>();
 

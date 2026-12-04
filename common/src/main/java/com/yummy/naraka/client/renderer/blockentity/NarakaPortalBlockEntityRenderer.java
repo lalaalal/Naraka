@@ -2,7 +2,6 @@ package com.yummy.naraka.client.renderer.blockentity;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.yummy.naraka.client.NarakaClientContext;
 import com.yummy.naraka.client.NarakaRenderTypes;
 import com.yummy.naraka.client.NarakaTextures;
 import com.yummy.naraka.client.util.NarakaRenderUtils;
@@ -30,8 +29,6 @@ public class NarakaPortalBlockEntityRenderer implements BlockEntityRenderer<Nara
     }
 
     public RenderType getRenderType(NarakaPortalBlockEntity blockEntity) {
-        if (NarakaClientContext.SHADER_ENABLED.getValue())
-            return RenderType.entityTranslucent(getTextureLocation(blockEntity));
         return NarakaRenderTypes.longinusCutout(getTextureLocation(blockEntity));
     }
 
@@ -43,8 +40,7 @@ public class NarakaPortalBlockEntityRenderer implements BlockEntityRenderer<Nara
         RenderType renderType = getRenderType(blockEntity);
         VertexConsumer vertexConsumer = bufferSource.getBuffer(renderType);
         NarakaRenderUtils.renderFlatImage(poseStack.last(), vertexConsumer, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0xbbffffff, Direction.Axis.Z, false);
-        if (!NarakaClientContext.SHADER_ENABLED.getValue())
-            NarakaRenderUtils.renderFlatImage(poseStack.last(), vertexConsumer, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0xbbffffff, Direction.Axis.Z, true);
+        NarakaRenderUtils.renderFlatImage(poseStack.last(), vertexConsumer, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0xbbffffff, Direction.Axis.Z, true);
         poseStack.popPose();
     }
 }

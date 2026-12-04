@@ -20,6 +20,7 @@
     "client.HumanoidArmorLayerMixin",
     "client.ItemBlockRenderTypesMixin",
     "client.ItemEntityRendererMixin",
+    "client.ItemInHandRendererMixin",
     "client.ItemRendererMixin",
     "client.ItemStackMixin",
     "client.KeyboardInputMixin",
@@ -34,7 +35,8 @@
     "client.ScreenEffectRendererMixin",
     "client.SoundEngineMixin",
     "client.SoundManagerMixin",
-    "client.WorldOpenFlowsMixin"
+    "client.WorldOpenFlowsMixin",
+    "iris.IrisFullyBufferedMultiBufferSourceMixin"
   ],
   "mixins": [
     "ConcretePowderBlockMixin",

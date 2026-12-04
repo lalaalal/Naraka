@@ -1,5 +1,5 @@
 {
-  "vertex": "naraka:screenquad",
+  "vertex": "minecraft:blit_screen",
   "fragment": "naraka:kawase_down",
   "samplers": [
     {

@@ -22,6 +22,7 @@ import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.entity.player.Player;
+import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
 import org.slf4j.Logger;
 import org.spongepowered.asm.mixin.Final;
@@ -53,6 +54,10 @@ public abstract class GameRendererMixin {
 
     @Shadow
     public abstract Camera getMainCamera();
+
+    @Shadow
+    @Nullable
+    public ShaderInstance blitShader;
 
     @Unique
     private final List<PostChain> naraka$dynamicPostChains = new ArrayList<>();
@@ -103,27 +108,51 @@ public abstract class GameRendererMixin {
         }
     }
 
-    @Inject(method = "renderItemInHand", at = @At(value = "INVOKE", target = "Lorg/joml/Matrix4fStack;popMatrix()Lorg/joml/Matrix4fStack;"))
-    private void clearRyoikiHandMask(Camera camera, float partialTick, Matrix4f projectionMatrix, CallbackInfo ci) {
-        if (IrisCompat.IRIS_LOADED)
-            return;
-
-        RenderTarget mainTarget = Minecraft.getInstance().getMainRenderTarget();
-        RenderTarget ryoikiMask = RenderTargetsAccess.naraka$get().ryoikiMask;
-
-        ryoikiMask.bindWrite(false);
-
-        RenderSystem.disableDepthTest();
-        RenderSystem.disableBlend();
-        ShaderInstance shaderInstance = Objects.requireNonNull(NarakaShaders.clearHandMask());
-        shaderInstance.setSampler("InSampler", mainTarget.getDepthTextureId());
-        shaderInstance.apply();
+    @Unique
+    private void naraka$drawFullScreenBuffer() {
         BufferBuilder bufferBuilder = RenderSystem.renderThreadTesselator().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION);
         bufferBuilder.addVertex(0.0F, 0.0F, 0.0F);
         bufferBuilder.addVertex(1.0F, 0.0F, 0.0F);
         bufferBuilder.addVertex(1.0F, 1.0F, 0.0F);
         bufferBuilder.addVertex(0.0F, 1.0F, 0.0F);
         BufferUploader.draw(bufferBuilder.buildOrThrow());
+    }
+
+    @Unique
+    private void naraka$blitToMain(RenderTarget renderTarget, ShaderInstance shaderInstance) {
+        RenderTarget mainTarget = Minecraft.getInstance().getMainRenderTarget();
+        mainTarget.bindWrite(false);
+
+        RenderSystem.blendFuncSeparate(
+                GlStateManager.SourceFactor.SRC_ALPHA,
+                GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA,
+                GlStateManager.SourceFactor.ZERO,
+                GlStateManager.DestFactor.ONE
+        );
+        RenderSystem.disableDepthTest();
+        shaderInstance.setSampler("DiffuseSampler", renderTarget.getColorTextureId());
+        shaderInstance.apply();
+        naraka$drawFullScreenBuffer();
+        shaderInstance.clear();
+
+        RenderSystem.enableDepthTest();
+    }
+
+    @Inject(method = "renderItemInHand", at = @At(value = "INVOKE", target = "Lorg/joml/Matrix4fStack;popMatrix()Lorg/joml/Matrix4fStack;"))
+    private void clearRyoikiHandMask(Camera camera, float partialTick, Matrix4f projectionMatrix, CallbackInfo ci) {
+        if (IrisCompat.IRIS_LOADED)
+            return;
+
+        RenderTarget mainTarget = Minecraft.getInstance().getMainRenderTarget();
+        RenderTarget renderTarget = RenderTargetsAccess.naraka$get().ryoikiMask;
+        renderTarget.bindWrite(false);
+
+        RenderSystem.disableDepthTest();
+        RenderSystem.disableBlend();
+        ShaderInstance shaderInstance = Objects.requireNonNull(NarakaShaders.clearHandMask());
+        shaderInstance.setSampler("DiffuseSampler", mainTarget.getDepthTextureId());
+        shaderInstance.apply();
+        naraka$drawFullScreenBuffer();
         shaderInstance.clear();
 
         RenderSystem.enableDepthTest();
@@ -132,6 +161,12 @@ public abstract class GameRendererMixin {
 
     @Inject(method = "renderLevel", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/LevelRenderer;renderLevel(Lnet/minecraft/client/DeltaTracker;ZLnet/minecraft/client/Camera;Lnet/minecraft/client/renderer/GameRenderer;Lnet/minecraft/client/renderer/LightTexture;Lorg/joml/Matrix4f;Lorg/joml/Matrix4f;)V", shift = At.Shift.AFTER))
     private void executeNarakaRenderTargets(DeltaTracker deltaTracker, CallbackInfo ci) {
+        naraka$executeBloomComposite();
+        naraka$blitToMain(RenderTargetsAccess.naraka$get().longinus, Objects.requireNonNull(blitShader));
+    }
+
+    @Unique
+    private void naraka$executeBloomComposite() {
         RenderTarget mainTarget = this.minecraft.getMainRenderTarget();
         NarakaRenderTargets narakaRenderTargets = RenderTargetsAccess.naraka$get();
 
@@ -145,12 +180,7 @@ public abstract class GameRendererMixin {
         shaderInstance.setSampler("MaskSampler", narakaRenderTargets.bloomMask.getColorTextureId());
         shaderInstance.setSampler("BloomSampler", narakaRenderTargets.kawase[0].getColorTextureId());
         shaderInstance.apply();
-        BufferBuilder bufferBuilder = RenderSystem.renderThreadTesselator().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION);
-        bufferBuilder.addVertex(0.0F, 0.0F, 0.0F);
-        bufferBuilder.addVertex(1.0F, 0.0F, 0.0F);
-        bufferBuilder.addVertex(1.0F, 1.0F, 0.0F);
-        bufferBuilder.addVertex(0.0F, 1.0F, 0.0F);
-        BufferUploader.draw(bufferBuilder.buildOrThrow());
+        naraka$drawFullScreenBuffer();
         shaderInstance.clear();
 
         RenderSystem.enableDepthTest();

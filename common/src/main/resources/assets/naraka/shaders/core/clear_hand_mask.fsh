@@ -1,13 +1,13 @@
 #version 330
 
-uniform sampler2D InSampler;
+uniform sampler2D DiffuseSampler;
 
 in vec2 texCoord;
 
 out vec4 fragColor;
 
 void main() {
-    float handDepth = texture(InSampler, texCoord).r;
+    float handDepth = texture(DiffuseSampler, texCoord).r;
 
     if (handDepth >= 1.0)
     discard;

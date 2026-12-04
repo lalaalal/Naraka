@@ -21,6 +21,7 @@ public final class NarakaRenderTypes {
                     false,
                     RenderType.CompositeState.builder()
                             .setShaderState(new RenderStateShard.ShaderStateShard(NarakaShaders::longinusCutout))
+                            .setOutputState(NarakaRenderStateShards.LONGINUS_TARGET)
                             .setTextureState(
                                     RenderStateShard.MultiTextureStateShard.builder()
                                             .add(TheEndPortalRenderer.END_SKY_LOCATION, false, false)
@@ -41,6 +42,7 @@ public final class NarakaRenderTypes {
             false,
             RenderType.CompositeState.builder()
                     .setShaderState(new RenderStateShard.ShaderStateShard(NarakaShaders::longinus))
+                    .setOutputState(NarakaRenderStateShards.LONGINUS_TARGET)
                     .setTextureState(
                             RenderStateShard.MultiTextureStateShard.builder()
                                     .add(TheEndPortalRenderer.END_SKY_LOCATION, false, false)
@@ -82,7 +84,9 @@ public final class NarakaRenderTypes {
     }
 
     public static RenderType longinusCutout(ResourceLocation texture) {
-        return LONGINUS_CUTOUT.apply(texture);
+        RenderType renderType = LONGINUS_CUTOUT.apply(texture);
+        RenderTypeGroup.LONGINUS.add(renderType);
+        return renderType;
     }
 
     public static RenderType emissive() {
@@ -100,5 +104,6 @@ public final class NarakaRenderTypes {
     public static void initialize() {
         RenderTypeGroup.RYOIKI_MASK.add(RYOIKI_MASK);
         RenderTypeGroup.BLOOM_MASK.add(BLOOM_MASK);
+        RenderTypeGroup.LONGINUS.add(LONGINUS);
     }
 }

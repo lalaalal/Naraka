@@ -73,6 +73,11 @@ public abstract class LevelRendererMixin implements RenderTargetsAccess {
                 .naraka$getBufferSource(RenderTypeGroup.BLOOM_MASK)
                 .endBatch(NarakaRenderTypes.bloomMask());
         naraka$executeKawase();
+
+        naraka$renderTargets.longinus.copyDepthFrom(minecraft.getMainRenderTarget());
+        NarakaRenderBuffers.naraka$get()
+                .naraka$getBufferSource(RenderTypeGroup.LONGINUS)
+                .endBatch();
     }
 
     @Unique
@@ -89,6 +94,7 @@ public abstract class LevelRendererMixin implements RenderTargetsAccess {
     private void naraka$drawKawase(RenderTarget input, RenderTarget output, ShaderInstance shaderInstance) {
         output.bindWrite(true);
         output.setFilterMode(GL11.GL_LINEAR);
+        input.setFilterMode(GL11.GL_LINEAR);
 
         RenderSystem.disableDepthTest();
         RenderSystem.disableBlend();

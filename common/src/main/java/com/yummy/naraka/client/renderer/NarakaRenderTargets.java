@@ -9,25 +9,29 @@ import org.lwjgl.opengl.GL11;
 public class NarakaRenderTargets {
     public final RenderTarget ryoikiMask;
     public final RenderTarget bloomMask;
+    public final RenderTarget longinus;
     public final RenderTarget[] kawase = new RenderTarget[6];
+
+    private static RenderTarget createTextureTarget(int width, int height) {
+        RenderTarget renderTarget = new TextureTarget(width, height, true, Minecraft.ON_OSX);
+        renderTarget.setClearColor(0, 0, 0, 0);
+        renderTarget.setFilterMode(GL11.GL_LINEAR);
+        return renderTarget;
+    }
 
     public NarakaRenderTargets(Minecraft minecraft) {
         Window window = minecraft.getWindow();
         int width = window.getWidth();
         int height = window.getHeight();
 
-        ryoikiMask = new TextureTarget(window.getWidth(), window.getHeight(), true, Minecraft.ON_OSX);
-        ryoikiMask.setClearColor(0, 0, 0, 0);
-
-        bloomMask = new TextureTarget(window.getWidth(), window.getHeight(), true, Minecraft.ON_OSX);
-        bloomMask.setClearColor(0, 0, 0, 0);
-        bloomMask.setFilterMode(GL11.GL_LINEAR);
+        ryoikiMask = createTextureTarget(width, height);
+        bloomMask = createTextureTarget(width, height);
+        longinus = createTextureTarget(width, height);
 
         int div = 1;
         for (int index = 0; index < kawase.length; index++) {
             RenderTarget target = new TextureTarget(width / div, height / div, false, Minecraft.ON_OSX);
             target.setClearColor(0, 0, 0, 0);
-            target.setFilterMode(GL11.GL_LINEAR);
             kawase[index] = target;
             div *= 2;
         }
@@ -36,6 +40,7 @@ public class NarakaRenderTargets {
     public void clear() {
         ryoikiMask.clear(Minecraft.ON_OSX);
         bloomMask.clear(Minecraft.ON_OSX);
+        longinus.clear(Minecraft.ON_OSX);
 
         Minecraft.getInstance().getMainRenderTarget().bindWrite(true);
     }
@@ -43,11 +48,10 @@ public class NarakaRenderTargets {
     public void resize(int width, int height) {
         ryoikiMask.resize(width, height, Minecraft.ON_OSX);
         bloomMask.resize(width, height, Minecraft.ON_OSX);
-        bloomMask.setFilterMode(GL11.GL_LINEAR);
+        longinus.resize(width, height, Minecraft.ON_OSX);
 
         for (RenderTarget bloom : kawase) {
             bloom.resize(width, height, Minecraft.ON_OSX);
-            bloom.setFilterMode(GL11.GL_LINEAR);
             width /= 2;
             height /= 2;
         }
@@ -56,6 +60,7 @@ public class NarakaRenderTargets {
     public void destroyBuffers() {
         ryoikiMask.destroyBuffers();
         bloomMask.destroyBuffers();
+        longinus.destroyBuffers();
         for (RenderTarget bloom : kawase)
             bloom.destroyBuffers();
     }
