@@ -3,6 +3,7 @@ package com.yummy.naraka.mixin.client;
 import com.mojang.blaze3d.vertex.ByteBufferBuilder;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.yummy.naraka.client.RenderTypeGroup;
+import com.yummy.naraka.client.renderer.BufferSourceExtension;
 import com.yummy.naraka.client.renderer.NarakaRenderBuffers;
 import com.yummy.naraka.util.IrisCompat;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -24,7 +25,9 @@ public abstract class RenderBuffersMixin implements NarakaRenderBuffers {
 
     @Unique
     private void naraka$register(RenderTypeGroup group) {
-        naraka$buffers.put(group, MultiBufferSource.immediate(new ByteBufferBuilder(1536)));
+        MultiBufferSource.BufferSource bufferSource = MultiBufferSource.immediate(new ByteBufferBuilder(1536));
+        ((BufferSourceExtension) bufferSource).naraka$disableEarlyFlush();
+        naraka$buffers.put(group, bufferSource);
     }
 
     @Inject(method = "<init>", at = @At("RETURN"))

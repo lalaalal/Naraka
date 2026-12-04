@@ -6,6 +6,7 @@ import com.mojang.math.Axis;
 import com.yummy.naraka.NarakaMod;
 import com.yummy.naraka.client.NarakaModelLayers;
 import com.yummy.naraka.client.NarakaRenderTypes;
+import com.yummy.naraka.client.renderer.NarakaRenderBuffers;
 import com.yummy.naraka.client.util.NarakaRenderUtils;
 import com.yummy.naraka.util.NarakaUtils;
 import com.yummy.naraka.world.entity.CorruptedStar;
@@ -14,7 +15,6 @@ import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
@@ -62,7 +62,8 @@ public class CorruptedStarRenderer extends LightTailEntityRenderer<CorruptedStar
         float alphaMultiplier = entity.getAlphaMultiplier(partialTick);
         VertexConsumer vertexConsumer = bufferSource.getBuffer(NarakaRenderTypes.emissive());
         inner.render(poseStack, vertexConsumer, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, FastColor.ARGB32.color((int) (0xaa * alphaMultiplier), 0xffffff));
-        VertexConsumer bloomBuffer = bufferSource.getBuffer(NarakaRenderTypes.bloomMask());
+        VertexConsumer bloomBuffer = NarakaRenderBuffers.naraka$get()
+                .naraka$getBuffer(NarakaRenderTypes.bloomMask(), vertexConsumer);
         outer.render(poseStack, bloomBuffer, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, FastColor.ARGB32.color((int) (0xbb * alphaMultiplier), entity.getTailColor()));
 
         poseStack.popPose();
@@ -71,11 +72,11 @@ public class CorruptedStarRenderer extends LightTailEntityRenderer<CorruptedStar
         if (0 <= tick && tick <= entity.getShineLifetime()) {
             poseStack.pushPose();
             poseStack.translate(0, 0.25f, 0);
-            ShinyEffectRenderer.renderShiny(tick, entity.getShineLifetime(), entity.getShineScale(), entity.isVerticalShine(), entity.getTailColor(), poseStack, bufferSource.getBuffer(RenderType.lightning()));
+            ShinyEffectRenderer.renderShiny(tick, entity.getShineLifetime(), entity.getShineScale(), entity.isVerticalShine(), entity.getTailColor(), poseStack, vertexConsumer);
             poseStack.popPose();
         }
-        VertexConsumer targetVertexConsumer = bufferSource.getBuffer(NarakaRenderTypes.bloomMask());
-        renderTargetPoint(entity, poseStack, partialTick, targetVertexConsumer);
+
+        renderTargetPoint(entity, poseStack, partialTick, bloomBuffer);
         super.render(entity, entityYaw, partialTick, poseStack, bufferSource, packedLight);
     }
 

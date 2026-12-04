@@ -35,9 +35,14 @@ public class ShinyEffectRenderer extends EntityRenderer<ShinyEffect> {
 
         poseStack.pushPose();
         poseStack.mulPose(Axis.ZP.rotationDegrees(entity.getRotation()));
-        renderShiny(ageInTicks, entity.getLifetime(), entity.getScale(), entity.isVertical(), entity.getColor(), poseStack, bufferSource.getBuffer(NarakaRenderTypes.emissive()));
-        if (entity.isRyoikiMask())
-            renderShiny(ageInTicks, entity.getLifetime(), entity.getScale(), entity.isVertical(), entity.getColor(), poseStack, bufferSource.getBuffer(NarakaRenderTypes.ryoikiMask()));
+        VertexConsumer vertexConsumer = bufferSource.getBuffer(NarakaRenderTypes.emissive());
+        if (entity.isRyoikiMask()) {
+            VertexConsumer ryoikiBuffer = NarakaRenderBuffers.naraka$get()
+                    .naraka$getBuffer(NarakaRenderTypes.ryoikiMask(), vertexConsumer);
+            renderShiny(ageInTicks, entity.getLifetime(), entity.getScale(), entity.isVertical(), entity.getColor(), poseStack, ryoikiBuffer);
+        } else {
+            renderShiny(ageInTicks, entity.getLifetime(), entity.getScale(), entity.isVertical(), entity.getColor(), poseStack, vertexConsumer);
+        }
         poseStack.popPose();
         super.render(entity, entityYaw, partialTick, poseStack, bufferSource, packedLight);
     }

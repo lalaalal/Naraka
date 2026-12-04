@@ -61,7 +61,7 @@ public abstract class LevelRendererMixin implements RenderTargetsAccess {
         naraka$renderTargets.clear();
     }
 
-    @Inject(method = "renderLevel", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/MultiBufferSource$BufferSource;endLastBatch()V", shift = At.Shift.AFTER))
+    @Inject(method = "renderLevel", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Options;getCloudsType()Lnet/minecraft/client/CloudStatus;"))
     private void endBatches(DeltaTracker deltaTracker, boolean renderBlockOutline, Camera camera, GameRenderer gameRenderer, LightTexture lightTexture, Matrix4f frustumMatrix, Matrix4f projectionMatrix, CallbackInfo ci) {
         naraka$renderTargets.ryoikiMask.copyDepthFrom(minecraft.getMainRenderTarget());
         NarakaRenderBuffers.naraka$get()

@@ -3,9 +3,11 @@ package com.yummy.naraka.client.renderer.entity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.yummy.naraka.client.NarakaRenderTypes;
+import com.yummy.naraka.client.renderer.NarakaRenderBuffers;
 import com.yummy.naraka.client.util.NarakaRenderUtils;
 import com.yummy.naraka.world.entity.LightTailEntity;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -15,6 +17,7 @@ import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 public abstract class LightTailEntityRenderer<T extends LightTailEntity> extends EntityRenderer<T> {
     private static final float TAIL_WIDTH = 0.15f;
@@ -43,8 +46,10 @@ public abstract class LightTailEntityRenderer<T extends LightTailEntity> extends
         List<Vector3f> tailPositions = entity.getTailPositions().stream()
                 .map(position -> position.subtract(entity.position()))
                 .map(NarakaRenderUtils::vector3f)
-                .toList();
-        VertexConsumer vertexConsumer = bufferSource.getBuffer(NarakaRenderTypes.bloomMask());
+                .collect(Collectors.toList());
+        VertexConsumer vertexConsumer = NarakaRenderBuffers.naraka$get()
+                .naraka$getBuffer(NarakaRenderTypes.bloomMask(), bufferSource.getBuffer(RenderType.lightning()));
+        tailPositions.addFirst(new Vector3f());
         float partSize = 1 / (float) tailPositions.size();
         for (int index = 0; index < tailPositions.size() - 1; index++) {
             Vector3f from = tailPositions.get(index);
