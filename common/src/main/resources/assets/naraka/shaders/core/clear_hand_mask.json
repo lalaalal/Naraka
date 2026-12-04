@@ -1,5 +1,5 @@
 {
-  "vertex": "naraka:blit",
+  "vertex": "naraka:screenquad",
   "fragment": "naraka:clear_hand_mask",
   "samplers": [
     {

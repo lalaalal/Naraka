@@ -57,7 +57,7 @@ public class NarakaPortalRenderer extends EntityRenderer<NarakaPortal> {
         NarakaRenderUtils.renderRhombus(poseStack.last(), vertexConsumer, LightTexture.FULL_BLOCK, OverlayTexture.NO_OVERLAY, width, height, 0xbb, 0);
         poseStack.popPose();
 
-        ShinyEffectRenderer.renderShiny(tick, lifetime - 10, 1, false, 0x888888, poseStack, bufferSource);
+        ShinyEffectRenderer.renderShiny(tick, lifetime - 10, 1, false, 0x888888, poseStack, bufferSource.getBuffer(RenderType.lightning()));
 
         super.render(entity, entityYaw, partialTick, poseStack, bufferSource, packedLight);
     }

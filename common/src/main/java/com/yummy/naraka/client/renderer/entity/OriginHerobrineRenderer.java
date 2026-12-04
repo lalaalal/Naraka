@@ -47,7 +47,7 @@ public class OriginHerobrineRenderer extends LivingEntityRenderer<OriginHerobrin
         float shinyTick = 0x80;
         if (alpha < 0xff)
             shinyTick += (0xff - alpha) / 2f;
-        ShinyEffectRenderer.renderShiny(shinyTick, 0xff, 0.25f, false, 0xffffff, poseStack, buffer);
+        ShinyEffectRenderer.renderShiny(shinyTick, 0xff, 0.25f, false, 0xffffff, poseStack, buffer.getBuffer(RenderType.lightning()));
         renderColors(entity, poseStack, buffer, partialTicks);
 
         poseStack.popPose();
@@ -126,7 +126,7 @@ public class OriginHerobrineRenderer extends LivingEntityRenderer<OriginHerobrin
             poseStack.mulPose(Axis.YN.rotationDegrees(cameraYRot + 180));
             poseStack.translate(xOffset, 0, 0.05);
             poseStack.scale(4 + halfIndex, 1, 1);
-            ShinyEffectRenderer.renderShiny(alpha * 50, 100, scale, 0, true, soulType.color, poseStack, bufferSource);
+            ShinyEffectRenderer.renderShiny(alpha * 50, 100, scale, 0, true, soulType.color, poseStack, bufferSource.getBuffer(RenderType.lightning()));
             poseStack.popPose();
 
             index++;

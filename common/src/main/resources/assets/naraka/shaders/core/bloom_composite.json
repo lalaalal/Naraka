@@ -1,0 +1,13 @@
+{
+  "vertex": "naraka:screenquad",
+  "fragment": "naraka:bloom_composite",
+  "samplers": [
+    {
+      "name": "MaskSampler"
+    },
+    {
+      "name": "BloomSampler"
+    }
+  ],
+  "uniforms": []
+}

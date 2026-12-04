@@ -22,7 +22,7 @@ public abstract class PostChainMixin {
     @Inject(method = "getRenderTarget", at = @At("HEAD"), cancellable = true)
     private void checkRyoikiMask(String target, CallbackInfoReturnable<RenderTarget> cir) {
         if (target.equals("naraka:ryoiki_mask")) {
-            RenderTarget renderTarget = RenderTargetsAccess.naraka$get().ryoikiMask();
+            RenderTarget renderTarget = RenderTargetsAccess.naraka$get().ryoikiMask;
             cir.setReturnValue(renderTarget);
             cir.cancel();
         }

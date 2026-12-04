@@ -62,7 +62,8 @@ public class CorruptedStarRenderer extends LightTailEntityRenderer<CorruptedStar
         float alphaMultiplier = entity.getAlphaMultiplier(partialTick);
         VertexConsumer vertexConsumer = bufferSource.getBuffer(NarakaRenderTypes.emissive());
         inner.render(poseStack, vertexConsumer, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, FastColor.ARGB32.color((int) (0xaa * alphaMultiplier), 0xffffff));
-        outer.render(poseStack, vertexConsumer, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, FastColor.ARGB32.color((int) (0xbb * alphaMultiplier), entity.getTailColor()));
+        VertexConsumer bloomBuffer = bufferSource.getBuffer(NarakaRenderTypes.bloomMask());
+        outer.render(poseStack, bloomBuffer, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, FastColor.ARGB32.color((int) (0xbb * alphaMultiplier), entity.getTailColor()));
 
         poseStack.popPose();
 
@@ -70,10 +71,10 @@ public class CorruptedStarRenderer extends LightTailEntityRenderer<CorruptedStar
         if (0 <= tick && tick <= entity.getShineLifetime()) {
             poseStack.pushPose();
             poseStack.translate(0, 0.25f, 0);
-            ShinyEffectRenderer.renderShiny(tick, entity.getShineLifetime(), entity.getShineScale(), entity.isVerticalShine(), entity.getTailColor(), poseStack, bufferSource);
+            ShinyEffectRenderer.renderShiny(tick, entity.getShineLifetime(), entity.getShineScale(), entity.isVerticalShine(), entity.getTailColor(), poseStack, bufferSource.getBuffer(RenderType.lightning()));
             poseStack.popPose();
         }
-        VertexConsumer targetVertexConsumer = bufferSource.getBuffer(RenderType.lightning());
+        VertexConsumer targetVertexConsumer = bufferSource.getBuffer(NarakaRenderTypes.bloomMask());
         renderTargetPoint(entity, poseStack, partialTick, targetVertexConsumer);
         super.render(entity, entityYaw, partialTick, poseStack, bufferSource, packedLight);
     }

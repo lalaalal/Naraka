@@ -2,11 +2,10 @@ package com.yummy.naraka.mixin.client;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.Tesselator;
-import com.yummy.naraka.client.NarakaClientContext;
-import com.yummy.naraka.client.NarakaRenderTypes;
-import com.yummy.naraka.client.NarakaTextures;
+import com.mojang.blaze3d.pipeline.RenderTarget;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.*;
+import com.yummy.naraka.client.*;
 import com.yummy.naraka.client.init.DimensionSkyRendererRegistry;
 import com.yummy.naraka.client.renderer.NarakaRenderBuffers;
 import com.yummy.naraka.client.renderer.NarakaRenderTargets;
@@ -17,14 +16,12 @@ import net.minecraft.client.Camera;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.GameRenderer;
-import net.minecraft.client.renderer.LevelRenderer;
-import net.minecraft.client.renderer.LightTexture;
-import net.minecraft.client.renderer.RenderBuffers;
+import net.minecraft.client.renderer.*;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
+import org.lwjgl.opengl.GL11;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -61,16 +58,51 @@ public abstract class LevelRendererMixin implements RenderTargetsAccess {
 
     @Inject(method = "renderLevel", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/systems/RenderSystem;getModelViewStack()Lorg/joml/Matrix4fStack;"))
     private void clearAndCopyDepth(DeltaTracker deltaTracker, boolean renderBlockOutline, Camera camera, GameRenderer gameRenderer, LightTexture lightTexture, Matrix4f frustumMatrix, Matrix4f projectionMatrix, CallbackInfo ci) {
-        naraka$renderTargets.ryoikiMask().clear(Minecraft.ON_OSX);
-        minecraft.getMainRenderTarget().bindWrite(false);
+        naraka$renderTargets.clear();
     }
 
     @Inject(method = "renderLevel", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Options;getCloudsType()Lnet/minecraft/client/CloudStatus;"))
     private void endRyoikiMaskBuffer(DeltaTracker deltaTracker, boolean renderBlockOutline, Camera camera, GameRenderer gameRenderer, LightTexture lightTexture, Matrix4f frustumMatrix, Matrix4f projectionMatrix, CallbackInfo ci) {
-        naraka$renderTargets.ryoikiMask().copyDepthFrom(minecraft.getMainRenderTarget());
+        naraka$renderTargets.ryoikiMask.copyDepthFrom(minecraft.getMainRenderTarget());
         NarakaRenderBuffers.naraka$get()
-                .naraka$getBufferSource(NarakaRenderBuffers.RYOIKI_MASK)
+                .naraka$getBufferSource(RenderTypeGroup.RYOIKI_MASK)
                 .endBatch(NarakaRenderTypes.ryoikiMask());
+
+        naraka$renderTargets.bloomMask.copyDepthFrom(minecraft.getMainRenderTarget());
+        NarakaRenderBuffers.naraka$get()
+                .naraka$getBufferSource(RenderTypeGroup.BLOOM_MASK)
+                .endBatch(NarakaRenderTypes.bloomMask());
+        naraka$executeKawase();
+    }
+
+    @Unique
+    private void naraka$executeKawase() {
+        naraka$drawKawase(naraka$renderTargets.bloomMask, naraka$renderTargets.kawase[1], NarakaShaders.kawaseDown());
+        for (int index = 1; index < naraka$renderTargets.kawase.length - 1; index++)
+            naraka$drawKawase(naraka$renderTargets.kawase[index], naraka$renderTargets.kawase[index + 1], NarakaShaders.kawaseDown());
+        for (int index = naraka$renderTargets.kawase.length - 1; index > 0; index--)
+            naraka$drawKawase(naraka$renderTargets.kawase[index], naraka$renderTargets.kawase[index - 1], NarakaShaders.kawaseUp());
+        Minecraft.getInstance().getMainRenderTarget().bindWrite(true);
+    }
+
+    @Unique
+    private void naraka$drawKawase(RenderTarget input, RenderTarget output, ShaderInstance shaderInstance) {
+        output.bindWrite(true);
+        output.setFilterMode(GL11.GL_LINEAR);
+
+        RenderSystem.disableDepthTest();
+        RenderSystem.disableBlend();
+        shaderInstance.setSampler("InSampler", input.getColorTextureId());
+        shaderInstance.apply();
+        BufferBuilder bufferBuilder = RenderSystem.renderThreadTesselator().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION);
+        bufferBuilder.addVertex(0.0F, 0.0F, 0.0F);
+        bufferBuilder.addVertex(1.0F, 0.0F, 0.0F);
+        bufferBuilder.addVertex(1.0F, 1.0F, 0.0F);
+        bufferBuilder.addVertex(0.0F, 1.0F, 0.0F);
+        BufferUploader.draw(bufferBuilder.buildOrThrow());
+        shaderInstance.clear();
+
+        RenderSystem.enableDepthTest();
     }
 
     @ModifyVariable(method = "renderClouds", at = @At(value = "STORE"), ordinal = 4)

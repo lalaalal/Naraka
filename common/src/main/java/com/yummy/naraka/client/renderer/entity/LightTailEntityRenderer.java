@@ -44,7 +44,7 @@ public abstract class LightTailEntityRenderer<T extends LightTailEntity> extends
                 .map(position -> position.subtract(entity.position()))
                 .map(NarakaRenderUtils::vector3f)
                 .toList();
-        VertexConsumer vertexConsumer = bufferSource.getBuffer(NarakaRenderTypes.emissive());
+        VertexConsumer vertexConsumer = bufferSource.getBuffer(NarakaRenderTypes.bloomMask());
         float partSize = 1 / (float) tailPositions.size();
         for (int index = 0; index < tailPositions.size() - 1; index++) {
             Vector3f from = tailPositions.get(index);

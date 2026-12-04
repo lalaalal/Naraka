@@ -6,6 +6,7 @@
   "minVersion": "0.8",
   "client": [
     "client.BossHealthOverlayMixin",
+    "client.BufferSourceMixin",
     "client.CameraMixin",
     "client.ClientHandshakePacketListenerImplMixin",
     "client.DripParticleMixin$DripHangParticleMixin",

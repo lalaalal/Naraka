@@ -63,6 +63,20 @@ public final class NarakaRenderTypes {
                     .createCompositeState(false)
     );
 
+    private static final RenderType BLOOM_MASK = RenderType.create(
+            "bloom_mask",
+            DefaultVertexFormat.POSITION_COLOR,
+            VertexFormat.Mode.QUADS,
+            1536,
+            false,
+            false,
+            RenderType.CompositeState.builder()
+                    .setShaderState(new RenderStateShard.ShaderStateShard(NarakaShaders::bloomMask))
+                    .setOutputState(NarakaRenderStateShards.BLOOM_MASK_TARGET)
+                    .setTransparencyState(RenderStateShard.TRANSLUCENT_TRANSPARENCY)
+                    .createCompositeState(false)
+    );
+
     public static RenderType longinus() {
         return LONGINUS;
     }
@@ -79,7 +93,12 @@ public final class NarakaRenderTypes {
         return RYOIKI_MASK;
     }
 
-    public static void initialize() {
+    public static RenderType bloomMask() {
+        return BLOOM_MASK;
+    }
 
+    public static void initialize() {
+        RenderTypeGroup.RYOIKI_MASK.add(RYOIKI_MASK);
+        RenderTypeGroup.BLOOM_MASK.add(BLOOM_MASK);
     }
 }

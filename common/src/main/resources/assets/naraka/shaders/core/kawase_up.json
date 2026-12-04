@@ -1,0 +1,10 @@
+{
+  "vertex": "naraka:screenquad",
+  "fragment": "naraka:kawase_up",
+  "samplers": [
+    {
+      "name": "InSampler"
+    }
+  ],
+  "uniforms": []
+}

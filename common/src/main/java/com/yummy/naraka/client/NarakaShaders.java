@@ -16,6 +16,14 @@ public final class NarakaShaders {
     private static ShaderInstance ryoikiMask;
     @Nullable
     private static ShaderInstance clearHandMask;
+    @Nullable
+    private static ShaderInstance bloomMask;
+    @Nullable
+    private static ShaderInstance kawaseDown;
+    @Nullable
+    private static ShaderInstance kawaseUp;
+    @Nullable
+    private static ShaderInstance bloomComposite;
 
     public static ShaderInstance longinus() {
         if (longinus == null)
@@ -41,6 +49,30 @@ public final class NarakaShaders {
         return clearHandMask;
     }
 
+    public static ShaderInstance bloomMask() {
+        if (bloomMask == null)
+            throw new IllegalStateException("bloom_mask is not initialized");
+        return bloomMask;
+    }
+
+    public static ShaderInstance kawaseDown() {
+        if (kawaseDown == null)
+            throw new IllegalStateException("kawase_down is not initialized");
+        return kawaseDown;
+    }
+
+    public static ShaderInstance kawaseUp() {
+        if (kawaseUp == null)
+            throw new IllegalStateException("kawase_up is not initialized");
+        return kawaseUp;
+    }
+
+    public static ShaderInstance bloomComposite() {
+        if (bloomComposite == null)
+            throw new IllegalStateException("bloom_composite is not initialized");
+        return bloomComposite;
+    }
+
     public static void initialize() {
         ShaderRegistry.register(NarakaMod.location("longinus"), DefaultVertexFormat.POSITION, shaderInstance -> {
             longinus = shaderInstance;
@@ -53,6 +85,18 @@ public final class NarakaShaders {
         });
         ShaderRegistry.register(NarakaMod.location("clear_hand_mask"), DefaultVertexFormat.POSITION, shaderInstance -> {
             clearHandMask = shaderInstance;
+        });
+        ShaderRegistry.register(NarakaMod.location("bloom_mask"), DefaultVertexFormat.POSITION_COLOR, shaderInstance -> {
+            bloomMask = shaderInstance;
+        });
+        ShaderRegistry.register(NarakaMod.location("kawase_down"), DefaultVertexFormat.POSITION, shaderInstance -> {
+            kawaseDown = shaderInstance;
+        });
+        ShaderRegistry.register(NarakaMod.location("kawase_up"), DefaultVertexFormat.POSITION, shaderInstance -> {
+            kawaseUp = shaderInstance;
+        });
+        ShaderRegistry.register(NarakaMod.location("bloom_composite"), DefaultVertexFormat.POSITION, shaderInstance -> {
+            bloomComposite = shaderInstance;
         });
     }
 }

@@ -1,12 +1,14 @@
 package com.yummy.naraka.mixin.client;
 
 import com.mojang.blaze3d.pipeline.RenderTarget;
+import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.BufferUploader;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import com.yummy.naraka.client.NarakaShaders;
+import com.yummy.naraka.client.renderer.NarakaRenderTargets;
 import com.yummy.naraka.client.renderer.RenderTargetsAccess;
 import com.yummy.naraka.client.renderer.uniform.UniformLayoutRegistry;
 import com.yummy.naraka.world.entity.data.DynamicPostEffectHelper;
@@ -103,7 +105,7 @@ public abstract class GameRendererMixin {
     @Inject(method = "renderItemInHand", at = @At(value = "INVOKE", target = "Lorg/joml/Matrix4fStack;popMatrix()Lorg/joml/Matrix4fStack;"))
     private void clearRyoikiHandMask(Camera camera, float partialTick, Matrix4f projectionMatrix, CallbackInfo ci) {
         RenderTarget mainTarget = Minecraft.getInstance().getMainRenderTarget();
-        RenderTarget ryoikiMask = RenderTargetsAccess.naraka$get().ryoikiMask();
+        RenderTarget ryoikiMask = RenderTargetsAccess.naraka$get().ryoikiMask;
 
         ryoikiMask.bindWrite(false);
 
@@ -122,5 +124,35 @@ public abstract class GameRendererMixin {
 
         RenderSystem.enableDepthTest();
         mainTarget.bindWrite(false);
+    }
+
+    @Inject(method = "renderLevel", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/LevelRenderer;renderLevel(Lnet/minecraft/client/DeltaTracker;ZLnet/minecraft/client/Camera;Lnet/minecraft/client/renderer/GameRenderer;Lnet/minecraft/client/renderer/LightTexture;Lorg/joml/Matrix4f;Lorg/joml/Matrix4f;)V", shift = At.Shift.AFTER))
+    private void executeNarakaRenderTargets(DeltaTracker deltaTracker, CallbackInfo ci) {
+        RenderTarget mainTarget = this.minecraft.getMainRenderTarget();
+        NarakaRenderTargets narakaRenderTargets = RenderTargetsAccess.naraka$get();
+
+        mainTarget.bindWrite(false);
+
+        RenderSystem.disableDepthTest();
+        RenderSystem.enableBlend();
+        RenderSystem.blendFunc(
+                GlStateManager.SourceFactor.SRC_ALPHA,
+                GlStateManager.DestFactor.ONE
+        );
+
+        ShaderInstance shaderInstance = Objects.requireNonNull(NarakaShaders.bloomComposite());
+        shaderInstance.setSampler("MaskSampler", narakaRenderTargets.bloomMask.getColorTextureId());
+        shaderInstance.setSampler("BloomSampler", narakaRenderTargets.kawase[0].getColorTextureId());
+        shaderInstance.apply();
+        BufferBuilder bufferBuilder = RenderSystem.renderThreadTesselator().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION);
+        bufferBuilder.addVertex(0.0F, 0.0F, 0.0F);
+        bufferBuilder.addVertex(1.0F, 0.0F, 0.0F);
+        bufferBuilder.addVertex(1.0F, 1.0F, 0.0F);
+        bufferBuilder.addVertex(0.0F, 1.0F, 0.0F);
+        BufferUploader.draw(bufferBuilder.buildOrThrow());
+        shaderInstance.clear();
+
+        RenderSystem.enableDepthTest();
+        RenderSystem.defaultBlendFunc();
     }
 }

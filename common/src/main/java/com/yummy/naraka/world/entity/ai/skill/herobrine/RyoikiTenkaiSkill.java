@@ -66,6 +66,7 @@ public class RyoikiTenkaiSkill extends AttackSkill<Herobrine> {
         sendEffectToPlayers(level);
 
         ShinyEffect shinyEffect = new ShinyEffect(level, 25, false, 1, 0, SoulType.EMERALD.color);
+        shinyEffect.setRyoikiMask(true);
         EntityDataHelper.setEntityData(shinyEffect, NarakaEntityDataTypes.KEEP_UNFROZEN.get(), true);
         shinyEffect.setPos(mob.getEyePosition().add(0, 1.5, 0));
         level.addFreshEntity(shinyEffect);

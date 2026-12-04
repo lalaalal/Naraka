@@ -5,7 +5,6 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.yummy.naraka.client.NarakaClientContext;
 import com.yummy.naraka.client.NarakaRenderTypes;
 import com.yummy.naraka.client.NarakaTextures;
-import com.yummy.naraka.client.renderer.NarakaRenderBuffers;
 import com.yummy.naraka.util.NarakaUtils;
 import com.yummy.naraka.world.entity.AreaEffect;
 import com.yummy.naraka.world.entity.AreaShape;
@@ -51,8 +50,7 @@ public class AreaEffectRenderer extends EntityRenderer<AreaEffect> {
         AreaShape shape = entity.getShape();
         poseStack.pushPose();
 
-        VertexConsumer vertexConsumer = NarakaRenderBuffers.naraka$get()
-                .naraka$getBuffer(NarakaRenderBuffers.RYOIKI_MASK, getRenderType(entity));
+        VertexConsumer vertexConsumer = bufferSource.getBuffer(getRenderType(entity));
 
         PoseStack.Pose pose = poseStack.last();
         if (shape == AreaShape.RECTANGLE)

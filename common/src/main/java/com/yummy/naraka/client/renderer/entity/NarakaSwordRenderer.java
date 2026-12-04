@@ -54,7 +54,7 @@ public class NarakaSwordRenderer extends EntityRenderer<NarakaSword> {
         renderSwordEffect(poseStack.last(), vertexConsumer, partialTick, entity);
 
         poseStack.scale(scale, scale, scale);
-        ShinyEffectRenderer.renderShiny(maxAlpha * 50, 100, 0.125f, false, color, poseStack, bufferSource);
+        ShinyEffectRenderer.renderShiny(maxAlpha * 50, 100, 0.125f, false, color, poseStack, vertexConsumer);
 
         poseStack.mulPose(rotation);
         renderSword(entity, poseStack, bufferSource, partialTick);
