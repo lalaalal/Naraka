@@ -13,7 +13,6 @@ import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.util.FastColor;
 import net.minecraft.util.Mth;
-import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
 
 import java.util.List;
@@ -34,17 +33,15 @@ public abstract class LightTailEntityRenderer<T extends LightTailEntity> extends
     @Override
     public void render(T entity, float entityYaw, float partialTick, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight) {
         super.render(entity, entityYaw, partialTick, poseStack, bufferSource, packedLight);
-        Vec3 partialTranslation = entity.position()
-                .subtract(entity.getPosition(partialTick));
-        renderTail(entity, partialTick, poseStack, bufferSource, partialTranslation);
+        renderTail(entity, partialTick, poseStack, bufferSource);
     }
 
-    protected void renderTail(T entity, float partialTick, PoseStack poseStack, MultiBufferSource bufferSource, Vec3 translation) {
+    protected void renderTail(T entity, float partialTick, PoseStack poseStack, MultiBufferSource bufferSource) {
         poseStack.pushPose();
         poseStack.translate(0, 0.25, 0);
-        poseStack.translate(translation.x, translation.y, translation.z);
-        List<Vector3f> tailPositions = entity.getTailPositions().stream()
-                .map(position -> position.subtract(entity.position()))
+        List<Vector3f> tailPositions = entity.getTailPositions(partialTick)
+                .stream()
+                .map(position -> position.subtract(entity.getPosition(partialTick)))
                 .map(NarakaRenderUtils::vector3f)
                 .collect(Collectors.toList());
         VertexConsumer vertexConsumer = NarakaRenderBuffers.naraka$get()
@@ -56,7 +53,7 @@ public abstract class LightTailEntityRenderer<T extends LightTailEntity> extends
             Vector3f to = tailPositions.get(index + 1);
             float delta = index / (float) tailPositions.size();
             int alpha = calculateAlpha(delta);
-            if (alpha > 0.4) {
+            if (delta > 0.4) {
                 float nextDelta = (index + entity.getTailUpdateCount()) / (float) tailPositions.size();
                 int nextAlpha = calculateAlpha(nextDelta);
                 alpha = Mth.lerpInt(partialTick, alpha, nextAlpha);
