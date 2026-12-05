@@ -2,10 +2,10 @@ package com.yummy.naraka.client.renderer.entity;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.yummy.naraka.client.NarakaClientContext;
 import com.yummy.naraka.client.NarakaRenderTypes;
 import com.yummy.naraka.client.NarakaTextures;
 import com.yummy.naraka.client.renderer.NarakaRenderBuffers;
+import com.yummy.naraka.util.IrisCompat;
 import com.yummy.naraka.util.NarakaUtils;
 import com.yummy.naraka.world.entity.AreaEffect;
 import com.yummy.naraka.world.entity.AreaShape;
@@ -33,7 +33,7 @@ public class AreaEffectRenderer extends EntityRenderer<AreaEffect> {
 
     private RenderType getRenderType(AreaEffect entity) {
         if (entity.getMaxAlpha() == 0xff) {
-            if (NarakaClientContext.SHADER_ENABLED.getValue())
+            if (IrisCompat.isShaderPackInUse())
                 return RenderType.entityTranslucent(NarakaTextures.AREA_EFFECT);
             return RenderType.debugQuads();
         }

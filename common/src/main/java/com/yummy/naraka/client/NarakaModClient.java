@@ -61,7 +61,6 @@ public final class NarakaModClient {
         AnimationMapper.initialize();
 
         initializer.runAfterRegistryLoaded(NarakaModClient::onRegistryLoaded);
-        initializer.runAfterRegistryLoaded(NarakaConfig::checkIris);
     }
 
     private static void onRegistryLoaded() {
@@ -80,11 +79,7 @@ public final class NarakaModClient {
         CustomRenderManager.register(NarakaItems.SPEAR_OF_LONGINUS_ITEM.get(), SpearItemRenderer.INSTANCE);
 
         CustomRenderManager.registerRainbow(NarakaItems.RAINBOW_SWORD.get());
-        CustomRenderManager.registerCustomRenderType(NarakaItems.HEROBRINE_SCARF.get(), defaultType -> {
-            if (NarakaClientContext.SHADER_ENABLED.getValue())
-                return defaultType;
-            return NarakaRenderTypes.longinusCutout(NarakaTextures.LOCATION_BLOCKS);
-        });
+        CustomRenderManager.registerCustomRenderType(NarakaItems.HEROBRINE_SCARF.get(), defaultType -> NarakaRenderTypes.longinusCutout(NarakaTextures.LOCATION_BLOCKS));
 
         ItemPropertyRegistry.register(NarakaItems.SANCTUARY_COMPASS.get(), NarakaMod.location("angle"), new CompassItemPropertyFunction((clientLevel, itemStack, entity) -> {
             SanctuaryTracker tracker = itemStack.get(NarakaDataComponentTypes.SANCTUARY_TRACKER.get());

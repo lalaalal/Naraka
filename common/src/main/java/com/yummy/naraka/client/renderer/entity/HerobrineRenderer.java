@@ -2,7 +2,6 @@ package com.yummy.naraka.client.renderer.entity;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.yummy.naraka.client.NarakaClientContext;
 import com.yummy.naraka.client.NarakaModelLayers;
 import com.yummy.naraka.client.NarakaRenderTypes;
 import com.yummy.naraka.client.NarakaTextures;
@@ -37,21 +36,16 @@ public class HerobrineRenderer extends AbstractHerobrineRenderer<Herobrine, Abst
     @Override
     public void render(Herobrine entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
         if (entity.isDeadOrDying() && entity.deathTime > 60) {
-            if (NarakaClientContext.SHADER_ENABLED.getValue())
-                packedLight = 0;
-            renderChzzk(entity, partialTicks + 10, poseStack, buffer, getChzzkRenderType(entity, partialTicks, 0.001f, 0.01f), packedLight);
-            renderChzzk(entity, partialTicks + 30, poseStack, buffer, getChzzkRenderType(entity, partialTicks, 0.002f, 0.005f), packedLight);
+            RenderType renderType = NarakaRenderTypes.longinusCutout(NarakaTextures.FINAL_HEROBRINE);
+            renderChzzk(entity, partialTicks + 10, poseStack, buffer, renderType, packedLight);
+            renderChzzk(entity, partialTicks + 30, poseStack, buffer, renderType, packedLight);
         }
         poseStack.pushPose();
+        int deathTime = entity.deathTime;
+        entity.deathTime = 0;
         super.render(entity, entityYaw, partialTicks, poseStack, buffer, packedLight);
+        entity.deathTime = deathTime;
         poseStack.popPose();
-    }
-
-    private RenderType getChzzkRenderType(Herobrine herobrine, float partialTick, float uMultiplier, float vMultiplier) {
-        float ageInTicks = herobrine.tickCount + partialTick;
-        if (NarakaClientContext.SHADER_ENABLED.getValue())
-            return RenderType.energySwirl(NarakaTextures.LONGINUS, (ageInTicks * uMultiplier) % 1, (ageInTicks * vMultiplier) % 1);
-        return NarakaRenderTypes.longinusCutout(NarakaTextures.FINAL_HEROBRINE);
     }
 
     private void renderChzzk(Herobrine herobrine, float partialTick, PoseStack poseStack, MultiBufferSource bufferSource, RenderType renderType, int packedLight) {

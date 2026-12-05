@@ -140,7 +140,7 @@ public abstract class GameRendererMixin {
 
     @Inject(method = "renderItemInHand", at = @At(value = "INVOKE", target = "Lorg/joml/Matrix4fStack;popMatrix()Lorg/joml/Matrix4fStack;"))
     private void clearRyoikiHandMask(Camera camera, float partialTick, Matrix4f projectionMatrix, CallbackInfo ci) {
-        if (IrisCompat.IRIS_LOADED)
+        if (IrisCompat.isShaderPackInUse())
             return;
 
         RenderTarget mainTarget = Minecraft.getInstance().getMainRenderTarget();
