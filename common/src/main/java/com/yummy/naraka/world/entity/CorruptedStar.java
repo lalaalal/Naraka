@@ -19,7 +19,9 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.entity.projectile.ProjectileDeflection;
+import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -224,6 +226,18 @@ public class CorruptedStar extends LightTailEntity implements StigmatizingEntity
         }
     }
 
+    @Override
+    public boolean ignoreExplosion(Explosion explosion) {
+        return true;
+    }
+
+    @Override
+    protected void onHitBlock(BlockHitResult result) {
+        super.onHitBlock(result);
+        setPos(result.getLocation());
+        setDeltaMovement(Vec3.ZERO);
+    }
+
     private void addParticles(double baseSpeed, int count) {
         for (int i = 0; i < count; i++) {
             double yRot = random.nextDouble() * 360;
@@ -242,7 +256,7 @@ public class CorruptedStar extends LightTailEntity implements StigmatizingEntity
         if (level() instanceof ServerLevel serverLevel && result.getEntity() instanceof LivingEntity livingEntity) {
             stigmatizeEntity(serverLevel, livingEntity);
         }
-        if (entityData.get(STOP_ON_ENTITY_HIT))
+        if (entityData.get(STOP_ON_ENTITY_HIT) && result.getEntity().getType() != this.getType())
             setDeltaMovement(Vec3.ZERO);
     }
 
