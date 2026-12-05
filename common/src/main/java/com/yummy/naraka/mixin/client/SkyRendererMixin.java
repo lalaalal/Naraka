@@ -3,6 +3,7 @@ package com.yummy.naraka.mixin.client;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.yummy.naraka.client.NarakaClientContext;
 import com.yummy.naraka.client.renderer.NarakaSkyRenderer;
+import com.yummy.naraka.util.IrisCompat;
 import net.minecraft.client.renderer.SkyRenderer;
 import net.minecraft.world.level.MoonPhase;
 import org.spongepowered.asm.mixin.Mixin;
@@ -14,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class SkyRendererMixin {
     @Inject(method = "renderMoon", at = @At("HEAD"), cancellable = true)
     public void replaceMoon(MoonPhase moonPhase, float rainBrightness, PoseStack poseStack, CallbackInfo ci) {
-        if (NarakaClientContext.ENABLE_HEROBRINE_SKY.getValue() && NarakaClientContext.SHADER_ENABLED.getValue()) {
+        if (NarakaClientContext.ENABLE_HEROBRINE_SKY.getValue() && IrisCompat.isShaderPackInUse()) {
             NarakaSkyRenderer.getInstance()
                     .renderEclipse(poseStack);
             ci.cancel();

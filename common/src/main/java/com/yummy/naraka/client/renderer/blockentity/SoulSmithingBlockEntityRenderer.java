@@ -2,7 +2,6 @@ package com.yummy.naraka.client.renderer.blockentity;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import com.yummy.naraka.client.NarakaClientContext;
 import com.yummy.naraka.client.NarakaModelLayers;
 import com.yummy.naraka.client.NarakaRenderTypes;
 import com.yummy.naraka.client.NarakaTextures;
@@ -144,8 +143,6 @@ public class SoulSmithingBlockEntityRenderer implements BlockEntityRenderer<Soul
 
     private RenderType getRenderTypeForTrim(ItemStack templateItem) {
         if (templateItem.is(NarakaItems.HEROBRINE_SCARF.value())) {
-            if (NarakaClientContext.SHADER_ENABLED.getValue())
-                return RenderTypes.entityTranslucent(NarakaTextures.AREA_EFFECT);
             return NarakaRenderTypes.longinus();
         }
         return RenderTypes.entityCutout(NarakaTextures.getTemplateTexture(templateItem));

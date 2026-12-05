@@ -10,8 +10,8 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.textures.GpuTextureView;
 import com.mojang.blaze3d.vertex.*;
 import com.mojang.math.Axis;
-import com.yummy.naraka.client.NarakaClientContext;
 import com.yummy.naraka.client.NarakaTextures;
+import com.yummy.naraka.util.IrisCompat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelTargetBundle;
 import net.minecraft.client.renderer.RenderPipelines;
@@ -75,7 +75,7 @@ public class NarakaSkyRenderer implements DimensionSkyRenderer {
             poseStack.pushPose();
             poseStack.mulPose(Axis.YP.rotationDegrees(-90));
 
-            if (NarakaClientContext.SHADER_ENABLED.getValue()) {
+            if (IrisCompat.isShaderPackInUse()) {
                 RenderSystem.setShaderFog(shaderFog);
                 skyRenderer.renderSkyDisc(ARGB.white(0xff));
             }

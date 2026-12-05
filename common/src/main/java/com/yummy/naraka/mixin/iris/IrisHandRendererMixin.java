@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(HandRenderer.class)
 public abstract class IrisHandRendererMixin {
-    @Inject(method = "endRender", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/MultiBufferSource$BufferSource;endBatch()V"), require = 0)
+    @Inject(method = "endRender", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/MultiBufferSource$BufferSource;endBatch()V"))
     private void endNarakaBatch(CallbackInfo ci) {
         NarakaRenderUtils.endNarakaBatchesForHand();
     }

@@ -1,7 +1,6 @@
 package com.yummy.naraka.client.renderer.blockentity;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.yummy.naraka.client.NarakaClientContext;
 import com.yummy.naraka.client.NarakaRenderTypes;
 import com.yummy.naraka.client.NarakaTextures;
 import com.yummy.naraka.client.renderer.blockentity.state.NarakaPortalRenderState;
@@ -57,8 +56,7 @@ public class NarakaPortalBlockEntityRenderer implements BlockEntityRenderer<Nara
         RenderType renderType = getRenderType(renderState);
         submitNodeCollector.submitCustomGeometry(poseStack, renderType, (pose, vertexConsumer) -> {
             NarakaRenderUtils.renderFlatImage(pose, vertexConsumer, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0xbbffffff, Direction.Axis.Z, false);
-            if (NarakaClientContext.SHADER_ENABLED.getValue())
-                NarakaRenderUtils.renderFlatImage(pose, vertexConsumer, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, -1, Direction.Axis.Z, true);
+            NarakaRenderUtils.renderFlatImage(pose, vertexConsumer, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, -1, Direction.Axis.Z, true);
         });
         poseStack.popPose();
     }

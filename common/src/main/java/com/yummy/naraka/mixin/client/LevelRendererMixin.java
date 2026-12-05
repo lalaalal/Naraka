@@ -18,6 +18,7 @@ import com.yummy.naraka.client.init.DimensionSkyRendererRegistry;
 import com.yummy.naraka.client.init.LevelRenderTargetBundleRegistry;
 import com.yummy.naraka.client.renderer.*;
 import com.yummy.naraka.config.NarakaConfig;
+import com.yummy.naraka.util.IrisCompat;
 import net.minecraft.client.Camera;
 import net.minecraft.client.CloudStatus;
 import net.minecraft.client.DeltaTracker;
@@ -81,7 +82,7 @@ public abstract class LevelRendererMixin implements RenderTargetsAccess {
 
     @Unique
     private static boolean naraka$isHerobrineSkyEnabled() {
-        return NarakaClientContext.ENABLE_HEROBRINE_SKY.getValue() && !NarakaClientContext.SHADER_ENABLED.getValue();
+        return NarakaClientContext.ENABLE_HEROBRINE_SKY.getValue() && !IrisCompat.isShaderPackInUse();
     }
 
     @Override
@@ -107,14 +108,14 @@ public abstract class LevelRendererMixin implements RenderTargetsAccess {
     private void naraka$clearColorAndDepth(RenderTarget renderTarget) {
         Objects.requireNonNull(renderTarget.getColorTexture());
         GpuTexture depthTexture = renderTarget.getDepthTexture();
-        if (depthTexture != null) {
+        if (depthTexture == null) {
             RenderSystem.getDevice()
                     .createCommandEncoder()
                     .clearColorTexture(renderTarget.getColorTexture(), 0);
         } else {
             RenderSystem.getDevice()
                     .createCommandEncoder()
-                    .clearColorAndDepthTextures(renderTarget.getColorTexture(), 0, renderTarget.getDepthTexture(), 1.0);
+                    .clearColorAndDepthTextures(renderTarget.getColorTexture(), 0, depthTexture, 0.0);
         }
     }
 
@@ -185,11 +186,11 @@ public abstract class LevelRendererMixin implements RenderTargetsAccess {
 
         NarakaRenderBuffers.naraka$get().naraka$endAllBatches();
 
-        naraka$executeBloomMask();
+        naraka$executeKawase();
     }
 
     @Unique
-    private void naraka$executeBloomMask() {
+    private void naraka$executeKawase() {
         naraka$drawKawase("Bloom Mask", naraka$renderTargets.bloomMask, naraka$renderTargets.kawase[1], NarakaRenderPipelines.KAWASE_DOWN);
         for (int index = 1; index < naraka$renderTargets.kawase.length - 1; index++)
             naraka$drawKawase("Kawase Down", naraka$renderTargets.kawase[index], naraka$renderTargets.kawase[index + 1], NarakaRenderPipelines.KAWASE_DOWN);

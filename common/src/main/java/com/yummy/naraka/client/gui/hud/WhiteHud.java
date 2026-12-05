@@ -1,7 +1,7 @@
 package com.yummy.naraka.client.gui.hud;
 
-import com.yummy.naraka.client.NarakaClientContext;
 import com.yummy.naraka.client.renderer.WhiteFogRenderHelper;
+import com.yummy.naraka.util.IrisCompat;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.util.ARGB;
@@ -9,7 +9,7 @@ import net.minecraft.util.ARGB;
 public class WhiteHud implements HudRenderer {
     @Override
     public void render(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker) {
-        if (NarakaClientContext.SHADER_ENABLED.getValue()) {
+        if (IrisCompat.isShaderPackInUse()) {
             float partialTick = deltaTracker.getGameTimeDeltaPartialTick(true);
             float alpha = WhiteFogRenderHelper.getProgress(partialTick);
             if (alpha <= 0)

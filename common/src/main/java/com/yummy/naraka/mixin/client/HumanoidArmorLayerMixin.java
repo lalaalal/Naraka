@@ -1,7 +1,6 @@
 package com.yummy.naraka.mixin.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.yummy.naraka.client.NarakaClientContext;
 import com.yummy.naraka.client.NarakaRenderTypes;
 import com.yummy.naraka.client.layer.HerobrineScarfLayer;
 import com.yummy.naraka.client.renderer.entity.state.HerobrineScarfRenderState;
@@ -52,8 +51,6 @@ public abstract class HumanoidArmorLayerMixin<S extends HumanoidRenderState> {
 
     @Unique
     private RenderType naraka$getInsideRenderType(WavingScarfTexture textureInfo) {
-        if (NarakaClientContext.SHADER_ENABLED.getValue())
-            return naraka$getOutsideRenderType(textureInfo);
         return NarakaRenderTypes.longinusCutout(textureInfo.texture(false));
     }
 }
