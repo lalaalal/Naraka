@@ -16,4 +16,6 @@ public interface NarakaRenderBuffers {
     MultiBufferSource.BufferSource naraka$getBufferSource(RenderTypeGroup group);
 
     VertexConsumer naraka$getBuffer(RenderType renderType, VertexConsumer fallback);
+
+    void naraka$close();
 }

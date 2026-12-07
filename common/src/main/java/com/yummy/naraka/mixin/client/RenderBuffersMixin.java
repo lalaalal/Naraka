@@ -2,6 +2,7 @@ package com.yummy.naraka.mixin.client;
 
 import com.mojang.blaze3d.vertex.ByteBufferBuilder;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.yummy.naraka.client.NarakaRenderTypes;
 import com.yummy.naraka.client.RenderTypeGroup;
 import com.yummy.naraka.client.renderer.BufferSourceExtension;
 import com.yummy.naraka.client.renderer.NarakaRenderBuffers;
@@ -15,22 +16,28 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
+@SuppressWarnings("NotNullFieldNotInitialized")
 @Mixin(RenderBuffers.class)
 public abstract class RenderBuffersMixin implements NarakaRenderBuffers {
-    @SuppressWarnings("NotNullFieldNotInitialized")
+    @Unique
+    private List<ByteBufferBuilder> naraka$byteBufferBuilders;
+
     @Unique
     private Map<RenderTypeGroup, MultiBufferSource.BufferSource> naraka$buffers;
 
-    @SuppressWarnings("NotNullFieldNotInitialized")
+    /**
+     * Naraka dedicated hand BufferSource for render type {@link NarakaRenderTypes#longinus()}
+     */
     @Unique
     private MultiBufferSource.BufferSource naraka$handBuffer;
 
     @Unique
     private BufferSourceExtension naraka$register(RenderTypeGroup group) {
-        MultiBufferSource.BufferSource bufferSource = MultiBufferSource.immediate(new ByteBufferBuilder(1536));
+        ByteBufferBuilder bufferBuilder = new ByteBufferBuilder(1536);
+        naraka$byteBufferBuilders.add(bufferBuilder);
+        MultiBufferSource.BufferSource bufferSource = MultiBufferSource.immediate(bufferBuilder);
         BufferSourceExtension extension = (BufferSourceExtension) bufferSource;
         extension.naraka$disableEarlyFlush();
         naraka$buffers.put(group, bufferSource);
@@ -40,8 +47,12 @@ public abstract class RenderBuffersMixin implements NarakaRenderBuffers {
 
     @Inject(method = "<init>", at = @At("RETURN"))
     private void initialize(int bufferCount, CallbackInfo ci) {
+        naraka$byteBufferBuilders = new ArrayList<>();
         naraka$buffers = new HashMap<>();
-        naraka$handBuffer = MultiBufferSource.immediate(new ByteBufferBuilder(1536));
+
+        ByteBufferBuilder handBufferBuilder = new ByteBufferBuilder(1536);
+        naraka$byteBufferBuilders.add(handBufferBuilder);
+        naraka$handBuffer = MultiBufferSource.immediate(handBufferBuilder);
 
         naraka$register(RenderTypeGroup.RYOIKI_MASK);
         naraka$register(RenderTypeGroup.BLOOM_MASK);
@@ -62,11 +73,18 @@ public abstract class RenderBuffersMixin implements NarakaRenderBuffers {
     public VertexConsumer naraka$getBuffer(RenderType renderType, VertexConsumer fallback) {
         if (IrisCompat.isRenderingShadowPass())
             return fallback;
-        if (IrisCompat.isRenderingHand())
+        Optional<RenderTypeGroup> renderTypeGroup = RenderTypeGroup.get(renderType);
+        if (IrisCompat.isRenderingHand() && renderTypeGroup.isPresent())
             return naraka$handBuffer.getBuffer(renderType);
-        return RenderTypeGroup.get(renderType)
-                .map(naraka$buffers::get)
+        return renderTypeGroup.map(naraka$buffers::get)
                 .map(bufferSource -> bufferSource.getBuffer(renderType))
                 .orElse(fallback);
+    }
+
+    @Override
+    public void naraka$close() {
+        for (ByteBufferBuilder bufferBuilder : naraka$byteBufferBuilders) {
+            bufferBuilder.close();
+        }
     }
 }

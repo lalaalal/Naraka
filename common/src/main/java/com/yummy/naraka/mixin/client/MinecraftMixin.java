@@ -1,6 +1,7 @@
 package com.yummy.naraka.mixin.client;
 
 import com.yummy.naraka.client.event.ClientEvents;
+import com.yummy.naraka.client.renderer.NarakaRenderBuffers;
 import com.yummy.naraka.world.entity.data.StunHelper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
@@ -22,6 +23,8 @@ public abstract class MinecraftMixin {
     @Inject(method = "close", at = @At("HEAD"))
     public void onMinecraftStopping(CallbackInfo ci) {
         ClientEvents.CLIENT_STOPPING.invoker().run(Minecraft.getInstance());
+
+        NarakaRenderBuffers.naraka$get().naraka$close();
     }
 
     @Inject(method = "startUseItem", at = @At("HEAD"), cancellable = true)

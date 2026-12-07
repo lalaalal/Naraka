@@ -33,7 +33,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import javax.annotation.Nullable;
 
-@Mixin(value = LevelRenderer.class, priority = 900)
+@Mixin(LevelRenderer.class)
 public abstract class LevelRendererMixin implements RenderTargetsAccess {
     @Shadow
     @Nullable
