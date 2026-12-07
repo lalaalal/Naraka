@@ -29,6 +29,8 @@ public class PickaxeSlashRenderer extends LightTailEntityRenderer<PickaxeSlash> 
 
     @Override
     public void render(PickaxeSlash entity, float entityYaw, float partialTick, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight) {
+        if (entity.tickCount < 1)
+            return;
         super.render(entity, entityYaw, partialTick, poseStack, bufferSource, packedLight);
         int color = entity.getColor(partialTick);
         float yRot = 180 + entity.getYRot();
