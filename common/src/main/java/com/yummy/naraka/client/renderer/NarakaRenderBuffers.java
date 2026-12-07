@@ -17,5 +17,7 @@ public interface NarakaRenderBuffers {
 
     VertexConsumer naraka$getBuffer(RenderType renderType, VertexConsumer fallback);
 
+    void naraka$endBatches(RenderTypeGroup renderTypeGroup);
+
     void naraka$close();
 }

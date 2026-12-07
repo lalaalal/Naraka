@@ -159,8 +159,8 @@ public abstract class GameRendererMixin {
         mainTarget.bindWrite(false);
     }
 
-    @Inject(method = "renderLevel", at = @At(value = "RETURN"))
-    private void executeNarakaRenderTargets(DeltaTracker deltaTracker, CallbackInfo ci) {
+    @Inject(method = "renderLevel", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/GameRenderer;renderItemInHand(Lnet/minecraft/client/Camera;FLorg/joml/Matrix4f;)V"))
+    private void executeNarakaRenderTargetsWithoutIris(DeltaTracker deltaTracker, CallbackInfo ci) {
         naraka$executeBloomComposite();
         naraka$blitToMain(RenderTargetsAccess.naraka$get().longinus, Objects.requireNonNull(blitShader));
     }

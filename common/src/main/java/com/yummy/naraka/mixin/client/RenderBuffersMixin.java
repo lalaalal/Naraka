@@ -82,6 +82,13 @@ public abstract class RenderBuffersMixin implements NarakaRenderBuffers {
     }
 
     @Override
+    public void naraka$endBatches(RenderTypeGroup renderTypeGroup) {
+        MultiBufferSource.BufferSource bufferSource = naraka$getBufferSource(renderTypeGroup);
+        for (RenderType renderType : renderTypeGroup)
+            bufferSource.endBatch(renderType);
+    }
+
+    @Override
     public void naraka$close() {
         for (ByteBufferBuilder bufferBuilder : naraka$byteBufferBuilders) {
             bufferBuilder.close();

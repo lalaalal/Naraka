@@ -3,10 +3,11 @@ package com.yummy.naraka.client;
 import net.minecraft.client.renderer.RenderType;
 
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.Optional;
 import java.util.Set;
 
-public class RenderTypeGroup {
+public class RenderTypeGroup implements Iterable<RenderType> {
     private static final Set<RenderTypeGroup> GROUPS = new HashSet<>();
 
     public static final RenderTypeGroup RYOIKI_MASK = create();
@@ -35,5 +36,10 @@ public class RenderTypeGroup {
 
     public boolean contains(RenderType renderType) {
         return renderTypes.contains(renderType);
+    }
+
+    @Override
+    public Iterator<RenderType> iterator() {
+        return renderTypes.iterator();
     }
 }

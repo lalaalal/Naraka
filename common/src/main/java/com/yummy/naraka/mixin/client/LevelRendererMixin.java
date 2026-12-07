@@ -5,7 +5,10 @@ import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.*;
-import com.yummy.naraka.client.*;
+import com.yummy.naraka.client.NarakaClientContext;
+import com.yummy.naraka.client.NarakaShaders;
+import com.yummy.naraka.client.NarakaTextures;
+import com.yummy.naraka.client.RenderTypeGroup;
 import com.yummy.naraka.client.init.DimensionSkyRendererRegistry;
 import com.yummy.naraka.client.renderer.NarakaRenderBuffers;
 import com.yummy.naraka.client.renderer.NarakaRenderTargets;
@@ -65,19 +68,16 @@ public abstract class LevelRendererMixin implements RenderTargetsAccess {
     private void endBatches(DeltaTracker deltaTracker, boolean renderBlockOutline, Camera camera, GameRenderer gameRenderer, LightTexture lightTexture, Matrix4f frustumMatrix, Matrix4f projectionMatrix, CallbackInfo ci) {
         naraka$renderTargets.ryoikiMask.copyDepthFrom(minecraft.getMainRenderTarget());
         NarakaRenderBuffers.naraka$get()
-                .naraka$getBufferSource(RenderTypeGroup.RYOIKI_MASK)
-                .endBatch(NarakaRenderTypes.ryoikiMask());
-
-        naraka$renderTargets.bloomMask.copyDepthFrom(minecraft.getMainRenderTarget());
-        NarakaRenderBuffers.naraka$get()
-                .naraka$getBufferSource(RenderTypeGroup.BLOOM_MASK)
-                .endBatch(NarakaRenderTypes.bloomMask());
-        naraka$executeKawase();
+                .naraka$endBatches(RenderTypeGroup.RYOIKI_MASK);
 
         naraka$renderTargets.longinus.copyDepthFrom(minecraft.getMainRenderTarget());
         NarakaRenderBuffers.naraka$get()
-                .naraka$getBufferSource(RenderTypeGroup.LONGINUS)
-                .endBatch();
+                .naraka$endBatches(RenderTypeGroup.LONGINUS);
+
+        naraka$renderTargets.bloomMask.copyDepthFrom(minecraft.getMainRenderTarget());
+        NarakaRenderBuffers.naraka$get()
+                .naraka$endBatches(RenderTypeGroup.BLOOM_MASK);
+        naraka$executeKawase();
     }
 
     @Unique
