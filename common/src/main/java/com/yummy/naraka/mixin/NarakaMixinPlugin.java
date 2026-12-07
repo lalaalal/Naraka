@@ -1,6 +1,7 @@
 package com.yummy.naraka.mixin;
 
-import com.yummy.naraka.Platform;
+import com.yummy.naraka.compat.IrisCompat;
+import com.yummy.naraka.compat.SodiumCompat;
 import org.objectweb.asm.tree.ClassNode;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
@@ -24,7 +25,9 @@ public class NarakaMixinPlugin implements IMixinConfigPlugin {
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
         if (mixinClassName.startsWith("com.yummy.naraka.mixin.iris"))
-            return Platform.getInstance().modExists("iris");
+            return IrisCompat.LOADED;
+        if (mixinClassName.startsWith("com.yummy.naraka.mixin.sodium"))
+            return SodiumCompat.LOADED;
         return true;
     }
 

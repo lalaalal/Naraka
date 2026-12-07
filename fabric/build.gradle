@@ -19,6 +19,7 @@ dependencies {
     modImplementation "maven.modrinth:modmenu:${modmenu_version}"
     modImplementation "me.shedaniel.cloth:cloth-config-fabric:${cloth_config_version}"
 
+    modCompileOnly "maven.modrinth:sodium:mc1.21.1-0.8.14-beta.3-fabric"
     modCompileOnly "maven.modrinth:iris:1.8.14-beta.1+1.21.1-fabric"
 }
 

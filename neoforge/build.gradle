@@ -8,6 +8,8 @@ plugins {
 dependencies {
     implementation "maven.modrinth:jade:${jade_version}+neoforge"
     implementation "me.shedaniel.cloth:cloth-config-neoforge:${cloth_config_version}"
+
+    compileOnly "maven.modrinth:sodium:mc1.21.1-0.8.14-beta.3-fabric"
     compileOnly "maven.modrinth:iris:1.8.14-beta.1+1.21.1-neoforge"
 }
 

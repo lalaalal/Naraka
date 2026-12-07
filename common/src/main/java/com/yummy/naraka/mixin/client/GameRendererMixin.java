@@ -11,7 +11,7 @@ import com.yummy.naraka.client.NarakaShaders;
 import com.yummy.naraka.client.renderer.NarakaRenderTargets;
 import com.yummy.naraka.client.renderer.RenderTargetsAccess;
 import com.yummy.naraka.client.renderer.uniform.UniformLayoutRegistry;
-import com.yummy.naraka.util.IrisCompat;
+import com.yummy.naraka.compat.IrisCompat;
 import com.yummy.naraka.world.entity.data.DynamicPostEffectHelper;
 import net.minecraft.client.Camera;
 import net.minecraft.client.DeltaTracker;

@@ -36,7 +36,8 @@
     "client.SoundEngineMixin",
     "client.SoundManagerMixin",
     "client.WorldOpenFlowsMixin",
-    "iris.IrisFullyBufferedMultiBufferSourceMixin"
+    "iris.IrisFullyBufferedMultiBufferSourceMixin",
+    "sodium.SodiumCloudRendererMixin"
   ],
   "mixins": [
     "ConcretePowderBlockMixin",
