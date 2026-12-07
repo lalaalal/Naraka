@@ -3,14 +3,11 @@ package com.yummy.naraka.mixin.client;
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.BufferBuilder;
-import com.mojang.blaze3d.vertex.BufferUploader;
-import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.blaze3d.vertex.VertexFormat;
 import com.yummy.naraka.client.NarakaShaders;
 import com.yummy.naraka.client.renderer.NarakaRenderTargets;
 import com.yummy.naraka.client.renderer.RenderTargetsAccess;
 import com.yummy.naraka.client.renderer.uniform.UniformLayoutRegistry;
+import com.yummy.naraka.client.util.NarakaRenderUtils;
 import com.yummy.naraka.compat.IrisCompat;
 import com.yummy.naraka.world.entity.data.DynamicPostEffectHelper;
 import net.minecraft.client.Camera;
@@ -109,16 +106,6 @@ public abstract class GameRendererMixin {
     }
 
     @Unique
-    private void naraka$drawFullScreenBuffer() {
-        BufferBuilder bufferBuilder = RenderSystem.renderThreadTesselator().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION);
-        bufferBuilder.addVertex(0.0F, 0.0F, 0.0F);
-        bufferBuilder.addVertex(1.0F, 0.0F, 0.0F);
-        bufferBuilder.addVertex(1.0F, 1.0F, 0.0F);
-        bufferBuilder.addVertex(0.0F, 1.0F, 0.0F);
-        BufferUploader.draw(bufferBuilder.buildOrThrow());
-    }
-
-    @Unique
     private void naraka$blitToMain(RenderTarget renderTarget, ShaderInstance shaderInstance) {
         RenderTarget mainTarget = Minecraft.getInstance().getMainRenderTarget();
         mainTarget.bindWrite(false);
@@ -132,7 +119,7 @@ public abstract class GameRendererMixin {
         RenderSystem.disableDepthTest();
         shaderInstance.setSampler("DiffuseSampler", renderTarget.getColorTextureId());
         shaderInstance.apply();
-        naraka$drawFullScreenBuffer();
+        NarakaRenderUtils.drawFullScreenBuffer();
         shaderInstance.clear();
 
         RenderSystem.enableDepthTest();
@@ -152,7 +139,7 @@ public abstract class GameRendererMixin {
         ShaderInstance shaderInstance = Objects.requireNonNull(NarakaShaders.clearHandMask());
         shaderInstance.setSampler("DiffuseSampler", mainTarget.getDepthTextureId());
         shaderInstance.apply();
-        naraka$drawFullScreenBuffer();
+        NarakaRenderUtils.drawFullScreenBuffer();
         shaderInstance.clear();
 
         RenderSystem.enableDepthTest();
@@ -180,7 +167,7 @@ public abstract class GameRendererMixin {
         shaderInstance.setSampler("MaskSampler", narakaRenderTargets.bloomMask.getColorTextureId());
         shaderInstance.setSampler("BloomSampler", narakaRenderTargets.kawase[0].getColorTextureId());
         shaderInstance.apply();
-        naraka$drawFullScreenBuffer();
+        NarakaRenderUtils.drawFullScreenBuffer();
         shaderInstance.clear();
 
         RenderSystem.enableDepthTest();

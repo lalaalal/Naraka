@@ -24,6 +24,8 @@ public final class NarakaShaders {
     private static ShaderInstance kawaseUp;
     @Nullable
     private static ShaderInstance bloomComposite;
+    @Nullable
+    private static ShaderInstance copyDepth;
 
     public static ShaderInstance longinus() {
         if (longinus == null)
@@ -73,6 +75,12 @@ public final class NarakaShaders {
         return bloomComposite;
     }
 
+    public static ShaderInstance copyDepth() {
+        if (copyDepth == null)
+            throw new IllegalStateException("copy_depth is not initialized");
+        return copyDepth;
+    }
+
     public static void initialize() {
         ShaderRegistry.register(NarakaMod.location("longinus"), DefaultVertexFormat.POSITION, shaderInstance -> {
             longinus = shaderInstance;
@@ -97,6 +105,9 @@ public final class NarakaShaders {
         });
         ShaderRegistry.register(NarakaMod.location("bloom_composite"), DefaultVertexFormat.POSITION, shaderInstance -> {
             bloomComposite = shaderInstance;
+        });
+        ShaderRegistry.register(NarakaMod.location("copy_depth"), DefaultVertexFormat.POSITION, shaderInstance -> {
+            copyDepth = shaderInstance;
         });
     }
 }

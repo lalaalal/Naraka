@@ -1,7 +1,7 @@
 package com.yummy.naraka.client.util;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.*;
 import com.mojang.math.Axis;
 import com.yummy.naraka.util.NarakaUtils;
 import net.minecraft.client.Minecraft;
@@ -199,5 +199,14 @@ public class NarakaRenderUtils {
         vertexConsumer.addVertex(pose, width, 0, 0)
                 .setNormal(pose, 0, 1, 0)
                 .setColor(FastColor.ARGB32.color(alpha, color));
+    }
+
+    public static void drawFullScreenBuffer() {
+        BufferBuilder bufferBuilder = RenderSystem.renderThreadTesselator().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION);
+        bufferBuilder.addVertex(0.0F, 0.0F, 0.0F);
+        bufferBuilder.addVertex(1.0F, 0.0F, 0.0F);
+        bufferBuilder.addVertex(1.0F, 1.0F, 0.0F);
+        bufferBuilder.addVertex(0.0F, 1.0F, 0.0F);
+        BufferUploader.draw(bufferBuilder.buildOrThrow());
     }
 }

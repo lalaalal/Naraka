@@ -16,6 +16,7 @@ import com.yummy.naraka.client.renderer.NarakaRenderBuffers;
 import com.yummy.naraka.client.renderer.NarakaRenderTargets;
 import com.yummy.naraka.client.renderer.NarakaSkyRenderer;
 import com.yummy.naraka.client.renderer.RenderTargetsAccess;
+import com.yummy.naraka.client.util.NarakaRenderUtils;
 import com.yummy.naraka.config.NarakaConfig;
 import net.minecraft.client.Camera;
 import net.minecraft.client.DeltaTracker;
@@ -39,6 +40,7 @@ import org.spongepowered.asm.mixin.injection.Slice;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import javax.annotation.Nullable;
+import java.util.Objects;
 
 @Mixin(LevelRenderer.class)
 public abstract class LevelRendererMixin implements RenderTargetsAccess {
@@ -68,17 +70,40 @@ public abstract class LevelRendererMixin implements RenderTargetsAccess {
         naraka$renderTargets.clear();
     }
 
+    @Unique
+    private void naraka$copyDepth(RenderTarget sourceTarget, RenderTarget destinationTarget) {
+        destinationTarget.bindWrite(true);
+
+        RenderSystem.colorMask(false, false, false, false);
+        RenderSystem.enableDepthTest();
+        RenderSystem.depthMask(true);
+        RenderSystem.depthFunc(GL11.GL_ALWAYS);
+        RenderSystem.disableBlend();
+        RenderSystem.disableCull();
+
+        ShaderInstance shaderInstance = Objects.requireNonNull(NarakaShaders.copyDepth());
+        shaderInstance.setSampler("DepthSampler", sourceTarget.getDepthTextureId());
+        shaderInstance.apply();
+        NarakaRenderUtils.drawFullScreenBuffer();
+        shaderInstance.clear();
+
+        RenderSystem.depthFunc(GL11.GL_LEQUAL);
+        RenderSystem.colorMask(true, true, true, true);
+        RenderSystem.enableCull();
+    }
+
     @Inject(method = "renderLevel", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Options;getCloudsType()Lnet/minecraft/client/CloudStatus;"))
     private void endBatches(DeltaTracker deltaTracker, boolean renderBlockOutline, Camera camera, GameRenderer gameRenderer, LightTexture lightTexture, Matrix4f frustumMatrix, Matrix4f projectionMatrix, CallbackInfo ci) {
-        naraka$renderTargets.ryoikiMask.copyDepthFrom(minecraft.getMainRenderTarget());
+        RenderTarget mainTarget = minecraft.getMainRenderTarget();
+        naraka$copyDepth(mainTarget, naraka$renderTargets.ryoikiMask);
         NarakaRenderBuffers.naraka$get()
                 .naraka$endBatches(RenderTypeGroup.RYOIKI_MASK);
 
-        naraka$renderTargets.longinus.copyDepthFrom(minecraft.getMainRenderTarget());
+        naraka$copyDepth(mainTarget, naraka$renderTargets.longinus);
         NarakaRenderBuffers.naraka$get()
                 .naraka$endBatches(RenderTypeGroup.LONGINUS);
 
-        naraka$renderTargets.bloomMask.copyDepthFrom(minecraft.getMainRenderTarget());
+        naraka$copyDepth(mainTarget, naraka$renderTargets.bloomMask);
         NarakaRenderBuffers.naraka$get()
                 .naraka$endBatches(RenderTypeGroup.BLOOM_MASK);
         naraka$executeKawase();
