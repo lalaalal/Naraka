@@ -9,7 +9,7 @@ locate the hidden Herobrine Sanctuary, and prepare yourself to face and defeat t
 
 ## Minecraft Versions
 
-- latest (26.3)
+- latest (26.4)
 - 26.1.2
 - 1.21.1
 - 1.20.1
@@ -18,7 +18,7 @@ locate the hidden Herobrine Sanctuary, and prepare yourself to face and defeat t
 
 ### ⚙️ Run Directory
 
-Located at [loader]/run/[minecraft_version] (e.g., fabric/run/26.3).
+Located at [loader]/run/[minecraft_version] (e.g., fabric/run/1.21.1).
 
 ### 📦 Data Generation
 
