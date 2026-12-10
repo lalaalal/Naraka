@@ -13,11 +13,13 @@ import com.mojang.renderpearl.api.textures.FilterMode;
 import com.mojang.renderpearl.api.textures.GpuSampler;
 import com.yummy.naraka.client.NarakaClientContext;
 import com.yummy.naraka.client.NarakaRenderPipelines;
+import com.yummy.naraka.client.RenderTypeGroup;
 import com.yummy.naraka.client.init.DimensionSkyRendererRegistry;
 import com.yummy.naraka.client.init.LevelRenderTargetBundleRegistry;
 import com.yummy.naraka.client.renderer.*;
 import com.yummy.naraka.client.renderer.feature.NarakaPreparedFrameExtension;
 import com.yummy.naraka.client.util.IrisCompat;
+import com.yummy.naraka.client.util.NarakaRenderUtils;
 import com.yummy.naraka.config.NarakaConfig;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
@@ -47,7 +49,7 @@ import java.util.Optional;
 import java.util.OptionalDouble;
 
 @Mixin(LevelRenderer.class)
-public abstract class LevelRendererMixin implements RenderTargetsAccess, KawaseBloomExecutor {
+public abstract class LevelRendererMixin implements RenderTargetsAccess, NarakaRenderTargetExecutor {
     @Shadow
     private SkyRenderer skyRenderer;
 
@@ -75,6 +77,9 @@ public abstract class LevelRendererMixin implements RenderTargetsAccess, KawaseB
         for (Identifier id : LevelRenderTargetBundleRegistry.keys())
             targets.replace(id, frame.importExternal(id.getPath(), LevelRenderTargetBundleRegistry.resolve(id, naraka$renderTargets)));
         naraka$currentFrameRendersBloom = NarakaPreparedFrameExtension.naraka$cast(featureFrame).naraka$hasAnyBloom();
+        Objects.requireNonNull(naraka$renderTargets.longinus.getColorTexture());
+        RenderSystem.getDevice().createCommandEncoder()
+                .clearColorTexture(naraka$renderTargets.longinus.getColorTexture(), LevelRenderer.ZERO_CLEAR_COLOR);
     }
 
     @Inject(method = "addMainPass", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/framegraph/FramePass;executes(Ljava/lang/Runnable;)V"))
@@ -86,40 +91,18 @@ public abstract class LevelRendererMixin implements RenderTargetsAccess, KawaseB
 
     @Inject(method = "lambda$addMainPass$0", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/LevelRenderer;executeOutline(Lnet/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame;)V"))
     private void executeNarakaRenderPass(GpuBufferSlice fogBuffer, FeatureRenderDispatcher.PreparedFrame featureFrame, boolean useImprovedTransparency, ChunkSectionsToRender chunkSectionsToRender, boolean hasAlwaysOnTopGizmos, boolean consistentDepthRequired, CallbackInfo ci) {
-        NarakaPreparedFrameExtension narakaPreparedFrameExtension = (NarakaPreparedFrameExtension) featureFrame;
+        NarakaPreparedFrameExtension narakaPreparedFrameExtension = NarakaPreparedFrameExtension.naraka$cast(featureFrame);
         RenderTarget mainTarget = this.targets.main.get();
-        naraka$executeRyoikiMask(narakaPreparedFrameExtension, mainTarget);
+        NarakaRenderUtils.executeNarakaPhase("Ryoiki Mask", narakaPreparedFrameExtension, mainTarget, naraka$renderTargets.ryoikiMask, RenderTypeGroup.RYOIKI_MASK);
+        NarakaRenderUtils.executeNarakaPhase("Longinus", narakaPreparedFrameExtension, mainTarget, naraka$renderTargets.longinus, RenderTypeGroup.LONGINUS, Optional.empty());
         if (naraka$currentFrameRendersBloom) {
             naraka$executeBloomMask(narakaPreparedFrameExtension, mainTarget);
         }
     }
 
     @Unique
-    private void naraka$executeRyoikiMask(NarakaPreparedFrameExtension narakaPreparedFrameExtension, RenderTarget mainTarget) {
-        Objects.requireNonNull(naraka$renderTargets.ryoikiMask.getColorTextureView());
-        Objects.requireNonNull(mainTarget.getDepthTextureView());
-
-        try (RenderPass renderPass = RenderSystem.getDevice()
-                .createCommandEncoder()
-                .createRenderPass(() -> "Ryoiki Mask", RenderPassLayouts.COLOR_DEPTH, naraka$renderTargets.ryoikiMask.getColorTextureView(), Optional.of(LevelRenderer.ZERO_CLEAR_COLOR), mainTarget.getDepthTextureView(), OptionalDouble.empty())
-        ) {
-            RenderSystem.bindDefaultUniforms(renderPass);
-            narakaPreparedFrameExtension.naraka$executeRyoikiMask(renderPass);
-        }
-    }
-
-    @Unique
     private void naraka$executeBloomMask(NarakaPreparedFrameExtension narakaPreparedFrameExtension, RenderTarget mainTarget) {
-        Objects.requireNonNull(naraka$renderTargets.bloomMask.getColorTextureView());
-        Objects.requireNonNull(mainTarget.getDepthTextureView());
-
-        try (RenderPass renderPass = RenderSystem.getDevice()
-                .createCommandEncoder()
-                .createRenderPass(() -> "Bloom Mask", RenderPassLayouts.COLOR_DEPTH, naraka$renderTargets.bloomMask.getColorTextureView(), Optional.of(LevelRenderer.ZERO_CLEAR_COLOR), mainTarget.getDepthTextureView(), OptionalDouble.empty())
-        ) {
-            RenderSystem.bindDefaultUniforms(renderPass);
-            narakaPreparedFrameExtension.naraka$executeBloomMask(renderPass);
-        }
+        NarakaRenderUtils.executeNarakaPhase("Bloom Mask", narakaPreparedFrameExtension, mainTarget, naraka$renderTargets.bloomMask, RenderTypeGroup.BLOOM_MASK);
 
         naraka$drawKawase("Bloom Mask", naraka$renderTargets.bloomMask, naraka$renderTargets.kawase[1], NarakaRenderPipelines.KAWASE_DOWN);
         for (int index = 1; index < naraka$renderTargets.kawase.length - 1; index++)
@@ -142,6 +125,20 @@ public abstract class LevelRendererMixin implements RenderTargetsAccess, KawaseB
             renderPass.setUniform("MaskSampler", naraka$renderTargets.bloomMask.getColorTextureView(), sampler);
             renderPass.setUniform("BloomSampler", naraka$renderTargets.kawase[0].getColorTextureView(), sampler);
             renderPass.setPipeline(RenderSystem.getCompiledPipeline(NarakaRenderPipelines.BLOOM_COMPOSITE, renderPass.activeSubpass()));
+            renderPass.draw(3, 1, 0, 0);
+        }
+    }
+
+    @Override
+    public void naraka$tryExecuteLonginus(RenderTarget mainTarget) {
+        GpuSampler sampler = RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR);
+        Objects.requireNonNull(mainTarget.getColorTextureView());
+        try (RenderPass renderPass = RenderSystem.getDevice()
+                .createCommandEncoder()
+                .createRenderPass(() -> "Longinus", RenderPassLayouts.COLOR_ONLY, mainTarget.getColorTextureView())
+        ) {
+            renderPass.setUniform("InSampler", naraka$renderTargets.longinus.getColorTextureView(), sampler);
+            renderPass.setPipeline(RenderSystem.getCompiledPipeline(NarakaRenderPipelines.BLIT_LONGINUS, renderPass.activeSubpass()));
             renderPass.draw(3, 1, 0, 0);
         }
     }

@@ -5,7 +5,7 @@ import com.yummy.naraka.client.NarakaClientContext;
 import com.yummy.naraka.client.init.DimensionSkyRendererRegistry;
 import com.yummy.naraka.client.renderer.DimensionTypeProvider;
 import com.yummy.naraka.client.renderer.HiddenOreRenderState;
-import com.yummy.naraka.client.renderer.HiddenOreRenderStateProvider;
+import com.yummy.naraka.client.renderer.LevelRenderStateExtension;
 import com.yummy.naraka.config.NarakaConfig;
 import com.yummy.naraka.tags.ConventionalTags;
 import com.yummy.naraka.util.Color;
@@ -76,7 +76,7 @@ public abstract class LevelExtractorMixin {
 
     @Inject(method = "extract", at = @At("RETURN"))
     private void extractHiddenOres(DeltaTracker deltaTracker, Camera camera, float worldPartialTicks, CallbackInfo ci) {
-        if (!(levelRenderState instanceof HiddenOreRenderStateProvider hiddenOreRenderStateProvider))
+        if (!(levelRenderState instanceof LevelRenderStateExtension levelRenderStateExtension))
             return;
 
         if (!(camera.entity() instanceof LivingEntity livingEntity) || !NarakaEntityUtils.canApplyOreSeeThrough(livingEntity)
@@ -101,7 +101,7 @@ public abstract class LevelExtractorMixin {
                 naraka$blockModelResolver.update(renderState.blockModel, state, BLOCK_DISPLAY_CONTEXT);
                 renderState.color = color.pack();
                 renderState.pos = pos;
-                hiddenOreRenderStateProvider.naraka$getHiddenOreRenderStates()
+                levelRenderStateExtension.naraka$getHiddenOreRenderStates()
                         .add(renderState);
             }
         });

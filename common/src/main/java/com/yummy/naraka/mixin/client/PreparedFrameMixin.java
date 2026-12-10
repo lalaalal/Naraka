@@ -1,15 +1,14 @@
 package com.yummy.naraka.mixin.client;
 
 import com.mojang.renderpearl.api.commands.RenderPass;
+import com.yummy.naraka.client.RenderTypeGroup;
 import com.yummy.naraka.client.renderer.FeatureRenderPhaseExtension;
-import com.yummy.naraka.client.renderer.NarakaRenderPhases;
 import com.yummy.naraka.client.renderer.feature.NarakaPreparedFrameExtension;
 import net.minecraft.client.renderer.SubmitNodeCollection;
 import net.minecraft.client.renderer.SubmitNodeStorage;
 import net.minecraft.client.renderer.feature.FeatureFrameContext;
 import net.minecraft.client.renderer.feature.FeatureRenderDispatcher;
 import net.minecraft.client.renderer.feature.phase.FeatureRenderPhase;
-import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -40,7 +39,7 @@ public abstract class PreparedFrameMixin implements NarakaPreparedFrameExtension
 
         for (SubmitNodeCollection collection : submitNodeStorage.getSubmitsPerOrder().values()) {
             FeatureRenderPhase<?> phase = FeatureRenderPhaseExtension.naraka$cast(collection)
-                    .naraka$getPhase(NarakaRenderPhases.BLOOM_MASK);
+                    .naraka$getPhase(RenderTypeGroup.BLOOM_MASK);
             if (!this.groupsByPhase.getOrDefault(phase, List.of()).isEmpty()) {
                 return true;
             }
@@ -50,13 +49,13 @@ public abstract class PreparedFrameMixin implements NarakaPreparedFrameExtension
     }
 
     @Override
-    public void naraka$executePhase(RenderPass renderPass, Identifier phaseId) {
+    public void naraka$executePhase(RenderPass renderPass, RenderTypeGroup renderTypeGroup) {
         FeatureFrameContext context = Objects.requireNonNull(this.context);
         SubmitNodeStorage submitNodeStorage = Objects.requireNonNull(this.submitNodeStorage);
 
         for (SubmitNodeCollection collection : submitNodeStorage.getSubmitsPerOrder().values()) {
             FeatureRenderPhase<?> phase = FeatureRenderPhaseExtension.naraka$cast(collection)
-                    .naraka$getPhase(phaseId);
+                    .naraka$getPhase(renderTypeGroup);
             this.executePhase(phase, context, renderPass);
         }
     }

@@ -1,10 +1,17 @@
 package com.yummy.naraka.client.util;
 
+import com.mojang.blaze3d.pipeline.RenderTarget;
+import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
+import com.mojang.renderpearl.api.commands.RenderPass;
+import com.yummy.naraka.client.RenderTypeGroup;
+import com.yummy.naraka.client.renderer.feature.NarakaPreparedFrameExtension;
 import com.yummy.naraka.util.NarakaUtils;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.LevelRenderer;
+import net.minecraft.client.renderer.RenderPassLayouts;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
@@ -17,8 +24,7 @@ import net.minecraft.world.phys.Vec3;
 import org.joml.*;
 
 import java.lang.Math;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.function.BiFunction;
 
 public class NarakaRenderUtils {
@@ -189,5 +195,22 @@ public class NarakaRenderUtils {
         vertexConsumer.addVertex(pose, width, 0, 0)
                 .setNormal(pose, 0, 1, 0)
                 .setColor(ARGB.color(alpha, color));
+    }
+
+    public static void executeNarakaPhase(String name, NarakaPreparedFrameExtension narakaPreparedFrameExtension, RenderTarget mainTarget, RenderTarget renderTarget, RenderTypeGroup renderTypeGroup) {
+        executeNarakaPhase(name, narakaPreparedFrameExtension, mainTarget, renderTarget, renderTypeGroup, Optional.of(LevelRenderer.ZERO_CLEAR_COLOR));
+    }
+
+    public static void executeNarakaPhase(String name, NarakaPreparedFrameExtension narakaPreparedFrameExtension, RenderTarget mainTarget, RenderTarget renderTarget, RenderTypeGroup renderTypeGroup, Optional<Vector4fc> clearColor) {
+        Objects.requireNonNull(renderTarget.getColorTextureView());
+        Objects.requireNonNull(mainTarget.getDepthTextureView());
+
+        try (RenderPass renderPass = RenderSystem.getDevice()
+                .createCommandEncoder()
+                .createRenderPass(() -> name, RenderPassLayouts.COLOR_DEPTH, renderTarget.getColorTextureView(), clearColor, mainTarget.getDepthTextureView(), OptionalDouble.empty())
+        ) {
+            RenderSystem.bindDefaultUniforms(renderPass);
+            narakaPreparedFrameExtension.naraka$executePhase(renderPass, renderTypeGroup);
+        }
     }
 }

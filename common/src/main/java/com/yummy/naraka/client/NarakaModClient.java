@@ -12,7 +12,10 @@ import com.yummy.naraka.client.gui.hud.StigmaHud;
 import com.yummy.naraka.client.gui.hud.WhiteHud;
 import com.yummy.naraka.client.init.*;
 import com.yummy.naraka.client.particle.NarakaParticleProviders;
-import com.yummy.naraka.client.renderer.*;
+import com.yummy.naraka.client.renderer.ItemRenderRegistry;
+import com.yummy.naraka.client.renderer.NarakaBlockEntityRendererProviders;
+import com.yummy.naraka.client.renderer.NarakaRenderTargets;
+import com.yummy.naraka.client.renderer.NarakaSkyRenderer;
 import com.yummy.naraka.client.renderer.entity.NarakaEntityRendererProviders;
 import com.yummy.naraka.client.renderer.special.NarakaSpecialRendererTypes;
 import com.yummy.naraka.config.NarakaConfig;
@@ -49,9 +52,6 @@ public final class NarakaModClient {
 
         LevelRenderTargetBundleRegistry.register(NarakaRenderTargets.RYOIKI_MASK, narakaRenderTargets -> narakaRenderTargets.ryoikiMask);
         LevelRenderTargetBundleRegistry.register(NarakaRenderTargets.BLOOM_MASK, narakaRenderTargets -> narakaRenderTargets.kawase[0]);
-
-        FeatureRenderPhaseRegistry.register(NarakaRenderPhases.RYOIKI_MASK, renderType -> renderType == NarakaRenderTypes.ryoikiMask());
-        FeatureRenderPhaseRegistry.register(NarakaRenderPhases.BLOOM_MASK, renderType -> renderType == NarakaRenderTypes.bloomMask());
 
         AnimationMapper.initialize();
 

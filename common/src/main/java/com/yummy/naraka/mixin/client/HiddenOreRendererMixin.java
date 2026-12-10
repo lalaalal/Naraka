@@ -3,7 +3,7 @@ package com.yummy.naraka.mixin.client;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.yummy.naraka.client.renderer.HiddenOreRenderState;
-import com.yummy.naraka.client.renderer.HiddenOreRenderStateProvider;
+import com.yummy.naraka.client.renderer.LevelRenderStateExtension;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.state.level.LevelRenderState;
@@ -19,8 +19,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class HiddenOreRendererMixin {
     @Inject(method = "submitFeatures", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/LevelRenderer;submitBlockEntities(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/state/level/LevelRenderState;Lnet/minecraft/client/renderer/SubmitNodeCollector;)V"))
     private void submitHiddenOreOutlines(LevelRenderState levelRenderState, SubmitNodeCollector submitNodeCollector, boolean renderOutline, CallbackInfo ci, @Local(name = "poseStack") PoseStack poseStack) {
-        if (levelRenderState instanceof HiddenOreRenderStateProvider hiddenOreRenderStateProvider) {
-            for (HiddenOreRenderState renderState : hiddenOreRenderStateProvider.naraka$getHiddenOreRenderStates()) {
+        if (levelRenderState instanceof LevelRenderStateExtension levelRenderStateExtension) {
+            for (HiddenOreRenderState renderState : levelRenderStateExtension.naraka$getHiddenOreRenderStates()) {
                 Vec3 position = new Vec3(renderState.pos)
                         .subtract(levelRenderState.cameraRenderState.pos);
 
@@ -30,7 +30,7 @@ public abstract class HiddenOreRendererMixin {
                 renderState.blockModel.submit(poseStack, submitNodeCollector, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, renderState.color);
                 poseStack.popPose();
             }
-            hiddenOreRenderStateProvider.naraka$clearHiddenOreRenderStates();
+            levelRenderStateExtension.naraka$clearHiddenOreRenderStates();
         }
     }
 }

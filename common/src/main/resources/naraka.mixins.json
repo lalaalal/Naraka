@@ -1,6 +1,7 @@
 {
   "required": true,
   "package": "com.yummy.naraka.mixin",
+  "plugin": "com.yummy.naraka.mixin.NarakaMixinPlugin",
   "compatibilityLevel": "JAVA_21",
   "minVersion": "0.8",
   "client": [
@@ -44,7 +45,8 @@
     "client.SoundManagerMixin",
     "client.SubmitNodeCollectionMixin",
     "client.SubmitNodeCollectorMixin",
-    "client.WorldOpenFlowsMixin"
+    "client.WorldOpenFlowsMixin",
+    "iris.IrisHandRendererMixin"
   ],
   "mixins": [
     "ConcretePowderBlockMixin",

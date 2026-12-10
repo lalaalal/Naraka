@@ -5,12 +5,11 @@ import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Util;
 
 import java.util.function.Function;
 
 public final class NarakaRenderTypes {
-    private static final Function<Identifier, RenderType> LONGINUS_CUTOUT = Util.memoize(texture -> RenderType.create(
+    private static final Function<Identifier, RenderType> LONGINUS_CUTOUT = RenderTypeGroup.LONGINUS.memoize(texture -> RenderType.create(
             "longinus_cutout",
             RenderSetup.nonOitBuilder(NarakaRenderPipelines.LONGINUS_CUTOUT)
                     .withTexture("Sampler0", AbstractEndPortalRenderer.END_SKY_LOCATION)
@@ -19,24 +18,30 @@ public final class NarakaRenderTypes {
                     .createRenderSetup()
     ));
 
-    private static final RenderType LONGINUS = RenderType.create(
-            "longinus",
-            RenderSetup.nonOitBuilder(NarakaRenderPipelines.LONGINUS)
-                    .withTexture("Sampler0", AbstractEndPortalRenderer.END_SKY_LOCATION)
-                    .withTexture("Sampler1", NarakaTextures.LONGINUS)
-                    .createRenderSetup()
+    private static final RenderType LONGINUS = RenderTypeGroup.LONGINUS.register(
+            RenderType.create(
+                    "longinus",
+                    RenderSetup.nonOitBuilder(NarakaRenderPipelines.LONGINUS)
+                            .withTexture("Sampler0", AbstractEndPortalRenderer.END_SKY_LOCATION)
+                            .withTexture("Sampler1", NarakaTextures.LONGINUS)
+                            .createRenderSetup()
+            )
     );
 
-    private static final RenderType RYOIKI_MASK = RenderType.create(
-            "ryoiki_mask",
-            RenderSetup.nonOitBuilder(NarakaRenderPipelines.RYOIKI_MASK)
-                    .createRenderSetup()
+    private static final RenderType RYOIKI_MASK = RenderTypeGroup.RYOIKI_MASK.register(
+            RenderType.create(
+                    "ryoiki_mask",
+                    RenderSetup.nonOitBuilder(NarakaRenderPipelines.RYOIKI_MASK)
+                            .createRenderSetup()
+            )
     );
 
-    private static final RenderType BLOOM_MASK = RenderType.create(
-            "bloom_mask",
-            RenderSetup.nonOitBuilder(NarakaRenderPipelines.BLOOM_MASK)
-                    .createRenderSetup()
+    private static final RenderType BLOOM_MASK = RenderTypeGroup.BLOOM_MASK.register(
+            RenderType.create(
+                    "bloom_mask",
+                    RenderSetup.nonOitBuilder(NarakaRenderPipelines.BLOOM_MASK)
+                            .createRenderSetup()
+            )
     );
 
     public static RenderType longinus() {
