@@ -7,6 +7,7 @@ import com.yummy.naraka.world.entity.data.EntityData;
 import com.yummy.naraka.world.entity.data.EntityDataExtension;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.UUIDUtil;
+import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -65,7 +66,7 @@ public record SyncEntityDataPacket(UUID uuid, Action action,
         REMOVE_GIVEN(SyncEntityDataPacket::removeGivenEntityData);
 
         public static final Codec<Action> CODEC = StringRepresentable.fromEnum(Action::values);
-        public static final StreamCodec<ByteBuf, Action> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
+        public static final StreamCodec<ByteBuf, Action> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC, NbtAccounter::defaultQuota);
 
         private final NetworkManager.PacketHandler<SyncEntityDataPacket> action;
 

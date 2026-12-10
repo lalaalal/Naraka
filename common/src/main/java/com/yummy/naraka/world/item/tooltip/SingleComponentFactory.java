@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.netty.buffer.ByteBuf;
+import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -69,7 +70,7 @@ public record SingleComponentFactory(ComponentType componentType, String string,
         TRANSLATABLE(Component::translatable);
 
         public static final Codec<ComponentType> CODEC = StringRepresentable.fromValues(ComponentType::values);
-        public static final StreamCodec<ByteBuf, ComponentType> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
+        public static final StreamCodec<ByteBuf, ComponentType> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC, NbtAccounter::defaultQuota);
 
         private final Function<String, MutableComponent> constructor;
 

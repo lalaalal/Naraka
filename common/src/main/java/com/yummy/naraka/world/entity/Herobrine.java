@@ -37,7 +37,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
-import net.minecraft.util.Mth;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.clock.ClockTimeMarkers;
 import net.minecraft.world.damagesource.DamageSource;
@@ -270,7 +269,7 @@ public class Herobrine extends AbstractHerobrine {
         if (isFinalModel()) {
             playSound(SoundEvents.IRON_GOLEM_DAMAGE, 1, 0.8f);
             playSound(SoundEvents.IRON_GOLEM_DAMAGE, 1, 0.95f);
-            playSound(SoundEvents.ANVIL_PLACE, 0.2f, 0.95f);
+            playSound(SoundEvents.ANVIL.placeSound().orElseThrow(), 0.2f, 0.95f);
         } else {
             super.playHurtSound(source);
         }
@@ -366,7 +365,7 @@ public class Herobrine extends AbstractHerobrine {
     @Override
     public void heal(float healAmount) {
         float maxHealth = phaseManager.getActualCurrentPhaseMaxHealth();
-        float healthAfterHeal = Mth.clamp(getHealth() + healAmount, getHealth(), maxHealth);
+        float healthAfterHeal = Math.clamp(getHealth() + healAmount, getHealth(), maxHealth);
         super.setHealth(healthAfterHeal);
     }
 

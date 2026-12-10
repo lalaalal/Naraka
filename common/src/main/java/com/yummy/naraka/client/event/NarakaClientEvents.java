@@ -31,6 +31,7 @@ import java.util.function.Consumer;
 
 public class NarakaClientEvents {
     public static void initialize() {
+        ClientEvents.CLIENT_INITIALIZED.register(NarakaClientEvents::onClientInitialized);
         ClientEvents.TICK_PRE.register(NarakaClientEvents::onClientTick);
         ClientEvents.TICK_POST.register(NarakaClientEvents::runJobs);
         ClientEvents.CLIENT_STOPPING.register(NarakaClientEvents::onClientStopping);
@@ -43,7 +44,6 @@ public class NarakaClientEvents {
     }
 
     private static void onClientInitialized(Minecraft minecraft) {
-        NarakaConfig.checkIris();
         NarakaRegistries.DYNAMIC_POST_EFFECT_TYPE.stream()
                 .map(DynamicPostEffectType::id)
                 .forEach(id -> minecraft.getShaderManager().getPostChain(id, LevelTargetBundle.MAIN_TARGETS));

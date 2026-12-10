@@ -40,7 +40,7 @@ public class ScarfWavingData {
             scarfRotationDegree -= 1;
         if (!onGround)
             scarfRotationDegree = scarfRotationDegree - (float) movement.y * 30;
-        scarfRotationDegree = Mth.clamp(scarfRotationDegree, 0, MAX_SCARF_ROTATION_DEGREE);
+        scarfRotationDegree = Math.clamp(scarfRotationDegree, 0, MAX_SCARF_ROTATION_DEGREE);
     }
 
 
@@ -49,7 +49,7 @@ public class ScarfWavingData {
         updateScarfRotation(deltaMovement, onGround);
         float multiplier = 1 + Mth.lerp(scarfRotationDegree / MAX_SCARF_ROTATION_DEGREE, 0, 1);
 
-        this.ySpeed = Mth.lerp(0.5f, this.ySpeed, Mth.clamp((float) deltaMovement.y * 2f, -1, 1) * 0.1f);
+        this.ySpeed = Mth.lerp(0.5f, this.ySpeed, Math.clamp((float) deltaMovement.y * 2f, -1, 1) * 0.1f);
         verticalDegree = Mth.wrapDegrees(verticalDegree + 9 * multiplier);
         float verticalAngle = (float) Math.toRadians(verticalDegree);
 
@@ -62,7 +62,7 @@ public class ScarfWavingData {
         horizontalPositions.addLast(horizontalY);
 
         float prevShift = verticalShifts.getFirst();
-        rotationSpeed = Mth.clamp(rotationSpeed, -30, 30);
+        rotationSpeed = Math.clamp(rotationSpeed, -30, 30);
         float shift = Mth.lerp(0.2f, prevShift, (rotationSpeed / 180) * 0.075f);
         verticalShifts.removeLast();
         verticalShifts.addFirst(shift);

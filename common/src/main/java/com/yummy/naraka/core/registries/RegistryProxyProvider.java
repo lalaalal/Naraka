@@ -1,6 +1,5 @@
 package com.yummy.naraka.core.registries;
 
-import com.yummy.naraka.service.NarakaServices;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
 
@@ -13,14 +12,6 @@ import java.util.function.Consumer;
  */
 public abstract class RegistryProxyProvider {
     private final Map<ResourceKey<? extends Registry<?>>, RegistryProxy<?>> registryProxyMap = new HashMap<>();
-
-    public static <T> RegistryProxy<T> get(ResourceKey<Registry<T>> key) {
-        return NarakaServices.REGISTRY_PROXY_PROVIDER.getProxy(key);
-    }
-
-    public static void forEach(Consumer<RegistryProxy<?>> consumer) {
-        NarakaServices.REGISTRY_PROXY_PROVIDER.registryProxyMap.values().forEach(consumer);
-    }
 
     protected RegistryProxyProvider() {
     }
@@ -56,5 +47,9 @@ public abstract class RegistryProxyProvider {
         if (proxy != null)
             return (RegistryProxy<T>) proxy;
         return addAndReturn(create(key));
+    }
+
+    public void forEach(Consumer<RegistryProxy<?>> consumer) {
+        registryProxyMap.values().forEach(consumer);
     }
 }

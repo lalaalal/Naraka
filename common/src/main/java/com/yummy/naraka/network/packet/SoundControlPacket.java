@@ -14,11 +14,15 @@ public record SoundControlPacket(SoundSource source, float targetVolume, int dur
                                  FloatInterpolation interpolation) implements CustomPacketPayload {
     public static final Type<SoundControlPacket> TYPE = new Type<>(NarakaMod.identifier("sound_control"));
 
+    public static final IdMapper<SoundSource> SOUND_SOURCE_ID_MAPPER = Util.make(() -> {
+        IdMapper<SoundSource> idMapper = new IdMapper<>();
+        for (SoundSource value : SoundSource.values())
+            idMapper.add(value);
+        return idMapper;
+    });
+
     private static final StreamCodec<ByteBuf, SoundSource> SOUND_SOURCE_STREAM_CODEC = ByteBufCodecs.idMapper(
-            Util.make(new IdMapper<>(), mapper -> {
-                for (SoundSource value : SoundSource.values())
-                    mapper.add(value);
-            })
+            SOUND_SOURCE_ID_MAPPER::byIdOrThrow, SOUND_SOURCE_ID_MAPPER::getIdOrThrow
     );
 
     public static final StreamCodec<ByteBuf, SoundControlPacket> CODEC = StreamCodec.composite(

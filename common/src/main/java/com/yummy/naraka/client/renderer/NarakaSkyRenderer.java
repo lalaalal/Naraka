@@ -14,19 +14,16 @@ import com.yummy.naraka.client.NarakaClientContext;
 import com.yummy.naraka.client.NarakaTextures;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelTargetBundle;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.RenderPassLayouts;
 import net.minecraft.client.renderer.SkyRenderer;
-import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.client.renderer.state.level.LevelRenderState;
-import net.minecraft.client.renderer.texture.AbstractTexture;
+import net.minecraft.client.renderer.texture.TextureHandle;
 import org.joml.Matrix4f;
 import org.joml.Matrix4fStack;
 import org.joml.Vector3f;
 import org.joml.Vector4f;
 import org.jspecify.annotations.Nullable;
-
-import java.util.Optional;
-import java.util.OptionalDouble;
 
 public class NarakaSkyRenderer implements DimensionSkyRenderer {
     @Nullable
@@ -35,7 +32,7 @@ public class NarakaSkyRenderer implements DimensionSkyRenderer {
     private final RenderSystem.AutoStorageIndexBuffer quadIndices = RenderSystem.getSequentialBuffer(PrimitiveTopology.QUADS);
 
     private final GpuBuffer eclipseBuffer = buildEclipse();
-    private final AbstractTexture eclipseTexture = DimensionSkyRenderer.getTexture(NarakaTextures.ECLIPSE);
+    private final TextureHandle eclipseTexture = DimensionSkyRenderer.getTexture(NarakaTextures.ECLIPSE);
     private final RenderTarget renderTarget = Minecraft.getInstance().gameRenderer.mainRenderTarget();
 
     public static NarakaSkyRenderer getInstance() {
@@ -66,14 +63,14 @@ public class NarakaSkyRenderer implements DimensionSkyRenderer {
     }
 
     @Override
-    public void renderSky(LevelRenderState level, LevelTargetBundle targets, FrameGraphBuilder frameGraphBuilder, CameraRenderState camera, GpuBufferSlice shaderFog, SkyRenderer skyRenderer) {
+    public void renderSky(LevelRenderState level, LevelTargetBundle targets, FrameGraphBuilder frameGraphBuilder, GpuBufferSlice shaderFog, SkyRenderer skyRenderer) {
         GpuTextureView colorTextureView = renderTarget.getColorTextureView();
         GpuTextureView depthTextureView = renderTarget.getDepthTextureView();
         if (colorTextureView == null || depthTextureView == null)
             return;
         try (RenderPass renderPass = RenderSystem.getDevice()
                 .createCommandEncoder()
-                .createRenderPass(() -> "Sky eclipse", colorTextureView, Optional.empty(), depthTextureView, OptionalDouble.empty())) {
+                .createRenderPass(() -> "Sky eclipse", RenderPassLayouts.COLOR_ONLY, colorTextureView)) {
             PoseStack poseStack = new PoseStack();
             poseStack.pushPose();
             poseStack.rotate(Axis.YP.rotationDegrees(-90));
@@ -97,10 +94,10 @@ public class NarakaSkyRenderer implements DimensionSkyRenderer {
                 .writeTransform(new Matrix4f(modelViewStack), new Vector4f(1, 1, 1, 1));
         GpuBuffer gpuBuffer = quadIndices.getBuffer(6);
 
-        renderPass.setPipeline(RenderSystem.getCompiledPipeline(RenderPipelines.CELESTIAL));
+        renderPass.setPipeline(RenderSystem.getCompiledPipeline(RenderPipelines.sky(new RenderPipelines.SkyParameters(SkyRenderer.SkyElement.CELESTIAL)), renderPass.activeSubpass()));
         RenderSystem.bindDefaultUniforms(renderPass);
         renderPass.setUniform("DynamicTransforms", gpuBufferSlice);
-        renderPass.setUniform("Sampler0", eclipseTexture.getTextureView(), eclipseTexture.getSampler());
+        renderPass.setUniform("Sampler0", eclipseTexture.textureView(), eclipseTexture.sampler());
         renderPass.setVertexBuffer(0, this.eclipseBuffer.slice());
         renderPass.setIndexBuffer(gpuBuffer, this.quadIndices.type());
         renderPass.drawIndexed(6, 1, 0, 0, 0);

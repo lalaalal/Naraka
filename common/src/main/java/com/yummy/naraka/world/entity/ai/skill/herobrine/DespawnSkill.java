@@ -48,7 +48,7 @@ public class DespawnSkill extends Skill<Herobrine> {
         });
         runAfter(0, () -> {
             float delta = NarakaUtils.interpolate(tickCount / 60f, 0, 1, NarakaUtils::fastStepIn);
-            int alpha = (int) Mth.clamp((1 - delta) * 255, 0, 255);
+            int alpha = (int) Math.clamp((1 - delta) * 255, 0, 255);
             Vec3 currentPosition = Mth.lerp(delta, originalPosition, movingPosition);
             mob.setPos(currentPosition);
             mob.setAlpha(alpha);

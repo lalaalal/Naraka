@@ -4,7 +4,7 @@ import com.yummy.naraka.util.NarakaItemUtils;
 import com.yummy.naraka.world.item.reinforcement.NarakaReinforcementEffects;
 import com.yummy.naraka.world.item.reinforcement.Reinforcement;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.network.protocol.Packet;
@@ -89,7 +89,7 @@ public abstract class ForgingBlockEntity extends BlockEntity {
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider provider) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider provider) {
         CompoundTag compoundTag = new CompoundTag();
         if (!forgingItem.isEmpty())
             compoundTag.store("ForgingItem", ItemStack.CODEC, RegistryOps.create(NbtOps.INSTANCE, provider), forgingItem);

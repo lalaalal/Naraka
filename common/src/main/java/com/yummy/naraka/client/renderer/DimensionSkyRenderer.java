@@ -5,16 +5,15 @@ import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelTargetBundle;
 import net.minecraft.client.renderer.SkyRenderer;
-import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.state.level.LevelRenderState;
-import net.minecraft.client.renderer.texture.AbstractTexture;
+import net.minecraft.client.renderer.texture.TextureHandle;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.resources.Identifier;
 
 public interface DimensionSkyRenderer extends AutoCloseable {
     DimensionSkyRenderer EMPTY = new DimensionSkyRenderer() {
         @Override
-        public void renderSky(LevelRenderState level, LevelTargetBundle targets, FrameGraphBuilder frameGraphBuilder, CameraRenderState camera, GpuBufferSlice shaderFog, SkyRenderer skyRenderer) {
+        public void renderSky(LevelRenderState level, LevelTargetBundle targets, FrameGraphBuilder frameGraphBuilder, GpuBufferSlice shaderFog, SkyRenderer skyRenderer) {
         }
 
         @Override
@@ -22,12 +21,12 @@ public interface DimensionSkyRenderer extends AutoCloseable {
         }
     };
 
-    static AbstractTexture getTexture(Identifier location) {
+    static TextureHandle getTexture(Identifier location) {
         TextureManager textureManager = Minecraft.getInstance().getTextureManager();
         return textureManager.getTexture(location);
     }
 
-    void renderSky(LevelRenderState level, LevelTargetBundle targets, FrameGraphBuilder frameGraphBuilder, CameraRenderState camera, GpuBufferSlice shaderFog, SkyRenderer skyRenderer);
+    void renderSky(LevelRenderState level, LevelTargetBundle targets, FrameGraphBuilder frameGraphBuilder, GpuBufferSlice shaderFog, SkyRenderer skyRenderer);
 
     @Override
     void close();

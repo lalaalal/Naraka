@@ -21,7 +21,6 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.LightCoordsUtil;
-import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemDisplayContext;
 import org.jspecify.annotations.Nullable;
 
@@ -123,7 +122,7 @@ public abstract class AbstractHerobrineRenderer<T extends AbstractHerobrine, S e
     @Override
     protected void submitAfterimageLayer(S renderState, AfterimageRenderState afterimage, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int packedLight, int alpha) {
         RenderType renderType = RenderTypes.entityTranslucent(NarakaTextures.HEROBRINE_EYE);
-        int color = ARGB.white(Mth.clamp(alpha - 25, 0, 255));
+        int color = ARGB.white(Math.clamp(alpha - 25, 0, 255));
 
         submitNodeCollector.submitModel(
                 getAfterimageModel(renderState),

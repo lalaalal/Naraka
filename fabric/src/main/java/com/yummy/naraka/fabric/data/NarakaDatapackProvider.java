@@ -1,6 +1,7 @@
-package com.yummy.naraka.data;
+package com.yummy.naraka.fabric.data;
 
 import com.yummy.naraka.advancements.NarakaAdvancementProvider;
+import com.yummy.naraka.data.NarakaRecipeProvider;
 import com.yummy.naraka.data.worldgen.NarakaBiomeData;
 import com.yummy.naraka.data.worldgen.NarakaDimensionTypes;
 import com.yummy.naraka.data.worldgen.NarakaStructureSets;
@@ -13,6 +14,7 @@ import com.yummy.naraka.world.item.enchantment.NarakaEnchantments;
 import com.yummy.naraka.world.item.equipment.trim.NarakaTrimMaterials;
 import com.yummy.naraka.world.item.equipment.trim.NarakaTrimPatterns;
 import com.yummy.naraka.world.item.trading.NarakaVillagerTrades;
+import net.fabricmc.fabric.api.event.registry.DynamicRegistries;
 import net.minecraft.core.Cloner;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistryAccess;
@@ -75,8 +77,8 @@ public class NarakaDatapackProvider extends RegistriesDatapackGenerator {
         return vanilla.thenApply(parent -> {
             RegistryAccess.Frozen staticRegistries = RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
             Cloner.Factory cloner = new Cloner.Factory();
-            RegistryDataLoader.WORLD_REGISTRIES.forEach(registryData -> registryData.runWithArguments(cloner::addCodec));
-            RegistryDataLoader.RELOADABLE_REGISTRIES.forEach(registryData -> registryData.runWithArguments(cloner::addCodec));
+            DynamicRegistries.getWorldRegistries().forEach(registryData -> registryData.runWithArguments(cloner::addCodec));
+            DynamicRegistries.getReloadableRegistries().forEach(registryData -> registryData.runWithArguments(cloner::addCodec));
 
             return packBuilder.buildPatch(staticRegistries, parent, cloner);
         });

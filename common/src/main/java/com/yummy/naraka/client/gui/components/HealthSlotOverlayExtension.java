@@ -4,8 +4,7 @@ import com.yummy.naraka.client.NarakaSprites;
 import com.yummy.naraka.world.overlay.NarakaProgressOverlayExtensionTypes;
 import com.yummy.naraka.world.overlay.ProgressOverlayExtensionType;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.util.Mth;
+import net.minecraft.client.gui.GuiPipeline;
 
 public class HealthSlotOverlayExtension implements ProgressOverlayExtension<Integer> {
     public static final int PROGRESS_BAR_WIDTH = 182;
@@ -33,12 +32,12 @@ public class HealthSlotOverlayExtension implements ProgressOverlayExtension<Inte
         int baseY = y + 1;
         for (int count = 1; count <= separatorCount; count++) {
             int baseX = Math.round(x + 1 + slotWidth * count);
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, NarakaSprites.PROGRESS_SLOT_SEPARATOR, baseX, baseY, SEPARATOR_WIDTH, SEPARATOR_HEIGHT);
+            graphics.blitSprite(GuiPipeline.TEXTURED, NarakaSprites.PROGRESS_SLOT_SEPARATOR, baseX, baseY, SEPARATOR_WIDTH, SEPARATOR_HEIGHT);
         }
     }
 
     @Override
     public void update(Integer data) {
-        this.separatorCount = Mth.clamp(data, 0, this.maxSeparatorCount);
+        this.separatorCount = Math.clamp(data, 0, this.maxSeparatorCount);
     }
 }

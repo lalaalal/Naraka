@@ -13,7 +13,6 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.ARGB;
-import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -206,7 +205,7 @@ public abstract class AbstractHerobrine extends SkillUsingMob implements Stigmat
         super.tick();
 
         float alphaAddition = displayEye() ? 0.1f : -0.1f;
-        eyeAlpha = Mth.clamp(eyeAlpha + alphaAddition, 0, 1);
+        eyeAlpha = Math.clamp(eyeAlpha + alphaAddition, 0, 1);
 
         scarfWavingData.update(getDeltaMovement(), yBodyRot - yBodyRotO, onGround());
     }
@@ -231,11 +230,6 @@ public abstract class AbstractHerobrine extends SkillUsingMob implements Stigmat
     }
 
     public abstract Optional<ShadowController> getShadowController();
-
-    @Override
-    public boolean canBeAffected(MobEffectInstance effectInstance) {
-        return false;
-    }
 
     @Override
     public boolean addEffect(MobEffectInstance effectInstance, @Nullable Entity entity) {

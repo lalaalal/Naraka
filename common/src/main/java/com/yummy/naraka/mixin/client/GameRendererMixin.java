@@ -3,7 +3,6 @@ package com.yummy.naraka.mixin.client;
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.renderpearl.api.commands.RenderPass;
-import com.mojang.renderpearl.api.commands.RenderPassDescriptor;
 import com.mojang.renderpearl.api.textures.FilterMode;
 import com.mojang.renderpearl.api.textures.GpuSampler;
 import com.yummy.naraka.client.NarakaRenderPipelines;
@@ -13,6 +12,7 @@ import com.yummy.naraka.client.renderer.uniform.UniformLayoutRegistry;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GameRenderer;
+import net.minecraft.client.renderer.RenderPassLayouts;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.client.renderer.state.GameRenderState;
 import org.spongepowered.asm.mixin.Final;
@@ -65,14 +65,12 @@ public abstract class GameRendererMixin {
     private void naraka$clearHandMask(String name, RenderTarget renderTarget) {
         if (renderTarget.getColorTextureView() == null)
             return;
-        RenderPassDescriptor renderPassDescriptor = RenderPassDescriptor.builder(() -> "Clear hand from " + name)
-                .withColorAttachment(renderTarget.getColorTextureView())
-                .build();
         GpuSampler nearestSampler = RenderSystem.getSamplerCache().getClampToEdge(FilterMode.NEAREST);
-
-        try (RenderPass renderPass = RenderSystem.getDevice().createCommandEncoder().createRenderPass(renderPassDescriptor)) {
+        try (RenderPass renderPass = RenderSystem.getDevice()
+                .createCommandEncoder()
+                .createRenderPass(() -> "Clear hand from " + name, RenderPassLayouts.COLOR_ONLY, renderTarget.getColorTextureView())) {
             renderPass.setUniform("InSampler", this.hud3DTarget.getDepthTextureView(), nearestSampler);
-            renderPass.setPipeline(RenderSystem.getCompiledPipeline(NarakaRenderPipelines.CLEAR_HAND_MASK));
+            renderPass.setPipeline(RenderSystem.getCompiledPipeline(NarakaRenderPipelines.CLEAR_HAND_MASK, renderPass.activeSubpass()));
             renderPass.draw(3, 1, 0, 0);
         }
     }

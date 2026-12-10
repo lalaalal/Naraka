@@ -7,24 +7,27 @@ import com.mojang.math.Axis;
 import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 import com.mojang.renderpearl.api.commands.RenderPass;
 import com.mojang.renderpearl.api.textures.GpuTextureView;
+import net.minecraft.client.renderer.RenderPassLayouts;
 import net.minecraft.client.renderer.SkyRenderer;
+import net.minecraft.client.renderer.state.level.SkyRenderState;
 import org.joml.Vector3f;
 import org.joml.Vector3fc;
+import org.joml.Vector4f;
 
+import java.util.Objects;
 import java.util.Optional;
-import java.util.OptionalDouble;
 
 public class HerobrineSkyRenderHelper {
     private static final Vector3fc SKY_COLOR = new Vector3f(0.04f, 0.04f, 0.04f);
 
-    public static void renderHerobrineSky(RenderTarget renderTarget, SkyRenderer skyRenderer, GpuBufferSlice gpuBufferSlice) {
+    public static void renderHerobrineSky(RenderTarget renderTarget, SkyRenderer skyRenderer, SkyRenderState skyRenderState, GpuBufferSlice fogBuffer, Vector4f fogColor) {
+        RenderSystem.setShaderFog(fogBuffer);
+        skyRenderer.prepare(skyRenderState);
         GpuTextureView colorTextureView = renderTarget.getColorTextureView();
-        GpuTextureView depthTextureView = renderTarget.getDepthTextureView();
-        if (colorTextureView == null || depthTextureView == null)
-            return;
+        Objects.requireNonNull(colorTextureView);
         try (RenderPass renderPass = RenderSystem.getDevice()
                 .createCommandEncoder()
-                .createRenderPass(() -> "Sky eclipse", colorTextureView, Optional.empty(), depthTextureView, OptionalDouble.empty())) {
+                .createRenderPass(() -> "Sky eclipse", RenderPassLayouts.COLOR_ONLY, colorTextureView, Optional.of(fogColor))) {
             RenderSystem.bindDefaultUniforms(renderPass);
             PoseStack poseStack = new PoseStack();
             skyRenderer.renderSkyDisc(renderPass, SKY_COLOR);

@@ -23,8 +23,6 @@ import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.datafix.DataFixTypes;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -217,11 +215,6 @@ public class OriginHerobrine extends SkillUsingMob implements Enemy {
     @Override
     public int getAirSupply() {
         return getMaxAirSupply();
-    }
-
-    @Override
-    public boolean canBeAffected(MobEffectInstance effectInstance) {
-        return effectInstance.is(MobEffects.ABSORPTION);
     }
 
     @Override

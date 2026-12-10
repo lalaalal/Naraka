@@ -50,5 +50,18 @@ public class NarakaEntityTypeTagsProvider extends FabricTagsProvider.EntityTypeT
         builder(NarakaEntityTypeTags.NARAKA_PORTAL_IGNORE)
                 .add(EntityTypeIds.EXPERIENCE_ORB)
                 .addTag(NarakaEntityTypeTags.HEROBRINE);
+
+        builder(EntityTypeTags.IMMUNE_TO_FREEZING)
+                .add(NarakaEntityTypes.HEROBRINE.key());
+        builder(EntityTypeTags.IMMUNE_TO_INFESTED)
+                .add(NarakaEntityTypes.HEROBRINE.key());
+        builder(EntityTypeTags.IMMUNE_TO_OOZING)
+                .add(NarakaEntityTypes.HEROBRINE.key());
+        builder(EntityTypeTags.IMMUNE_TO_POISON)
+                .add(NarakaEntityTypes.HEROBRINE.key());
+        builder(EntityTypeTags.IMMUNE_TO_WEAKNESS)
+                .add(NarakaEntityTypes.HEROBRINE.key());
+        builder(EntityTypeTags.IMMUNE_TO_WITHER)
+                .add(NarakaEntityTypes.HEROBRINE.key());
     }
 }

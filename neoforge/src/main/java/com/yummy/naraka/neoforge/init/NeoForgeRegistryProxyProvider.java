@@ -48,12 +48,12 @@ public final class NeoForgeRegistryProxyProvider extends RegistryProxyProvider i
         }
 
         @Override
-        public <V extends T> HolderProxy<T, V> register(String name, Supplier<V> value) {
+        public <V extends T> HolderProxy<T, V> register(String name, Supplier<? extends V> value) {
             return register(NarakaMod.identifier(name), value);
         }
 
         @Override
-        public <V extends T> HolderProxy<T, V> register(Identifier id, Supplier<V> value) {
+        public <V extends T> HolderProxy<T, V> register(Identifier id, Supplier<? extends V> value) {
             registry.register(id.getPath(), value);
             return createHolder(id);
         }

@@ -2,6 +2,7 @@ package com.yummy.naraka.util;
 
 import com.mojang.serialization.Codec;
 import io.netty.buffer.ByteBuf;
+import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.StringRepresentable;
@@ -12,7 +13,7 @@ public enum FloatInterpolation implements Interpolation<Float>, StringRepresenta
     FAST_STEP_OUT(Interpolation.F_FAST_STEP_OUT);
 
     public static final Codec<FloatInterpolation> CODEC = StringRepresentable.fromEnum(FloatInterpolation::values);
-    public static final StreamCodec<ByteBuf, FloatInterpolation> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
+    public static final StreamCodec<ByteBuf, FloatInterpolation> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC, NbtAccounter::defaultQuota);
 
     private final Interpolation<Float> interpolation;
 

@@ -1,12 +1,15 @@
 package com.yummy.naraka.client;
 
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.renderpearl.api.GpuFormat;
-import com.mojang.renderpearl.api.pipeline.*;
+import com.mojang.renderpearl.api.pipeline.BlendFunction;
+import com.mojang.renderpearl.api.pipeline.ColorTargetState;
+import com.mojang.renderpearl.api.pipeline.DepthStencilState;
+import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
 import com.yummy.naraka.NarakaMod;
 import com.yummy.naraka.client.init.RenderPipelineRegistry;
 import net.minecraft.client.renderer.BindGroupLayouts;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 
 import java.util.Optional;
 
@@ -26,7 +29,7 @@ public final class NarakaRenderPipelines {
 
     public static final RenderPipeline.Snippet KAWASE_SNIPPET = RenderPipeline.builder()
             .withBindGroupLayout(BindGroupLayouts.IN_SAMPLER)
-            .withVertexShader("core/screenquad")
+            .withVertexShader("core/screentriangle")
             .withPrimitiveTopology(PrimitiveTopology.TRIANGLES)
             .withColorTargetState(ColorTargetState.DEFAULT)
             .buildSnippet();
@@ -47,7 +50,7 @@ public final class NarakaRenderPipelines {
 
     public static final RenderPipeline CLEAR_HAND_MASK = RenderPipelineRegistry.register(
             RenderPipeline.builder()
-                    .withVertexShader("core/screenquad")
+                    .withVertexShader("core/screentriangle")
                     .withFragmentShader(NarakaMod.identifier("core/clear_hand_mask"))
                     .withLocation(NarakaMod.identifier("pipeline/clear_hand_mask"))
                     .withPrimitiveTopology(PrimitiveTopology.TRIANGLES)
@@ -95,7 +98,7 @@ public final class NarakaRenderPipelines {
                     .withLocation(NarakaMod.identifier("pipeline/bloom_mask"))
                     .withVertexBinding(0, DefaultVertexFormat.POSITION_COLOR)
                     .withPrimitiveTopology(PrimitiveTopology.QUADS)
-                    .withColorTargetState(new ColorTargetState(Optional.of(BlendFunction.TRANSLUCENT), GpuFormat.RGBA8_UNORM, ColorTargetState.WRITE_ALL))
+                    .withColorTargetState(new ColorTargetState(Optional.of(BlendFunction.TRANSLUCENT), ColorTargetState.WRITE_ALL))
                     .withDepthStencilState(DepthStencilState.DEFAULT)
                     .build()
     );
@@ -104,11 +107,11 @@ public final class NarakaRenderPipelines {
             RenderPipeline.builder()
                     .withBindGroupLayout(NarakaBindGroupLayouts.MASK_SAMPLER)
                     .withBindGroupLayout(NarakaBindGroupLayouts.BLOOM_SAMPLER)
-                    .withVertexShader("core/screenquad")
+                    .withVertexShader("core/screentriangle")
                     .withFragmentShader(NarakaMod.identifier("core/bloom_composite"))
                     .withLocation(NarakaMod.identifier("pipeline/bloom_composite"))
                     .withPrimitiveTopology(PrimitiveTopology.TRIANGLES)
-                    .withColorTargetState(new ColorTargetState(Optional.of(BlendFunction.ADDITIVE), GpuFormat.RGBA8_UNORM, ColorTargetState.WRITE_ALL))
+                    .withColorTargetState(new ColorTargetState(Optional.of(BlendFunction.ADDITIVE), ColorTargetState.WRITE_ALL))
                     .build()
     );
 

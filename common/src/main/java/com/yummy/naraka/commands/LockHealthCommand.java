@@ -2,13 +2,13 @@ package com.yummy.naraka.commands;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.yummy.naraka.data.lang.LanguageKey;
 import com.yummy.naraka.world.entity.data.LockedHealthHelper;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -17,11 +17,11 @@ public class LockHealthCommand {
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(Commands.literal("lockhealth")
                 .then(Commands.literal("lock")
-                        .then(Commands.argument("value", IntegerArgumentType.integer(0))
+                        .then(Commands.argument("value", IntegerArgument.integer(0))
                                 .executes(context -> lockHealth(
                                         context.getSource(),
                                         context.getSource().getEntityOrException(),
-                                        IntegerArgumentType.getInteger(context, "value")
+                                        IntegerArgument.getInteger(context, "value")
                                 ))
                         )
                 )
@@ -33,11 +33,11 @@ public class LockHealthCommand {
                 )
                 .then(Commands.argument("target", EntityArgument.entity())
                         .then(Commands.literal("lock")
-                                .then(Commands.argument("value", IntegerArgumentType.integer(0))
+                                .then(Commands.argument("value", IntegerArgument.integer(0))
                                         .executes(context -> lockHealth(
                                                 context.getSource(),
                                                 EntityArgument.getEntity(context, "target"),
-                                                IntegerArgumentType.getInteger(context, "value")
+                                                IntegerArgument.getInteger(context, "value")
                                         ))
                                 )
                         )

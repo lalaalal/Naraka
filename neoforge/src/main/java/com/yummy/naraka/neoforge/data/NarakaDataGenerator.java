@@ -24,6 +24,6 @@ public class NarakaDataGenerator {
     public static void gatherData(GatherDataEvent.Client event) {
         NarakaMod.isDataGeneration = true;
 
-        event.createWorldRegistryObjects(BUILDER, Set.of("minecraft", "naraka"));
+        event.getDefaultPackGenerator().createWorldRegistryObjects(BUILDER, Set.of("minecraft", "naraka"));
     }
 }

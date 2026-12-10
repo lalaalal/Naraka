@@ -103,7 +103,7 @@ public class HerobrineTotemBlockEntity extends BlockEntity {
                         pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 20,
                         1, 1, 1, 0
                 );
-                level.playSound(null, pos, SoundEvents.NETHER_BRICKS_BREAK, SoundSource.BLOCKS);
+                level.playSound(null, pos, SoundEvents.NETHER_BRICKS.breakSound().orElseThrow(), SoundSource.BLOCKS);
             }
         }
     }

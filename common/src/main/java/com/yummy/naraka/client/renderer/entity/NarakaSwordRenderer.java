@@ -66,7 +66,7 @@ public class NarakaSwordRenderer extends EntityRenderer<NarakaSword, NarakaSword
     }
 
     private float calculateAlpha(float delta) {
-        delta = Mth.clamp(delta, 0, 1);
+        delta = Math.clamp(delta, 0, 1);
         return Mth.lerp(delta, 0.3f, 0);
     }
 

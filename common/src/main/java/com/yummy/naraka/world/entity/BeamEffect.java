@@ -2,6 +2,10 @@ package com.yummy.naraka.world.entity;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import io.netty.buffer.ByteBuf;
+import net.minecraft.nbt.NbtAccounter;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
@@ -26,6 +30,8 @@ public record BeamEffect(long startTick, double tickLength, double beamLength,
                     PositionFunction.CODEC.fieldOf("position_function").forGetter(BeamEffect::positionFunction)
             ).apply(instance, BeamEffect::new)
     );
+
+    public static final StreamCodec<ByteBuf, BeamEffect> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC, NbtAccounter::defaultQuota);
 
     public static BeamEffect spin(Entity entity, Speed speed, double radius, double thetaOffset, double yRot, double yInterval, int color) {
         return new BeamEffect(entity.tickCount, speed.tickLength, speed.beamLength, radius, thetaOffset, yRot, 1, yInterval, Math.PI / 360, color, PositionFunction.SPIN);

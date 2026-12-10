@@ -5,6 +5,7 @@ import com.yummy.naraka.NarakaMod;
 import com.yummy.naraka.network.NetworkManager;
 import com.yummy.naraka.world.entity.data.BeamEffectsHelper;
 import io.netty.buffer.ByteBuf;
+import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -48,7 +49,7 @@ public record AddBeamEffectPacket(int entityId, BeamEffectType beamEffectType,
         PUSH(BeamEffectsHelper::addPushSet);
 
         public static final Codec<BeamEffectType> CODEC = StringRepresentable.fromEnum(BeamEffectType::values);
-        public static final StreamCodec<ByteBuf, BeamEffectType> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
+        public static final StreamCodec<ByteBuf, BeamEffectType> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC, NbtAccounter::defaultQuota);
 
         private final BiConsumer<Entity, Integer> effectAdder;
 

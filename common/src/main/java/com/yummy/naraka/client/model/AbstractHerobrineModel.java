@@ -38,8 +38,8 @@ public abstract class AbstractHerobrineModel<S extends AbstractHerobrineRenderSt
     }
 
     public void applyHeadRotation(AbstractHerobrineRenderState renderState) {
-        float yRot = Mth.clamp(renderState.yRot, -45, 45);
-        float xRot = Mth.clamp(renderState.xRot, -80, 45);
+        float yRot = Math.clamp(renderState.yRot, -45, 45);
+        float xRot = Math.clamp(renderState.xRot, -80, 45);
 
         this.head().yRot = yRot * (Mth.PI / 180f);
         this.head().xRot = xRot * (Mth.PI / 180f);

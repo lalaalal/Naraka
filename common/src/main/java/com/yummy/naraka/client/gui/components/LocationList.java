@@ -42,13 +42,12 @@ public class LocationList extends ObjectSelectionList<LocationList.Entry> {
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
+        public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
             Font font = minecraft.font;
             int entryWidth = screen.width / 2;
             int entryHeight = getContentY() + getContentHeight() / 2;
 
             graphics.centeredText(font, component, entryWidth, entryHeight - 9 / 2, -1);
-
         }
     }
 }

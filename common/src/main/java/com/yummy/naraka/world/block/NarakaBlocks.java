@@ -13,7 +13,11 @@ import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
-import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.BaseFireBlock;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DropExperienceBlock;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
@@ -102,7 +106,7 @@ public class NarakaBlocks {
     public static final HolderProxy<Block, Block> PURIFIED_SOUL_METAL_BLOCK = registerSimpleBlockWithItem(
             NarakaBlockItemIds.PURIFIED_SOUL_METAL_BLOCK,
             from(Blocks.IRON_BLOCK)
-                    .sound(SoundType.NETHERITE_BLOCK)
+                    .sound(BlockSoundSets.NETHERITE_BLOCK)
                     .requiresCorrectToolForDrops(),
             item().fireResistant()
     );

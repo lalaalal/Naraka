@@ -5,6 +5,7 @@ import com.yummy.naraka.NarakaMod;
 import com.yummy.naraka.world.item.equipment.trim.NarakaTrimMaterials;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
@@ -28,7 +29,7 @@ public enum SoulType implements StringRepresentable {
     GOD_BLOOD(NarakaTrimMaterials.GOD_BLOOD, "god_blood", "god_blood", 0x625859);
 
     public static final Codec<SoulType> CODEC = StringRepresentable.fromEnum(SoulType::values);
-    public static final StreamCodec<ByteBuf, SoulType> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
+    public static final StreamCodec<ByteBuf, SoulType> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC, NbtAccounter::defaultQuota);
 
     public final int id;
     private final Identifier itemName;

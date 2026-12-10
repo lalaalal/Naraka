@@ -3,6 +3,7 @@ package com.yummy.naraka.network.packet;
 import com.mojang.serialization.Codec;
 import com.yummy.naraka.NarakaMod;
 import io.netty.buffer.ByteBuf;
+import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -36,7 +37,7 @@ public record NarakaClientboundEventPacket(List<Event> events) implements Custom
         SHAKE_CAMERA;
 
         public static final Codec<Event> CODEC = StringRepresentable.fromEnum(Event::values);
-        public static final StreamCodec<ByteBuf, Event> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
+        public static final StreamCodec<ByteBuf, Event> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC, NbtAccounter::defaultQuota);
 
         @Override
         public String getSerializedName() {

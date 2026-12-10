@@ -9,7 +9,7 @@ import net.minecraft.world.phys.Vec3;
 
 public class Afterimage {
     public static final StreamCodec<ByteBuf, Afterimage> STREAM_CODEC = StreamCodec.composite(
-            ByteBufCodecs.fromCodec(Vec3.CODEC),
+            ByteBufCodecs.fromCodecTrusted(Vec3.CODEC),
             Afterimage::getPosition,
             ByteBufCodecs.FLOAT,
             Afterimage::getYRot,
@@ -79,7 +79,7 @@ public class Afterimage {
     public float getAlpha01(float partialTicks) {
         if (tickCount < 0)
             return 0;
-        return Mth.clamp(1 - (tickCount + partialTicks) / (float) maxTickCount, 0, 1);
+        return Math.clamp(1 - (tickCount + partialTicks) / (float) maxTickCount, 0, 1);
     }
 
     public int getAlpha(float partialTicks) {

@@ -114,7 +114,7 @@ public class MagicCircle extends Entity {
 
                 level.addParticle(NarakaFlameParticleOption.GOLD, true, true, x, y, z, 0, 1, 0);
             }
-            level.playLocalSound(getX(), getY(), getZ(), SoundEvents.BLAZE_SHOOT, SoundSource.HOSTILE, 2, 1, false);
+            level.playLocalSound(getX(), getY(), getZ(), SoundEvents.BLAZE_SHOOT.value(), SoundSource.HOSTILE, 2, 1, false);
         } else {
             for (int i = 0; i < getScale() * 0.5; i++) {
                 double x = random.nextDouble() * scale - scale * 0.5 + getX();

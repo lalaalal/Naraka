@@ -5,6 +5,7 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.yummy.naraka.util.ComponentStyles;
 import io.netty.buffer.ByteBuf;
+import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -13,7 +14,7 @@ import net.minecraft.util.StringRepresentable;
 
 public interface StyleApplier {
     Codec<StyleApplier> CODEC = Type.CODEC.dispatch("type", StyleApplier::type, Type::getValueCodec);
-    StreamCodec<ByteBuf, StyleApplier> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
+    StreamCodec<ByteBuf, StyleApplier> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC, NbtAccounter::defaultQuota);
 
     MutableComponent apply(MutableComponent component);
 
@@ -63,7 +64,7 @@ public interface StyleApplier {
         RAINBOW(Rainbow.MAP_CODEC);
 
         public static final Codec<Type> CODEC = StringRepresentable.fromValues(Type::values);
-        public static final StreamCodec<ByteBuf, Type> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
+        public static final StreamCodec<ByteBuf, Type> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC, NbtAccounter::defaultQuota);
 
         private final MapCodec<? extends StyleApplier> valueCodec;
 

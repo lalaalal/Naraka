@@ -10,7 +10,7 @@ import com.yummy.naraka.world.entity.data.NarakaEntityDataTypes;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
@@ -75,16 +75,16 @@ public class LockedHealthHud implements HudRenderer {
 
     private void renderLockedHeart(GuiGraphicsExtractor graphics, int x, int y, boolean blink) {
         int u = blink ? 7 : 0;
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, NarakaSprites.DEATH_COUNT_HEART, 14, 7, u, 0, x + 1, y + 1, 7, 7);
+        graphics.blitSprite(GuiPipeline.TEXTURED, NarakaSprites.DEATH_COUNT_HEART, 14, 7, u, 0, x + 1, y + 1, 7, 7);
     }
 
     private void renderRightHalfLockedHeart(GuiGraphicsExtractor graphics, int x, int y, boolean blink) {
         int u = blink ? 7 : 0;
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, NarakaSprites.DEATH_COUNT_HEART, 14, 7, u + 4, 0, x + 5, y + 1, 3, 7);
+        graphics.blitSprite(GuiPipeline.TEXTURED, NarakaSprites.DEATH_COUNT_HEART, 14, 7, u + 4, 0, x + 5, y + 1, 3, 7);
     }
 
     private void renderLeftHalfLockedHeart(GuiGraphicsExtractor graphics, int x, int y, boolean blink) {
         int u = blink ? 7 : 0;
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, NarakaSprites.DEATH_COUNT_HEART, 14, 7, u, 0, x + 1, y + 1, 4, 7);
+        graphics.blitSprite(GuiPipeline.TEXTURED, NarakaSprites.DEATH_COUNT_HEART, 14, 7, u, 0, x + 1, y + 1, 4, 7);
     }
 }

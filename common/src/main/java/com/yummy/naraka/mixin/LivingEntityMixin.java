@@ -1,6 +1,7 @@
 package com.yummy.naraka.mixin;
 
-import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.yummy.naraka.config.NarakaConfig;
 import com.yummy.naraka.core.component.NarakaDataComponentTypes;
@@ -13,7 +14,6 @@ import com.yummy.naraka.world.entity.data.LockedHealthHelper;
 import com.yummy.naraka.world.entity.data.NarakaEntityDataTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -21,6 +21,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -51,6 +52,9 @@ public abstract class LivingEntityMixin extends Entity {
     @Shadow
     public abstract float getSpeed();
 
+    @Shadow
+    protected abstract void travelInWater(Vec3 input, double baseGravity, boolean isFalling, double oldY);
+
     public LivingEntityMixin(EntityType<?> entityType, Level level) {
         super(entityType, level);
     }
@@ -70,16 +74,16 @@ public abstract class LivingEntityMixin extends Entity {
         return scale;
     }
 
-    @SuppressWarnings("UnresolvedMixinReference")
-    @ModifyExpressionValue(
-            method = {"travelInFluid(Lnet/minecraft/world/phys/Vec3;)V", "travelInFluid(Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/level/material/FluidState;)V"},
-            require = 1,
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;isInWater()Z")
+    @WrapOperation(
+            method = "travelInFluid(Lnet/minecraft/world/phys/Vec3;)V",
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;travelInLava(Lnet/minecraft/world/phys/Vec3;DZD)V")
     )
-    public boolean considerLiquidAsWater(boolean original) {
-        if (NarakaEntityUtils.canSwimFaster(naraka$living()))
-            return isInLiquid();
-        return original;
+    public void considerLiquidAsWater(LivingEntity instance, Vec3 input, double baseGravity, boolean isFalling, double oldY, Operation<Void> original) {
+        if (NarakaEntityUtils.canSwimFaster(naraka$living())) {
+            travelInWater(input, baseGravity, isFalling, oldY);
+        } else {
+            original.call(instance, input, baseGravity, isFalling, oldY);
+        }
     }
 
     /**
@@ -90,7 +94,7 @@ public abstract class LivingEntityMixin extends Entity {
         if (Float.isNaN(health))
             health = 0;
         health = (float) Math.min(health, getMaxHealth() - LockedHealthHelper.get(naraka$living()));
-        this.entityData.set(DATA_HEALTH_ID, Mth.clamp(health, 0.0F, this.getMaxHealth()));
+        this.entityData.set(DATA_HEALTH_ID, Math.clamp(health, 0.0F, this.getMaxHealth()));
         ci.cancel();
     }
 

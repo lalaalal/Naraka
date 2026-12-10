@@ -16,7 +16,6 @@ import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.LightCoordsUtil;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
@@ -38,8 +37,8 @@ public abstract class AfterimageEntityRenderer<T extends LivingEntity & Afterima
         Collection<AfterimageRenderState> afterimages = renderState.afterimages();
         int packedLight = renderState.lightCoords;
         if (!afterimages.isEmpty()) {
-            int blockLight = Mth.clamp(afterimages.size(), LightCoordsUtil.block(packedLight), 15);
-            int skyLight = Mth.clamp(afterimages.size(), LightCoordsUtil.sky(packedLight), 15);
+            int blockLight = Math.clamp(afterimages.size(), LightCoordsUtil.block(packedLight), 15);
+            int skyLight = Math.clamp(afterimages.size(), LightCoordsUtil.sky(packedLight), 15);
             renderState.lightCoords = Math.max(LightCoordsUtil.pack(blockLight, skyLight), packedLight);
         }
         super.submit(renderState, poseStack, submitNodeCollector, cameraRenderState);

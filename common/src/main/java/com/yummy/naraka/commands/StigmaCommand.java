@@ -2,7 +2,6 @@ package com.yummy.naraka.commands;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.yummy.naraka.config.NarakaConfig;
 import com.yummy.naraka.data.lang.LanguageKey;
@@ -13,8 +12,8 @@ import com.yummy.naraka.world.entity.data.StigmaHelper;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.permissions.Permissions;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 
@@ -24,7 +23,6 @@ import java.util.Set;
 public class StigmaCommand {
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(Commands.literal("stigma")
-                .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
                 .then(Commands.literal("get")
                         .executes(context -> getStigma(
                                 context.getSource(),
@@ -38,25 +36,25 @@ public class StigmaCommand {
                         )
                 )
                 .then(Commands.literal("set")
-                        .then(Commands.argument("value", IntegerArgumentType.integer(0, Stigma.MAX_STIGMA))
+                        .then(Commands.argument("value", IntegerArgument.integer(0, Stigma.MAX_STIGMA))
                                 .executes(context -> setStigma(
                                         context.getSource(),
                                         Set.of(context.getSource().getEntityOrException()),
-                                        IntegerArgumentType.getInteger(context, "value"),
+                                        IntegerArgument.getInteger(context, "value"),
                                         context.getSource().getEntityOrException()
                                 ))
                                 .then(Commands.argument("target", EntityArgument.entities())
                                         .executes(context -> setStigma(
                                                 context.getSource(),
                                                 EntityArgument.getEntities(context, "target"),
-                                                IntegerArgumentType.getInteger(context, "value"),
+                                                IntegerArgument.getInteger(context, "value"),
                                                 context.getSource().getEntityOrException()
                                         ))
                                         .then(Commands.argument("cause", EntityArgument.entity())
                                                 .executes(context -> setStigma(
                                                         context.getSource(),
                                                         EntityArgument.getEntities(context, "target"),
-                                                        IntegerArgumentType.getInteger(context, "value"),
+                                                        IntegerArgument.getInteger(context, "value"),
                                                         EntityArgument.getEntity(context, "cause")
                                                 ))
                                         )

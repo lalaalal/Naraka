@@ -46,7 +46,7 @@ public class MassiveLightning extends Entity {
         super.tick();
         prevSize = size;
 
-        float delta = Mth.clamp((tickCount / (float) LIFETIME), 0, 1);
+        float delta = Math.clamp((tickCount / (float) LIFETIME), 0, 1);
         float multiplier = NarakaUtils.interpolate(delta, 1, 0, NarakaUtils::fastStepOut);
         size = getMaxSize() * multiplier;
 

@@ -51,7 +51,7 @@ public class NarakaEntityDataTypes {
     );
     public static final HolderProxy<EntityDataType<?, ?>, EntityDataType<List<BeamEffect>, Entity>> BEAM_EFFECTS = register(
             "beam_effects", EntityDataType.common(BeamEffect.CODEC.listOf())
-                    .networkSynchronized(ByteBufCodecs.fromCodec(BeamEffect.CODEC).apply(ByteBufCodecs.list()))
+                    .networkSynchronized(BeamEffect.STREAM_CODEC.apply(ByteBufCodecs.list()))
                     .defaultValue(List::of)
                     .clientTicker(NarakaEntityDataTypes::tickBeamEffects)
     );

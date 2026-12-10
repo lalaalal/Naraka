@@ -5,6 +5,7 @@ import com.yummy.naraka.NarakaMod;
 import com.yummy.naraka.world.overlay.ProgressOverlayData;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.UUIDUtil;
+import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -52,7 +53,7 @@ public record SyncProgressOverlayExtensionPacket(UUID uuid, Action action,
         UPDATE;
 
         public static final Codec<Action> CODEC = StringRepresentable.fromValues(Action::values);
-        public static final StreamCodec<ByteBuf, Action> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
+        public static final StreamCodec<ByteBuf, Action> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC, NbtAccounter::defaultQuota);
 
         @Override
         public String getSerializedName() {

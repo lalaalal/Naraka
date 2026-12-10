@@ -6,7 +6,6 @@ import com.yummy.naraka.config.NarakaConfig;
 import com.yummy.naraka.core.posteffects.ChromaticAberrationConfig;
 import com.yummy.naraka.core.posteffects.NarakaDynamicPostEffectTypes;
 import com.yummy.naraka.util.NarakaUtils;
-import net.minecraft.util.Mth;
 import org.lwjgl.system.MemoryStack;
 
 import java.nio.ByteBuffer;
@@ -36,7 +35,7 @@ public class ChromaticAberrationUniformLayout extends UniformLayout<ChromaticAbe
 
     @Override
     protected void update(float time) {
-        float delta = Mth.clamp(time / config.duration(), 0, 1);
+        float delta = Math.clamp(time / config.duration(), 0, 1);
         float multiplier = NarakaConfig.CLIENT.chromaticAberrationMultiplier.getValue();
         this.time = time;
         this.intensity = NarakaUtils.interpolate(delta, config.intensity() * multiplier, 0, NarakaUtils::fastStepIn);

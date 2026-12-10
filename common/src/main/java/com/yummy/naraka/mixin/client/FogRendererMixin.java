@@ -9,22 +9,29 @@ import net.minecraft.client.renderer.fog.environment.FogEnvironment;
 import org.joml.Vector4f;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Mutable;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 @Mixin(FogRenderer.class)
 public abstract class FogRendererMixin {
     @Shadow
+    @Mutable
     @Final
     private static List<FogEnvironment> FOG_ENVIRONMENTS;
 
-    @Inject(method = "<init>", at = @At("TAIL"))
+    @Inject(method = "<init>", at = @At("RETURN"))
     private void addWhiteFogEnvironment(CallbackInfo ci) {
-        FOG_ENVIRONMENTS.addFirst(new WhiteFogEnvironment());
+        List<FogEnvironment> extended = new ArrayList<>(FOG_ENVIRONMENTS);
+        extended.addFirst(new WhiteFogEnvironment());
+
+        FOG_ENVIRONMENTS = Collections.unmodifiableList(extended);
     }
 
     @Inject(method = "computeFogColor", at = @At("RETURN"))

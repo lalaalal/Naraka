@@ -1,11 +1,14 @@
 package com.yummy.naraka.core.registries;
 
+import com.yummy.naraka.service.NarakaServices;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import org.jspecify.annotations.Nullable;
 
+import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 /**
@@ -28,7 +31,7 @@ public interface RegistryProxy<T> {
      * @see HolderProxy
      */
     static <T, V extends T> HolderProxy<T, V> register(ResourceKey<Registry<T>> registryKey, String name, Supplier<V> value) {
-        return RegistryProxyProvider.get(registryKey)
+        return NarakaServices.REGISTRY_PROXY_PROVIDER.getProxy(registryKey)
                 .register(name, value);
     }
 
@@ -43,8 +46,8 @@ public interface RegistryProxy<T> {
      * @return Holder for given value
      * @see HolderProxy
      */
-    static <T, V extends T> HolderProxy<T, V> register(ResourceKey<Registry<T>> registryKey, Identifier id, Supplier<V> value) {
-        return RegistryProxyProvider.get(registryKey)
+    static <T, V extends T> HolderProxy<T, V> register(ResourceKey<Registry<T>> registryKey, Identifier id, Supplier<? extends V> value) {
+        return NarakaServices.REGISTRY_PROXY_PROVIDER.getProxy(registryKey)
                 .register(id, value);
     }
 
@@ -59,14 +62,21 @@ public interface RegistryProxy<T> {
      * @see HolderProxy
      */
     static <T, V extends T> HolderProxy<T, V> register(ResourceKey<T> key, Supplier<V> value) {
-        return RegistryProxyProvider.get(key.registryKey())
+        return NarakaServices.REGISTRY_PROXY_PROVIDER.getProxy(key.registryKey())
                 .register(key.identifier(), value);
+    }
+
+    static void forEach(Consumer<RegistryProxy<?>> consumer) {
+        NarakaServices.REGISTRY_PROXY_PROVIDER.forEach(consumer);
     }
 
     @SuppressWarnings("unchecked")
     @Nullable
     default Registry<T> getRegistry() {
-        return (Registry<T>) BuiltInRegistries.REGISTRY.getValue(getRegistryKey().identifier());
+        Registry<T> registry = (Registry<T>) BuiltInRegistries.REGISTRY.getValue(getRegistryKey().identifier());
+        if (registry != null)
+            return registry;
+        return (Registry<T>) BuiltInClientRegistries.REGISTRY.getValue(getRegistryKey().identifier());
     }
 
     default Registry<T> getRegistryOrThrow() {
@@ -78,9 +88,9 @@ public interface RegistryProxy<T> {
 
     ResourceKey<? extends Registry<T>> getRegistryKey();
 
-    <V extends T> HolderProxy<T, V> register(String name, Supplier<V> value);
+    <V extends T> HolderProxy<T, V> register(String name, Supplier<? extends V> value);
 
-    <V extends T> HolderProxy<T, V> register(Identifier id, Supplier<V> value);
+    <V extends T> HolderProxy<T, V> register(Identifier id, Supplier<? extends V> value);
 
     default <V extends T> HolderProxy<T, V> createHolder(Identifier id) {
         return new HolderProxy<>(getRegistryOrThrow(), id);

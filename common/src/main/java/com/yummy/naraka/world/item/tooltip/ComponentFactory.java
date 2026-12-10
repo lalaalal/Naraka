@@ -3,6 +3,7 @@ package com.yummy.naraka.world.item.tooltip;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import io.netty.buffer.ByteBuf;
+import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -25,7 +26,7 @@ public interface ComponentFactory {
         COMPOSITE(CompositeComponentFactory.CODEC, SingleComponentFactory.STREAM_CODEC);
 
         public static final Codec<Type> CODEC = StringRepresentable.fromValues(Type::values);
-        public static final StreamCodec<ByteBuf, Type> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
+        public static final StreamCodec<ByteBuf, Type> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC, NbtAccounter::defaultQuota);
 
         private final MapCodec<? extends ComponentFactory> mapCodec;
         private final StreamCodec<ByteBuf, ? extends ComponentFactory> streamCodec;

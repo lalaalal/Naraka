@@ -2,7 +2,7 @@ package com.yummy.naraka.world.block.entity;
 
 import com.yummy.naraka.world.NarakaDimensions;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -43,7 +43,7 @@ public class NarakaPortalBlockEntity extends BlockEntity {
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         CompoundTag compoundTag = super.getUpdateTag(registries);
         compoundTag.putInt("Usage", usage);
         return compoundTag;

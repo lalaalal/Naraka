@@ -38,7 +38,7 @@ public class NarakaFireballStaffItem extends Item {
         EntityHitResult entityHitResult = ProjectileUtil.getEntityHitResult(
                 level, player, from, to,
                 player.getBoundingBox().inflate(interactionReach),
-                entity -> !entity.is(player) && isLivingEntity(entity),
+                entity -> entity != player && isLivingEntity(entity),
                 attackRange.hitboxMargin()
         );
         NarakaFireball fireball = new NarakaFireball(player, null, Vec3.ZERO, level);

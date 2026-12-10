@@ -10,7 +10,6 @@ import com.yummy.naraka.core.particles.NarakaParticleTypes;
 import com.yummy.naraka.core.posteffects.NarakaDynamicPostEffectTypes;
 import com.yummy.naraka.core.registries.NarakaRegistries;
 import com.yummy.naraka.core.registries.RegistryProxy;
-import com.yummy.naraka.core.registries.RegistryProxyProvider;
 import com.yummy.naraka.event.EventInitializer;
 import com.yummy.naraka.event.NarakaGameEvents;
 import com.yummy.naraka.init.NarakaInitializer;
@@ -104,7 +103,7 @@ public final class NarakaMod {
         NarakaNetworks.initialize();
         NarakaCommands.initialize();
 
-        RegistryProxyProvider.forEach(RegistryProxy::onRegistrationFinished);
+        RegistryProxy.forEach(RegistryProxy::onRegistrationFinished);
     }
 
     public static Identifier mcLocation(String path) {

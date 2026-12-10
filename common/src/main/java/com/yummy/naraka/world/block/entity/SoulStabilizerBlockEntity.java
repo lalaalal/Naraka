@@ -4,13 +4,12 @@ import com.yummy.naraka.advancements.criterion.NarakaCriteriaTriggers;
 import com.yummy.naraka.config.NarakaConfig;
 import com.yummy.naraka.world.item.SoulType;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
@@ -50,7 +49,7 @@ public class SoulStabilizerBlockEntity extends BlockEntity {
         int itemSoul = getSoulByItem(itemStack);
         if (itemSoul == 0)
             return 0;
-        return Mth.clamp((getCapacity() - souls) / itemSoul, 0, itemStack.getCount());
+        return Math.clamp((getCapacity() - souls) / itemSoul, 0, itemStack.getCount());
     }
 
     private int getSoulByItem(ItemStack itemStack) {
@@ -102,7 +101,7 @@ public class SoulStabilizerBlockEntity extends BlockEntity {
     }
 
     public void consumeSoul(int consume) {
-        souls = Mth.clamp(souls - consume, 0, getCapacity());
+        souls = Math.clamp(souls - consume, 0, getCapacity());
         if (souls == 0)
             soulType = SoulType.NONE;
     }
@@ -120,7 +119,7 @@ public class SoulStabilizerBlockEntity extends BlockEntity {
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         CompoundTag compoundTag = super.getUpdateTag(registries);
         compoundTag.store("SoulType", SoulType.CODEC, soulType);
         compoundTag.putInt("Souls", souls);

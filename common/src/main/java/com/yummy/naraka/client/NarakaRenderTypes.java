@@ -12,7 +12,7 @@ import java.util.function.Function;
 public final class NarakaRenderTypes {
     private static final Function<Identifier, RenderType> LONGINUS_CUTOUT = Util.memoize(texture -> RenderType.create(
             "longinus_cutout",
-            RenderSetup.builder(NarakaRenderPipelines.LONGINUS_CUTOUT)
+            RenderSetup.nonOitBuilder(NarakaRenderPipelines.LONGINUS_CUTOUT)
                     .withTexture("Sampler0", AbstractEndPortalRenderer.END_SKY_LOCATION)
                     .withTexture("Sampler1", NarakaTextures.LONGINUS)
                     .withTexture("Sampler2", texture)
@@ -21,7 +21,7 @@ public final class NarakaRenderTypes {
 
     private static final RenderType LONGINUS = RenderType.create(
             "longinus",
-            RenderSetup.builder(NarakaRenderPipelines.LONGINUS)
+            RenderSetup.nonOitBuilder(NarakaRenderPipelines.LONGINUS)
                     .withTexture("Sampler0", AbstractEndPortalRenderer.END_SKY_LOCATION)
                     .withTexture("Sampler1", NarakaTextures.LONGINUS)
                     .createRenderSetup()
@@ -29,13 +29,13 @@ public final class NarakaRenderTypes {
 
     private static final RenderType RYOIKI_MASK = RenderType.create(
             "ryoiki_mask",
-            RenderSetup.builder(NarakaRenderPipelines.RYOIKI_MASK)
+            RenderSetup.nonOitBuilder(NarakaRenderPipelines.RYOIKI_MASK)
                     .createRenderSetup()
     );
 
     private static final RenderType BLOOM_MASK = RenderType.create(
             "bloom_mask",
-            RenderSetup.builder(NarakaRenderPipelines.BLOOM_MASK)
+            RenderSetup.nonOitBuilder(NarakaRenderPipelines.BLOOM_MASK)
                     .createRenderSetup()
     );
 

@@ -81,7 +81,7 @@ public class SuperHitSkill extends ComboSkill<Herobrine> {
     protected void onHurtEntity(ServerLevel level, LivingEntity target) {
         hitEntities.add(target);
         mob.stigmatizeEntity(level, target);
-        level.playSound(mob, mob.blockPosition(), SoundEvents.STONE_BREAK, SoundSource.HOSTILE, 1, 1);
+        level.playSound(mob, mob.blockPosition(), SoundEvents.STONE.breakSound().orElseThrow(), SoundSource.HOSTILE, 1, 1);
     }
 
     @Override

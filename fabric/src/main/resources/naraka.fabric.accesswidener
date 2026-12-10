@@ -11,3 +11,7 @@ accessible method net/minecraft/client/renderer/SkyRenderer renderSkyDisc (Lcom/
 accessible method net/minecraft/world/item/trading/VillagerTrade <init> (Lnet/minecraft/world/item/trading/TradeCost;Ljava/util/Optional;Lnet/minecraft/world/item/ItemStackTemplate;Lnet/minecraft/core/Holder;Lnet/minecraft/core/Holder;Lnet/minecraft/core/Holder;Ljava/util/Optional;Ljava/util/Optional;Ljava/util/Optional;)V
 
 accessible class net/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedGroup
+
+accessible field net/minecraft/client/particle/ParticleResources SPRITE_SETS Ljava/util/Map;
+accessible method net/minecraft/client/particle/ParticleResources$MutableSpriteSet <init> ()V
+accessible class net/minecraft/client/particle/ParticleResources$SpriteParticleRegistration

@@ -2,10 +2,7 @@ package com.yummy.naraka.world.item;
 
 import com.yummy.naraka.NarakaMod;
 import com.yummy.naraka.tags.NarakaItemTags;
-import net.minecraft.core.HolderGetter;
-import net.minecraft.core.HolderSet;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -43,13 +40,10 @@ public class NarakaToolMaterials {
     }
 
     public static Item.Properties applyWeaponPropertiesWithoutEnchantable(Item.Properties properties, ToolMaterial material, float attackDamage, float attackSpeed) {
-        HolderGetter<Block> blocks = BuiltInRegistries.acquireBootstrapRegistrationLookup(BuiltInRegistries.BLOCK);
-
         return applyCommonPropertiesWithoutEnchantable(properties, material)
-                .component(DataComponents.TOOL, new Tool(List.of(
-                                Tool.Rule.minesAndDrops(HolderSet.direct(blocks.getOrThrow(COBWEB)), 15.0f),
-                                Tool.Rule.overrideSpeed(blocks.getOrThrow(BlockTags.SWORD_INSTANTLY_MINES), Float.MAX_VALUE),
-                                Tool.Rule.overrideSpeed(blocks.getOrThrow(BlockTags.SWORD_EFFICIENT), 1.5f)), 1.0f, 2, false
+                .delayedComponent(DataComponents.TOOL, context -> new Tool(List.of(
+                        Tool.Rule.overrideSpeed(context.getOrThrow(BlockTags.SWORD_INSTANTLY_MINES), Float.MAX_VALUE),
+                        Tool.Rule.overrideSpeed(context.getOrThrow(BlockTags.SWORD_EFFICIENT), 1.5f)), 1.0f, 2, false
                         )
                 )
                 .component(DataComponents.WEAPON, new Weapon(1))
