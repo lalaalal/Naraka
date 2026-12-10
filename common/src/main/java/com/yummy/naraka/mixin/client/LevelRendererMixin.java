@@ -17,9 +17,13 @@ import com.yummy.naraka.client.init.DimensionSkyRendererRegistry;
 import com.yummy.naraka.client.init.LevelRenderTargetBundleRegistry;
 import com.yummy.naraka.client.renderer.*;
 import com.yummy.naraka.client.renderer.feature.NarakaPreparedFrameExtension;
+import com.yummy.naraka.client.util.IrisCompat;
 import com.yummy.naraka.config.NarakaConfig;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.*;
+import net.minecraft.client.renderer.LevelRenderer;
+import net.minecraft.client.renderer.LevelTargetBundle;
+import net.minecraft.client.renderer.RenderPassLayouts;
+import net.minecraft.client.renderer.SkyRenderer;
 import net.minecraft.client.renderer.chunk.ChunkSectionsToRender;
 import net.minecraft.client.renderer.feature.FeatureRenderDispatcher;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
@@ -54,10 +58,6 @@ public abstract class LevelRendererMixin implements RenderTargetsAccess, KawaseB
     @Shadow
     @Final
     private LevelTargetBundle targets;
-
-    @Shadow
-    @Final
-    private GameRenderer gameRenderer;
 
     @Unique
     private final NarakaRenderTargets naraka$renderTargets = new NarakaRenderTargets(Minecraft.getInstance());
@@ -212,6 +212,6 @@ public abstract class LevelRendererMixin implements RenderTargetsAccess, KawaseB
 
     @Unique
     private static boolean naraka$isHerobrineSkyEnabled() {
-        return NarakaClientContext.ENABLE_HEROBRINE_SKY.getValue() && !NarakaClientContext.SHADER_ENABLED.getValue();
+        return NarakaClientContext.ENABLE_HEROBRINE_SKY.getValue() && !IrisCompat.isShaderPackInUse();
     }
 }

@@ -7,7 +7,6 @@ import java.util.*;
 public final class NarakaClientContext {
     private static final List<Configuration.ConfigValue<?>> CONTEXTS = new ArrayList<>();
 
-    public static final Configuration.ConfigValue<Boolean> SHADER_ENABLED = context(false, false);
     public static final Configuration.ConfigValue<Boolean> ENABLE_HEROBRINE_SKY = context(false);
     public static final Configuration.ConfigValue<Boolean> ENABLE_WHITE_SCREEN = context(false);
     public static final Configuration.ConfigValue<Integer> CAMERA_SHAKE_TICK = context(0);

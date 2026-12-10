@@ -1,7 +1,6 @@
 package com.yummy.naraka.client.renderer.blockentity;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.yummy.naraka.client.NarakaClientContext;
 import com.yummy.naraka.client.NarakaRenderTypes;
 import com.yummy.naraka.client.NarakaTextures;
 import com.yummy.naraka.client.renderer.blockentity.state.NarakaPortalRenderState;
@@ -12,7 +11,6 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.Direction;
@@ -46,8 +44,6 @@ public class NarakaPortalBlockEntityRenderer implements BlockEntityRenderer<Nara
     }
 
     public RenderType getRenderType(NarakaPortalRenderState renderState) {
-        if (NarakaClientContext.SHADER_ENABLED.getValue())
-            return RenderTypes.entityTranslucent(getTextureLocation(renderState));
         return NarakaRenderTypes.longinusCutout(getTextureLocation(renderState));
     }
 
@@ -60,8 +56,7 @@ public class NarakaPortalBlockEntityRenderer implements BlockEntityRenderer<Nara
         RenderType renderType = getRenderType(renderState);
         submitNodeCollector.submitCustomGeometry(poseStack, renderType, (pose, vertexConsumer) -> {
             NarakaRenderUtils.renderFlatImage(pose, vertexConsumer, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0xbbffffff, Direction.Axis.Z, false);
-            if (!NarakaClientContext.SHADER_ENABLED.getValue())
-                NarakaRenderUtils.renderFlatImage(pose, vertexConsumer, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, -1, Direction.Axis.Z, true);
+            NarakaRenderUtils.renderFlatImage(pose, vertexConsumer, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, -1, Direction.Axis.Z, true);
         });
         poseStack.popPose();
     }

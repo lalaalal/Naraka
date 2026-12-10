@@ -10,8 +10,8 @@ import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 import com.mojang.renderpearl.api.commands.RenderPass;
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
 import com.mojang.renderpearl.api.textures.GpuTextureView;
-import com.yummy.naraka.client.NarakaClientContext;
 import com.yummy.naraka.client.NarakaTextures;
+import com.yummy.naraka.client.util.IrisCompat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelTargetBundle;
 import net.minecraft.client.renderer.RenderPassLayouts;
@@ -75,7 +75,7 @@ public class NarakaSkyRenderer implements DimensionSkyRenderer {
             poseStack.pushPose();
             poseStack.rotate(Axis.YP.rotationDegrees(-90));
 
-            if (NarakaClientContext.SHADER_ENABLED.getValue()) {
+            if (IrisCompat.isShaderPackInUse()) {
                 RenderSystem.setShaderFog(shaderFog);
                 skyRenderer.renderSkyDisc(renderPass, new Vector3f(1, 1, 1));
             }

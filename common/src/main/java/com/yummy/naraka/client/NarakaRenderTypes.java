@@ -56,8 +56,6 @@ public final class NarakaRenderTypes {
     }
 
     public static RenderType emissive() {
-        if (NarakaClientContext.SHADER_ENABLED.getValue())
-            return RenderTypes.entityTranslucentEmissive(NarakaTextures.AREA_EFFECT);
         return RenderTypes.lightning();
     }
 

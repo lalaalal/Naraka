@@ -1,6 +1,5 @@
 package com.yummy.naraka.service;
 
-import com.yummy.naraka.Platform;
 import com.yummy.naraka.core.registries.RegistryFactory;
 import com.yummy.naraka.core.registries.RegistryProxyProvider;
 import com.yummy.naraka.event.CreativeModeTabEvents;
@@ -14,7 +13,6 @@ import net.minecraft.server.MinecraftServer;
 import java.util.ServiceLoader;
 
 public class NarakaServices {
-    public static final Platform PLATFORM = load(Platform.class);
     public static final RegistryFactory REGISTRY_FACTORY = load(RegistryFactory.class);
     public static final EventInitializer EVENT_INITIALIZER = load(EventInitializer.class);
     public static final RegistryProxyProvider REGISTRY_PROXY_PROVIDER = load(RegistryProxyProvider.class);

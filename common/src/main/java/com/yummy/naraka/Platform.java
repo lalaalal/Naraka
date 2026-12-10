@@ -3,12 +3,17 @@ package com.yummy.naraka;
 import com.yummy.naraka.service.NarakaServices;
 
 import java.nio.file.Path;
+import java.util.ServiceLoader;
 
 public abstract class Platform {
+    private static final Platform INSTANCE = ServiceLoader.load(Platform.class, NarakaServices.class.getClassLoader())
+            .findFirst()
+            .orElseThrow(() -> new NullPointerException("Failed to load Platform"));
+
     private final ModLoader modLoader;
 
     public static Platform getInstance() {
-        return NarakaServices.PLATFORM;
+        return INSTANCE;
     }
 
     protected Platform(ModLoader modLoader) {
