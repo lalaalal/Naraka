@@ -563,7 +563,9 @@ public class Herobrine extends AbstractHerobrine {
             if (sourceEntity.getMainHandItem().is(NarakaItemTags.ENTER_NARAKA_DIMENSION)) {
                 teleportTargetToNarakaDimension(level, sourceEntity);
             } else {
-                NarakaEntityTypes.SHINY_EFFECT.get().spawn(level, blockPosition().above(), EntitySpawnReason.EVENT);
+                ShinyEffect shinyEffect = new ShinyEffect(level, 20, false, 1, 0, 0x888888);
+                shinyEffect.setPos(getEyePosition());
+                level.addFreshEntity(shinyEffect);
                 remove(RemovalReason.KILLED);
             }
             return false;

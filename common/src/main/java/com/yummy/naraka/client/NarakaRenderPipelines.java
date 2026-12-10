@@ -128,8 +128,7 @@ public final class NarakaRenderPipelines {
                     .withLocation(NarakaMod.identifier("pipeline/bloom_composite"))
                     .withVertexShader("core/screentriangle")
                     .withFragmentShader(NarakaMod.identifier("core/bloom_composite"))
-                    .withBindGroupLayout(NarakaBindGroupLayouts.MASK_SAMPLER)
-                    .withBindGroupLayout(NarakaBindGroupLayouts.BLOOM_SAMPLER)
+                    .withBindGroupLayout(NarakaBindGroupLayouts.BLOOM_COMPOSITE_LAYOUT)
                     .withPrimitiveTopology(PrimitiveTopology.TRIANGLES)
                     .withColorTargetState(new ColorTargetState(Optional.of(BlendFunction.ADDITIVE), ColorTargetState.WRITE_ALL))
                     .build(),

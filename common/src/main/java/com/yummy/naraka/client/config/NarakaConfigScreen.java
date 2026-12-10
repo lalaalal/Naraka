@@ -50,6 +50,7 @@ public class NarakaConfigScreen {
                 .addEntry(ConfigHelper.entry(NarakaConfig.CLIENT.cameraShakingSpeed, entryBuilder::startFloatField).build())
                 .addEntry(ConfigHelper.entry(NarakaConfig.CLIENT.cameraShakingStrength, entryBuilder::startFloatField).build())
                 .addEntry(ConfigHelper.entry(NarakaConfig.CLIENT.chromaticAberrationMultiplier, entryBuilder::startFloatField).build())
+                .addEntry(ConfigHelper.entry(NarakaConfig.CLIENT.bloomMultiplier, entryBuilder::startFloatField).build())
                 .addEntry(createOreColor(entryBuilder));
     }
 

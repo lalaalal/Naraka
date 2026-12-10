@@ -5,7 +5,7 @@ import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.renderpearl.api.commands.RenderPass;
 import com.yummy.naraka.client.RenderTypeGroup;
-import com.yummy.naraka.client.renderer.RenderTargetsAccess;
+import com.yummy.naraka.client.renderer.NarakaRenderComponentAccess;
 import com.yummy.naraka.client.renderer.feature.NarakaPreparedFrameExtension;
 import net.irisshaders.iris.pathways.HandRenderer;
 import net.irisshaders.iris.pipeline.WorldRenderingPipeline;
@@ -31,7 +31,7 @@ public abstract class IrisHandRendererMixin {
     @Inject(method = {"renderSolid"}, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame;close()V"))
     private void blitLonginus(Matrix4fc modelMatrix, float tickDelta, Camera camera, CameraRenderState cameraState, GameRenderer gameRenderer, WorldRenderingPipeline pipeline, CallbackInfo ci, @Local(name = "frame") FeatureRenderDispatcher.PreparedFrame frame) {
         RenderTarget mainTarget = Minecraft.getInstance().gameRenderer.mainRenderTarget();
-        RenderTarget renderTarget = RenderTargetsAccess.naraka$get().longinus;
+        RenderTarget renderTarget = NarakaRenderComponentAccess.naraka$get().naraka$getRenderTargets().longinus;
         NarakaPreparedFrameExtension narakaPreparedFrameExtension = NarakaPreparedFrameExtension.naraka$cast(frame);
         Objects.requireNonNull(renderTarget.getColorTextureView());
         Objects.requireNonNull(mainTarget.getDepthTextureView());

@@ -5,8 +5,8 @@ import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.blaze3d.framegraph.FrameGraphBuilder;
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.renderpearl.api.pipeline.BindGroupLayout;
+import com.yummy.naraka.client.renderer.NarakaRenderComponentAccess;
 import com.yummy.naraka.client.renderer.PostChainTargetBundle;
-import com.yummy.naraka.client.renderer.RenderTargetsAccess;
 import com.yummy.naraka.client.renderer.uniform.PostEffectUniformExtension;
 import com.yummy.naraka.client.renderer.uniform.UniformLayoutRegistry;
 import net.minecraft.client.renderer.PostChain;
@@ -42,7 +42,7 @@ public abstract class PostChainMixin {
 
     @ModifyExpressionValue(method = "process", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/PostChain$TargetBundle;of(Lnet/minecraft/resources/Identifier;Lcom/mojang/blaze3d/resource/ResourceHandle;)Lnet/minecraft/client/renderer/PostChain$TargetBundle;"))
     private PostChain.TargetBundle modifyTargetBundle(PostChain.TargetBundle original, @Local(argsOnly = true, name = "mainTarget") RenderTarget mainTarget, @Local(name = "frame") FrameGraphBuilder frame) {
-        RenderTarget ryoikiMaskTarget = RenderTargetsAccess.naraka$get().ryoikiMask;
+        RenderTarget ryoikiMaskTarget = NarakaRenderComponentAccess.naraka$get().naraka$getRenderTargets().ryoikiMask;
         return new PostChainTargetBundle(frame.importExternal("main", mainTarget), frame.importExternal("ryoiki_mask", ryoikiMaskTarget));
     }
 }

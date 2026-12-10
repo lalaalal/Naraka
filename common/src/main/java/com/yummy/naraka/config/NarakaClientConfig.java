@@ -8,7 +8,8 @@ public class NarakaClientConfig extends StaticConfiguration {
     public final ConfigValue<Color> shadowHerobrineColor = define("shadow_herobrine_color", Color.of(0x000000));
 
     public final ConfigValue<Boolean> playHerobrineBossMusic = define("play_herobrine_boss_music", true);
-    public final ConfigValue<Float> chromaticAberrationMultiplier = define("chromatic_aberration_multiplier", 1f);
+    public final ConfigValue<Float> chromaticAberrationMultiplier = define("chromatic_aberration_intensity", 1f);
+    public final ConfigValue<Float> bloomMultiplier = define("bloom_intensity", 3f);
 
     public final ConfigValue<Integer> oreSeeThroughRange = define("ore_see_through_range", 20);
     public final ConfigValue<Boolean> enableOreSeeThrough = define("enable_ore_see_through", true);
