@@ -69,6 +69,8 @@ public class ChineseLanguageProvider extends NarakaLanguageProviders {
         addConfig(NarakaConfig.CLIENT.oreSeeThroughRange, "矿物透视范围");
         addConfig(NarakaConfig.CLIENT.cameraShakingSpeed, "视角摇晃速度");
         addConfig(NarakaConfig.CLIENT.cameraShakingStrength, "视角摇晃强度");
+        addConfig(NarakaConfig.CLIENT.chromaticAberrationMultiplier, "色差效果强度");
+        addConfig(NarakaConfig.CLIENT.bloomMultiplier, "泛光效果强度");
         add(LanguageKey.CONFIG_ORE_COLOR, "矿物轮廓颜色");
         add(LanguageKey.CONFIG_ORE_COLOR_WRONG, "格式错误！");
 
