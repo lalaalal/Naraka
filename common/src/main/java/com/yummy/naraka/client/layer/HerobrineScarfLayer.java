@@ -12,7 +12,7 @@ import com.yummy.naraka.client.renderer.entity.state.WavingScarfPose;
 import com.yummy.naraka.client.renderer.entity.state.WavingScarfRenderState;
 import com.yummy.naraka.client.renderer.entity.state.WavingScarfTexture;
 import com.yummy.naraka.client.util.NarakaRenderUtils;
-import com.yummy.naraka.config.NarakaConfig;
+import com.yummy.naraka.util.Color;
 import com.yummy.naraka.world.entity.AbstractHerobrine;
 import com.yummy.naraka.world.entity.ScarfWavingData;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -106,7 +106,7 @@ public class HerobrineScarfLayer<T extends AbstractHerobrine, M extends Abstract
     }
 
     private int selectColor(T entity) {
-        return NarakaConfig.CLIENT.shadowHerobrineColor.getValue().withAlpha(entity.getAlpha()).pack();
+        return Color.of(0).withAlpha(entity.getAlpha()).pack();
     }
 
     public static void renderScarf(PoseStack poseStack, RenderType insideRenderType, RenderType outsideRenderType, MultiBufferSource bufferSource, int packedLight, int color, float partialTick, float rotationDegree, ScarfWavingData waveData, WavingScarfRenderState.ModelData modelData) {

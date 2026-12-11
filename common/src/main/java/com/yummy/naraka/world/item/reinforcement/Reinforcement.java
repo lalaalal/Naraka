@@ -2,7 +2,6 @@ package com.yummy.naraka.world.item.reinforcement;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import com.yummy.naraka.config.NarakaConfig;
 import com.yummy.naraka.core.component.NarakaDataComponentTypes;
 import com.yummy.naraka.core.registries.NarakaRegistries;
 import com.yummy.naraka.data.lang.LanguageKey;
@@ -123,11 +122,6 @@ public record Reinforcement(int value, HolderSet<ReinforcementEffect> effects) i
     @Override
     public void addToTooltip(Item.TooltipContext context, Consumer<Component> appender, TooltipFlag tooltipFlag) {
         if (value > 0) {
-            Component reinforcementComponent = Component.translatable(LanguageKey.REINFORCEMENT_KEY, value)
-                    .withStyle(ChatFormatting.YELLOW);
-            if (NarakaConfig.CLIENT.showReinforcementValue.getValue())
-                appender.accept(reinforcementComponent);
-
             for (Holder<ReinforcementEffect> effect : effects) {
                 if (effect.value().showInTooltip(value)) {
                     String key = LanguageKey.reinforcementEffect(effect);

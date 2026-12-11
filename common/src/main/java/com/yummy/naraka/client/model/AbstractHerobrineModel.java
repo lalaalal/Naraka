@@ -3,7 +3,6 @@ package com.yummy.naraka.client.model;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.yummy.naraka.client.animation.herobrine.HerobrineAnimation;
-import com.yummy.naraka.config.NarakaConfig;
 import com.yummy.naraka.world.entity.AbstractHerobrine;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -51,7 +50,7 @@ public abstract class AbstractHerobrineModel<T extends AbstractHerobrine> extend
     public void renderToBuffer(PoseStack poseStack, VertexConsumer buffer, int packedLight, int packedOverlay, int color) {
         if (FastColor.ARGB32.alpha(color) == 0xff) {
             if (forShadow) {
-                color = NarakaConfig.CLIENT.shadowHerobrineColor.getValue().pack();
+                color = 0;
                 packedOverlay = OverlayTexture.NO_OVERLAY;
             }
             color = FastColor.ARGB32.color(alpha, color);
