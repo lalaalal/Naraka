@@ -4,6 +4,7 @@ import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.yummy.naraka.client.RenderTypeGroup;
 import com.yummy.naraka.client.renderer.FeatureRenderPhaseExtension;
+import com.yummy.naraka.client.util.IrisCompat;
 import net.minecraft.client.model.Model;
 import net.minecraft.client.renderer.SubmitNodeCollection;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -65,7 +66,7 @@ public abstract class SubmitNodeCollectionMixin implements FeatureRenderPhaseExt
 
     @Inject(method = "submitCustomGeometry", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/rendertype/RenderType;isOutline()Z"), cancellable = true)
     private void submitNarakaPhasesOnCustomGeometry(PoseStack poseStack, RenderType renderType, SubmitNodeCollector.CustomGeometryRenderer customGeometryRenderer, CallbackInfo ci, @Local(name = "submit") CustomFeatureRenderer.Submit submit) {
-        naraka$findMatch(renderType).ifPresent(renderTypeGroup -> {
+        naraka$findMatch(IrisCompat.unwrapIrisRenderType(renderType)).ifPresent(renderTypeGroup -> {
             naraka$getPhase(renderTypeGroup).submit(submit);
             ci.cancel();
         });

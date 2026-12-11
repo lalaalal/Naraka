@@ -47,7 +47,8 @@
     "client.SubmitNodeCollectionMixin",
     "client.SubmitNodeCollectorMixin",
     "client.WorldOpenFlowsMixin",
-    "iris.IrisHandRendererMixin"
+    "iris.IrisHandRendererMixin",
+    "iris.IrisOuterWrappedRenderTypeInvoker"
   ],
   "mixins": [
     "ConcretePowderBlockMixin",
