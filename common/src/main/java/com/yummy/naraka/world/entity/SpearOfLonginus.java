@@ -57,8 +57,10 @@ public class SpearOfLonginus extends Spear {
 
     @Override
     protected void onHitEntity(EntityHitResult result) {
-        super.onHitEntity(result);
-        dealtDamage = true;
+        if (tickCount > 5) {
+            super.onHitEntity(result);
+            dealtDamage = true;
+        }
     }
 
     @Override
@@ -66,10 +68,10 @@ public class SpearOfLonginus extends Spear {
         super.onHitBlock(result);
         if (spawnPortal) {
             Direction direction = result.getDirection();
-            BlockPos pos = result.getBlockPos();
+            BlockPos pos = result.getBlockPos().relative(direction);
             BlockState state = level().getBlockState(pos);
             if (state.canBeReplaced())
-                level().setBlock(pos.relative(direction), NarakaBlocks.NARAKA_PORTAL.get().defaultBlockState(), Block.UPDATE_ALL);
+                level().setBlock(pos, NarakaBlocks.NARAKA_PORTAL.get().defaultBlockState(), Block.UPDATE_ALL);
         }
     }
 
