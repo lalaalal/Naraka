@@ -1,19 +1,18 @@
 package com.yummy.naraka.client.renderer;
 
-import com.mojang.blaze3d.framegraph.FrameGraphBuilder;
-import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
+import com.mojang.renderpearl.api.commands.RenderPass;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.LevelTargetBundle;
 import net.minecraft.client.renderer.SkyRenderer;
-import net.minecraft.client.renderer.state.level.LevelRenderState;
+import net.minecraft.client.renderer.state.level.SkyRenderState;
 import net.minecraft.client.renderer.texture.TextureHandle;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.resources.Identifier;
+import org.joml.Vector4f;
 
 public interface DimensionSkyRenderer extends AutoCloseable {
     DimensionSkyRenderer EMPTY = new DimensionSkyRenderer() {
         @Override
-        public void renderSky(LevelRenderState level, LevelTargetBundle targets, FrameGraphBuilder frameGraphBuilder, GpuBufferSlice shaderFog, SkyRenderer skyRenderer) {
+        public void renderSky(SkyRenderer skyRenderer, SkyRenderState state, RenderPass renderPass, Vector4f fogColor) {
         }
 
         @Override
@@ -26,7 +25,7 @@ public interface DimensionSkyRenderer extends AutoCloseable {
         return textureManager.getTexture(location);
     }
 
-    void renderSky(LevelRenderState level, LevelTargetBundle targets, FrameGraphBuilder frameGraphBuilder, GpuBufferSlice shaderFog, SkyRenderer skyRenderer);
+    void renderSky(SkyRenderer skyRenderer, SkyRenderState state, RenderPass renderPass, Vector4f fogColor);
 
     @Override
     void close();

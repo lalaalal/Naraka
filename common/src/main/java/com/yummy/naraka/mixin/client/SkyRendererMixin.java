@@ -4,6 +4,8 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import com.mojang.renderpearl.api.commands.RenderPass;
 import com.yummy.naraka.client.NarakaClientContext;
+import com.yummy.naraka.client.init.DimensionSkyRendererRegistry;
+import com.yummy.naraka.client.renderer.DimensionTypeProvider;
 import com.yummy.naraka.client.renderer.NarakaSkyRenderer;
 import net.minecraft.client.renderer.SkyRenderer;
 import net.minecraft.client.renderer.state.level.SkyRenderState;
@@ -28,13 +30,22 @@ public abstract class SkyRendererMixin {
     @Inject(method = "render", at = @At("HEAD"), cancellable = true)
     public void checkHerobrineSky(SkyRenderState state, RenderPass renderPass, Vector4f fogColor, CallbackInfo ci) {
         if (NarakaClientContext.ENABLE_HEROBRINE_SKY.getValue()) {
+            renderPass.pushDebugGroup(() -> "Sky");
             PoseStack poseStack = new PoseStack();
             this.renderSkyDisc(renderPass, HEROBRINE_SKY_COLOR);
             poseStack.pushPose();
             poseStack.rotate(Axis.YP.rotationDegrees(-90.0F));
             NarakaSkyRenderer.getInstance().renderEclipse(renderPass, poseStack);
             poseStack.popPose();
+            renderPass.popDebugGroup();
+
             ci.cancel();
         }
+    }
+
+    @Inject(method = "render", at = @At("RETURN"))
+    public void renderDimensionSky(SkyRenderState state, RenderPass renderPass, Vector4f fogColor, CallbackInfo ci) {
+        DimensionSkyRendererRegistry.get(DimensionTypeProvider.naraka$get(state).naraka$getDimensionType())
+                .renderSky((SkyRenderer) (Object) this, state, renderPass, fogColor);
     }
 }

@@ -1,7 +1,5 @@
 package com.yummy.naraka.client.renderer;
 
-import com.mojang.blaze3d.framegraph.FrameGraphBuilder;
-import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.*;
 import com.mojang.math.Axis;
@@ -9,19 +7,13 @@ import com.mojang.renderpearl.api.buffers.GpuBuffer;
 import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 import com.mojang.renderpearl.api.commands.RenderPass;
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
-import com.mojang.renderpearl.api.textures.GpuTextureView;
 import com.yummy.naraka.client.NarakaTextures;
-import com.yummy.naraka.client.util.IrisCompat;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.LevelTargetBundle;
-import net.minecraft.client.renderer.RenderPassLayouts;
 import net.minecraft.client.renderer.SkyRenderer;
 import net.minecraft.client.renderer.pipeline.RenderPipelines;
-import net.minecraft.client.renderer.state.level.LevelRenderState;
+import net.minecraft.client.renderer.state.level.SkyRenderState;
 import net.minecraft.client.renderer.texture.TextureHandle;
 import org.joml.Matrix4f;
 import org.joml.Matrix4fStack;
-import org.joml.Vector3f;
 import org.joml.Vector4f;
 import org.jspecify.annotations.Nullable;
 
@@ -33,7 +25,6 @@ public class NarakaSkyRenderer implements DimensionSkyRenderer {
 
     private final GpuBuffer eclipseBuffer = buildEclipse();
     private final TextureHandle eclipseTexture = DimensionSkyRenderer.getTexture(NarakaTextures.ECLIPSE);
-    private final RenderTarget renderTarget = Minecraft.getInstance().gameRenderer.mainRenderTarget();
 
     public static NarakaSkyRenderer getInstance() {
         if (instance == null)
@@ -63,25 +54,13 @@ public class NarakaSkyRenderer implements DimensionSkyRenderer {
     }
 
     @Override
-    public void renderSky(LevelRenderState level, LevelTargetBundle targets, FrameGraphBuilder frameGraphBuilder, GpuBufferSlice shaderFog, SkyRenderer skyRenderer) {
-        GpuTextureView colorTextureView = renderTarget.getColorTextureView();
-        GpuTextureView depthTextureView = renderTarget.getDepthTextureView();
-        if (colorTextureView == null || depthTextureView == null)
-            return;
-        try (RenderPass renderPass = RenderSystem.getDevice()
-                .createCommandEncoder()
-                .createRenderPass(() -> "Sky eclipse", RenderPassLayouts.COLOR_ONLY, colorTextureView)) {
-            PoseStack poseStack = new PoseStack();
-            poseStack.pushPose();
-            poseStack.rotate(Axis.YP.rotationDegrees(-90));
+    public void renderSky(SkyRenderer skyRenderer, SkyRenderState state, RenderPass renderPass, Vector4f fogColor) {
+        PoseStack poseStack = new PoseStack();
+        poseStack.pushPose();
+        poseStack.rotate(Axis.YP.rotationDegrees(-90));
 
-            if (IrisCompat.isShaderPackInUse()) {
-                RenderSystem.setShaderFog(shaderFog);
-                skyRenderer.renderSkyDisc(renderPass, new Vector3f(1, 1, 1));
-            }
-            renderEclipse(renderPass, poseStack);
-            poseStack.popPose();
-        }
+        renderEclipse(renderPass, poseStack);
+        poseStack.popPose();
     }
 
     public void renderEclipse(RenderPass renderPass, PoseStack poseStack) {

@@ -14,11 +14,9 @@ import com.yummy.naraka.client.renderer.feature.NarakaPreparedFrameExtension;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.LevelTargetBundle;
-import net.minecraft.client.renderer.SkyRenderer;
 import net.minecraft.client.renderer.chunk.ChunkSectionsToRender;
 import net.minecraft.client.renderer.feature.FeatureRenderDispatcher;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
-import net.minecraft.client.renderer.state.level.LevelRenderState;
 import net.minecraft.resources.Identifier;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Final;
@@ -33,13 +31,6 @@ import java.util.Objects;
 
 @Mixin(LevelRenderer.class)
 public abstract class LevelRendererMixin implements NarakaRenderComponentAccess {
-    @Shadow
-    private SkyRenderer skyRenderer;
-
-    @Shadow
-    @Final
-    private LevelRenderState levelRenderState;
-
     @Shadow
     @Final
     private LevelTargetBundle targets;
@@ -100,21 +91,6 @@ public abstract class LevelRendererMixin implements NarakaRenderComponentAccess 
         naraka$ryoikiMaskRenderer.executeRyoikiMask(narakaPreparedFrameExtension, mainTarget);
         naraka$longinusRenderer.executeLonginus(narakaPreparedFrameExtension, mainTarget);
         naraka$bloomRenderer.executeBloomMask(narakaPreparedFrameExtension, mainTarget);
-    }
-
-    @Inject(
-            method = "addSkyPass",
-            at = @At("RETURN")
-    )
-    private void renderDimensionSky(FrameGraphBuilder frame, GpuBufferSlice fogBuffer, CallbackInfo ci) {
-        if (levelRenderState.skyRenderState instanceof DimensionTypeProvider dimensionTypeProvider) {
-            FramePass framePass = frame.addPass("Custom dimension sky");
-            targets.main = framePass.readsAndWrites(targets.main);
-            framePass.executes(() -> {
-                DimensionSkyRendererRegistry.get(dimensionTypeProvider.naraka$getDimensionType())
-                        .renderSky(levelRenderState, targets, frame, fogBuffer, skyRenderer);
-            });
-        }
     }
 
     @Inject(method = "resize", at = @At("RETURN"))
