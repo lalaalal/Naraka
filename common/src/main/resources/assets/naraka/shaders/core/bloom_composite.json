@@ -9,5 +9,14 @@
       "name": "BloomSampler"
     }
   ],
-  "uniforms": []
+  "uniforms": [
+    {
+      "name": "intensity",
+      "type": "float",
+      "count": 1,
+      "values": [
+        3.0
+      ]
+    }
+  ]
 }

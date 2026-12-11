@@ -7,6 +7,8 @@ import net.minecraft.client.Minecraft;
 import org.lwjgl.opengl.GL11;
 
 public class NarakaRenderTargets {
+    private static final int KAWASE_HEIGHT = 1024;
+
     public final RenderTarget ryoikiMask;
     public final RenderTarget bloomMask;
     public final RenderTarget longinus;
@@ -28,6 +30,9 @@ public class NarakaRenderTargets {
         bloomMask = createTextureTarget(width, height);
         longinus = createTextureTarget(width, height);
 
+        float aspect = (float) width / height;
+        height = KAWASE_HEIGHT;
+        width = (int) (aspect * height);
         int div = 1;
         for (int index = 0; index < kawase.length; index++) {
             RenderTarget target = new TextureTarget(width / div, height / div, false, Minecraft.ON_OSX);
@@ -50,8 +55,11 @@ public class NarakaRenderTargets {
         bloomMask.resize(width, height, Minecraft.ON_OSX);
         longinus.resize(width, height, Minecraft.ON_OSX);
 
-        for (RenderTarget bloom : kawase) {
-            bloom.resize(width, height, Minecraft.ON_OSX);
+        float aspect = (float) width / height;
+        height = KAWASE_HEIGHT;
+        width = (int) (aspect * height);
+        for (RenderTarget renderTarget : kawase) {
+            renderTarget.resize(width, height, Minecraft.ON_OSX);
             width /= 2;
             height /= 2;
         }
