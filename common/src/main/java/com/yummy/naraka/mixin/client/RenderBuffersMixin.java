@@ -6,7 +6,7 @@ import com.yummy.naraka.client.NarakaRenderTypes;
 import com.yummy.naraka.client.RenderTypeGroup;
 import com.yummy.naraka.client.renderer.BufferSourceExtension;
 import com.yummy.naraka.client.renderer.NarakaRenderBuffers;
-import com.yummy.naraka.compat.IrisCompat;
+import com.yummy.naraka.client.util.IrisCompat;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderBuffers;
 import net.minecraft.client.renderer.RenderType;

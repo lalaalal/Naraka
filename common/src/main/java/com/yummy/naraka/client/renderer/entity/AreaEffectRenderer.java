@@ -5,7 +5,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.yummy.naraka.client.NarakaRenderTypes;
 import com.yummy.naraka.client.NarakaTextures;
 import com.yummy.naraka.client.renderer.NarakaRenderBuffers;
-import com.yummy.naraka.compat.IrisCompat;
+import com.yummy.naraka.client.util.IrisCompat;
 import com.yummy.naraka.util.NarakaUtils;
 import com.yummy.naraka.world.entity.AreaEffect;
 import com.yummy.naraka.world.entity.AreaShape;

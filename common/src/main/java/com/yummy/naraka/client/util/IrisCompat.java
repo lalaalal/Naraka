@@ -1,4 +1,4 @@
-package com.yummy.naraka.compat;
+package com.yummy.naraka.client.util;
 
 import com.yummy.naraka.Platform;
 import net.irisshaders.iris.api.v0.IrisApi;

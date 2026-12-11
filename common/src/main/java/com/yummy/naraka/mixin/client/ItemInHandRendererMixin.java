@@ -1,7 +1,7 @@
 package com.yummy.naraka.mixin.client;
 
 import com.yummy.naraka.client.renderer.NarakaRenderBuffers;
-import com.yummy.naraka.compat.IrisCompat;
+import com.yummy.naraka.client.util.IrisCompat;
 import net.minecraft.client.renderer.ItemInHandRenderer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;

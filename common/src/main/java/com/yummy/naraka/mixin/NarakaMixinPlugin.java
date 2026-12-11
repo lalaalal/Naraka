@@ -1,7 +1,7 @@
 package com.yummy.naraka.mixin;
 
-import com.yummy.naraka.compat.IrisCompat;
-import com.yummy.naraka.compat.SodiumCompat;
+import com.yummy.naraka.client.util.IrisCompat;
+import com.yummy.naraka.client.util.SodiumCompat;
 import org.objectweb.asm.tree.ClassNode;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
