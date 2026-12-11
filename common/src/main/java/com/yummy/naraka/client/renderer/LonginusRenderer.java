@@ -12,6 +12,7 @@ import com.yummy.naraka.client.util.NarakaRenderUtils;
 import net.minecraft.client.renderer.RenderPassLayouts;
 
 import java.util.Objects;
+import java.util.Optional;
 
 public class LonginusRenderer {
     private final RenderTarget longinusTarget;
@@ -21,7 +22,7 @@ public class LonginusRenderer {
     }
 
     public void executeLonginus(NarakaPreparedFrameExtension narakaPreparedFrameExtension, RenderTarget mainTarget) {
-        NarakaRenderUtils.executeNarakaPhase("Longinus", narakaPreparedFrameExtension, mainTarget, longinusTarget, RenderTypeGroup.LONGINUS);
+        NarakaRenderUtils.executeNarakaPhase("Longinus", narakaPreparedFrameExtension, mainTarget, longinusTarget, RenderTypeGroup.LONGINUS, Optional.empty());
     }
 
     public void executeBlitLonginus(RenderTarget mainTarget) {
