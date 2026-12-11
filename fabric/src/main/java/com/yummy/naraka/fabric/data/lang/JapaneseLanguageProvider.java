@@ -70,6 +70,8 @@ public class JapaneseLanguageProvider extends NarakaLanguageProviders {
         addConfig(NarakaConfig.CLIENT.oreSeeThroughRange, "鉱石の透過の範囲");
         addConfig(NarakaConfig.CLIENT.cameraShakingSpeed, "カメラの揺れ速度");
         addConfig(NarakaConfig.CLIENT.cameraShakingStrength, "カメラの揺れ強度");
+        addConfig(NarakaConfig.CLIENT.chromaticAberrationMultiplier, "色収差の強度");
+        addConfig(NarakaConfig.CLIENT.bloomMultiplier, "ブルームの強度");
         add(LanguageKey.CONFIG_ORE_COLOR, "鉱石の輪郭の色");
         add(LanguageKey.CONFIG_ORE_COLOR_WRONG, "不正な形式です！");
 
