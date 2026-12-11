@@ -5,7 +5,6 @@ import com.yummy.naraka.client.NarakaTextures;
 import com.yummy.naraka.client.model.AbstractHerobrineModel;
 import com.yummy.naraka.client.renderer.entity.ShadowHerobrineRenderer;
 import com.yummy.naraka.client.renderer.entity.state.ShadowHerobrineRenderState;
-import com.yummy.naraka.config.NarakaConfig;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.rendertype.RenderType;
@@ -22,9 +21,8 @@ public class ShadowHerobrineHeadLayer extends RenderLayer<ShadowHerobrineRenderS
         if (renderState.finalModel)
             return;
         poseStack.pushPose();
-        int color = NarakaConfig.CLIENT.shadowHerobrineColor.getValue().pack();
         RenderType renderType = RenderTypes.entityCutout(NarakaTextures.SHADOW_HEROBRINE_HEAD);
-        submitNodeCollector.submitModel(getParentModel(), renderState, poseStack, renderType, packedLight, OverlayTexture.NO_OVERLAY, color, null, renderState.outlineColor);
+        submitNodeCollector.submitModel(getParentModel(), renderState, poseStack, renderType, packedLight, OverlayTexture.NO_OVERLAY, ShadowHerobrineRenderer.SHADOW_COLOR.pack(), null, renderState.outlineColor);
         poseStack.popPose();
     }
 }

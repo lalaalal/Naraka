@@ -8,7 +8,7 @@ import com.yummy.naraka.client.model.AbstractHerobrineModel;
 import com.yummy.naraka.client.model.FinalHerobrineModel;
 import com.yummy.naraka.client.model.HerobrineModel;
 import com.yummy.naraka.client.renderer.entity.state.ShadowHerobrineRenderState;
-import com.yummy.naraka.config.NarakaConfig;
+import com.yummy.naraka.util.Color;
 import com.yummy.naraka.world.entity.ShadowHerobrine;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -17,6 +17,8 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 
 public class ShadowHerobrineRenderer extends AbstractHerobrineRenderer<ShadowHerobrine, ShadowHerobrineRenderState, AbstractHerobrineModel<ShadowHerobrineRenderState>> {
+    public static final Color SHADOW_COLOR = Color.of(0);
+
     public ShadowHerobrineRenderer(EntityRendererProvider.Context context) {
         super(context, defaultModel(context, HerobrineModel::new), finalModel(context, FinalHerobrineModel::new), 0.5f);
     }
@@ -61,6 +63,6 @@ public class ShadowHerobrineRenderer extends AbstractHerobrineRenderer<ShadowHer
 
     @Override
     protected int getModelTint(ShadowHerobrineRenderState renderState) {
-        return NarakaConfig.CLIENT.shadowHerobrineColor.getValue().withAlpha(renderState.alpha).pack();
+        return SHADOW_COLOR.withAlpha(renderState.alpha).pack();
     }
 }
