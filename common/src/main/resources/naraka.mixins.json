@@ -8,6 +8,7 @@
     "client.BossHealthOverlayMixin",
     "client.CameraMixin",
     "client.ClientHandshakePacketListenerImplMixin",
+    "client.CloudRendererMixin",
     "client.CompassAngleStateMixin",
     "client.CraftingRecipeBookComponentMixin",
     "client.CuboidItemModelWrapperMixin",
