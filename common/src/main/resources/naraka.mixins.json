@@ -15,7 +15,6 @@
     "client.EntityRenderDispatcherMixin",
     "client.FlameFeatureRendererMixin",
     "client.FlameFeatureSubmitMixin",
-    "client.FogRendererMixin",
     "client.GameRendererMixin",
     "client.HiddenOreRendererMixin",
     "client.HoneyFallAndLandProviderMixin",

@@ -2,7 +2,6 @@ package com.yummy.naraka.client.event;
 
 import com.yummy.naraka.client.NarakaClientContext;
 import com.yummy.naraka.client.NarakaClientServices;
-import com.yummy.naraka.client.renderer.WhiteFogRenderHelper;
 import com.yummy.naraka.config.Configuration;
 import com.yummy.naraka.config.NarakaConfig;
 import com.yummy.naraka.core.component.NarakaDataComponentTypes;
@@ -64,7 +63,6 @@ public class NarakaClientEvents {
 
     private static void onClientTick(Minecraft minecraft) {
         ComponentStyles.RAINBOW_COLOR.updateColor();
-        WhiteFogRenderHelper.tick();
         contextTick(NarakaClientContext.CAMERA_SHAKE_TICK);
     }
 
