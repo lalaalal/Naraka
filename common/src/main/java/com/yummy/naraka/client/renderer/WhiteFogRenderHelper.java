@@ -5,6 +5,7 @@ import net.minecraft.client.renderer.fog.FogData;
 import net.minecraft.util.Mth;
 import org.joml.Vector4f;
 
+@Deprecated
 public class WhiteFogRenderHelper {
     private static final int MAX_WHITE_SCREEN_TICK = 20;
 

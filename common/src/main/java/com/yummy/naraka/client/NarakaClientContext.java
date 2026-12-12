@@ -8,6 +8,7 @@ public final class NarakaClientContext {
     private static final List<Configuration.ConfigValue<?>> CONTEXTS = new ArrayList<>();
 
     public static final Configuration.ConfigValue<Boolean> ENABLE_HEROBRINE_SKY = context(false);
+    @Deprecated
     public static final Configuration.ConfigValue<Boolean> ENABLE_WHITE_SCREEN = context(false);
     public static final Configuration.ConfigValue<Integer> CAMERA_SHAKE_TICK = context(0);
     public static final Configuration.ConfigValue<Set<UUID>> HEROBRINE_MUSIC_SOURCES = context(new HashSet<>());

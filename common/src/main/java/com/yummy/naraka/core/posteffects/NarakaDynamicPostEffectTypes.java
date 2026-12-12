@@ -35,6 +35,14 @@ public class NarakaDynamicPostEffectTypes {
             () -> RyoikiTenkaiConfig.gray(50, 10)
     );
 
+    public static final HolderProxy<DynamicPostEffectType<?>, DynamicPostEffectType<GlitchConfig>> GLITCH = register(
+            NarakaPostEffects.GLITCH,
+            GlitchConfig.MAP_CODEC,
+            GlitchConfig.STREAM_CODEC,
+            GlitchConfig.class,
+            () -> GlitchConfig.DEFAULT
+    );
+
     private static <T extends PostEffectConfig> HolderProxy<DynamicPostEffectType<?>, DynamicPostEffectType<T>> register(Identifier id, MapCodec<T> codec, StreamCodec<? super RegistryFriendlyByteBuf, T> streamCodec, Class<T> type, Supplier<T> defaultConfig) {
         return RegistryProxy.register(NarakaRegistries.Keys.DYNAMIC_POST_EFFECT_TYPE, id, () -> new DynamicPostEffectType<>(id, codec, streamCodec, type, defaultConfig));
     }

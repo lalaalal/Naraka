@@ -56,8 +56,7 @@ public final class NarakaGameEvents {
     private static void syncPlayerEntityData(ServerPlayer player) {
         EntityDataHelper.syncEntityData(player);
         CustomPacketPayload payload = new NarakaClientboundEventPacket(
-                NarakaClientboundEventPacket.Event.STOP_HEROBRINE_SKY,
-                NarakaClientboundEventPacket.Event.STOP_WHITE_FOG
+                NarakaClientboundEventPacket.Event.STOP_HEROBRINE_SKY
         );
         NetworkManager.clientbound().send(player, payload);
     }

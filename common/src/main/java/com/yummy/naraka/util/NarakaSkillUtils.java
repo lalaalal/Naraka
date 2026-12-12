@@ -2,6 +2,7 @@ package com.yummy.naraka.util;
 
 import com.yummy.naraka.NarakaMod;
 import com.yummy.naraka.core.posteffects.ChromaticAberrationConfig;
+import com.yummy.naraka.core.posteffects.GlitchConfig;
 import com.yummy.naraka.core.posteffects.NarakaPostEffects;
 import com.yummy.naraka.core.posteffects.RyoikiTenkaiConfig;
 import com.yummy.naraka.network.NetworkManager;
@@ -150,6 +151,13 @@ public class NarakaSkillUtils {
         );
         registerPostEffectRemoveJob(player, NarakaPostEffects.CHROMATIC_ABERRATION, config.duration());
         player.sendPostEffects();
+    }
+
+    public static void sendGlitch(ServerPlayer player, GlitchConfig config) {
+        player.addPostEffect(NarakaPostEffects.GLITCH);
+        NetworkManager.clientbound().send(player, new PostEffectConfigPacket(config));
+
+        registerPostEffectRemoveJob(player, NarakaPostEffects.GLITCH, config.duration());
     }
 
     public static void registerPostEffectRemoveJob(ServerPlayer player, Identifier id, float duration) {

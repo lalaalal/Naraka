@@ -3,6 +3,7 @@ package com.yummy.naraka.world.entity;
 import com.yummy.naraka.config.NarakaConfig;
 import com.yummy.naraka.core.component.NarakaDataComponentTypes;
 import com.yummy.naraka.core.particles.NarakaFlameParticleOption;
+import com.yummy.naraka.core.posteffects.GlitchConfig;
 import com.yummy.naraka.event.EntityEvents;
 import com.yummy.naraka.network.NetworkManager;
 import com.yummy.naraka.network.packet.NarakaClientboundEntityEventPacket;
@@ -53,6 +54,7 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import org.joml.Vector2f;
 import org.jspecify.annotations.Nullable;
 
 import java.util.*;
@@ -526,9 +528,16 @@ public class Herobrine extends AbstractHerobrine {
     }
 
     private void sendStopPacket(ServerPlayer serverPlayer) {
+        NarakaSkillUtils.sendGlitch(
+                serverPlayer,
+                new GlitchConfig(40, 0.25f,
+                        new Vector2f(2, 12), new Vector2f(10, 40)
+                )
+        );
+        level().playSound(null, this, SoundEvents.SCULK_SHRIEKER_SHRIEK, SoundSource.HOSTILE);
+
         CustomPacketPayload packet = new NarakaClientboundEventPacket(
-                NarakaClientboundEventPacket.Event.STOP_HEROBRINE_SKY,
-                NarakaClientboundEventPacket.Event.STOP_WHITE_FOG
+                NarakaClientboundEventPacket.Event.STOP_HEROBRINE_SKY
         );
         CustomPacketPayload entityEventPacket = new NarakaClientboundEntityEventPacket(
                 NarakaClientboundEntityEventPacket.Event.STOP_BOSS_MUSIC,

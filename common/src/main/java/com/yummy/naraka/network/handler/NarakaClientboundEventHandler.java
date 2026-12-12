@@ -32,8 +32,6 @@ public class NarakaClientboundEventHandler {
     private static final Map<NarakaClientboundEventPacket.Event, Runnable> EVENT_MAP = Map.of(
             NarakaClientboundEventPacket.Event.START_HEROBRINE_SKY, NarakaClientboundEventHandler::startHerobrineSky,
             NarakaClientboundEventPacket.Event.STOP_HEROBRINE_SKY, NarakaClientboundEventHandler::stopHerobrineSky,
-            NarakaClientboundEventPacket.Event.START_WHITE_SCREEN, NarakaClientboundEventHandler::startWhiteScreen,
-            NarakaClientboundEventPacket.Event.STOP_WHITE_FOG, NarakaClientboundEventHandler::stopWhiteScreen,
             NarakaClientboundEventPacket.Event.SHAKE_CAMERA, NarakaClientboundEventHandler::shakeCamera
     );
 
@@ -99,14 +97,6 @@ public class NarakaClientboundEventHandler {
 
     private static void stopHerobrineSky() {
         NarakaClientContext.ENABLE_HEROBRINE_SKY.set(false);
-    }
-
-    private static void startWhiteScreen() {
-        NarakaClientContext.ENABLE_WHITE_SCREEN.set(true);
-    }
-
-    private static void stopWhiteScreen() {
-        NarakaClientContext.ENABLE_WHITE_SCREEN.set(false);
     }
 
     private static void shakeCamera() {

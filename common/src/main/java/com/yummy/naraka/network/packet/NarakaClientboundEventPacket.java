@@ -32,8 +32,6 @@ public record NarakaClientboundEventPacket(List<Event> events) implements Custom
     public enum Event implements StringRepresentable {
         START_HEROBRINE_SKY,
         STOP_HEROBRINE_SKY,
-        START_WHITE_SCREEN,
-        STOP_WHITE_FOG,
         SHAKE_CAMERA;
 
         public static final Codec<Event> CODEC = StringRepresentable.fromEnum(Event::values);
