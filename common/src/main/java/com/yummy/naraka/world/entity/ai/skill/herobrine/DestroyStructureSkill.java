@@ -67,13 +67,13 @@ public class DestroyStructureSkill extends AttackSkill<Herobrine> {
 
         runAt(95, () -> {
             for (ServerPlayer player : mob.players()) {
-                NarakaSkillUtils.sendHurtChromaticAberration(player, ChromaticAberrationConfig.DEFAULT);
+                NarakaSkillUtils.sendHurtChromaticAberration(player, ChromaticAberrationConfig.STRONG);
             }
             level.addFreshEntity(new LonginusPillar(level, mob.position()));
             level.playSound(null, mob, SoundEvents.END_PORTAL_SPAWN, SoundSource.AMBIENT);
+            mob.fixTimeAndWeather(level);
         });
 
-        runAt(140, () -> mob.fixTimeAndWeather(level));
         runAt(160, this::startPhase3);
         runAt(240, () -> hurtEntities(level, this::checkTarget, 5));
         runAt(240, () -> mob.setDeltaMovement(0, -0.5, 0));

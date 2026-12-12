@@ -29,7 +29,7 @@ public class RyoikiTenkaiUniformLayout extends UniformLayout<RyoikiTenkaiConfig>
     }
 
     @Override
-    protected void readConfig(RyoikiTenkaiConfig config) {
+    protected void prepare(RyoikiTenkaiConfig config) {
         this.config = config;
         this.delta = 1;
     }

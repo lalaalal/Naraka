@@ -42,7 +42,9 @@ public abstract class PostChainMixin {
 
     @ModifyExpressionValue(method = "process", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/PostChain$TargetBundle;of(Lnet/minecraft/resources/Identifier;Lcom/mojang/blaze3d/resource/ResourceHandle;)Lnet/minecraft/client/renderer/PostChain$TargetBundle;"))
     private PostChain.TargetBundle modifyTargetBundle(PostChain.TargetBundle original, @Local(argsOnly = true, name = "mainTarget") RenderTarget mainTarget, @Local(name = "frame") FrameGraphBuilder frame) {
-        RenderTarget ryoikiMaskTarget = NarakaRenderComponentAccess.naraka$get().naraka$getRenderTargets().ryoikiMask;
-        return new PostChainTargetBundle(frame.importExternal("main", mainTarget), frame.importExternal("ryoiki_mask", ryoikiMaskTarget));
+        return new PostChainTargetBundle(
+                frame,
+                mainTarget,
+                NarakaRenderComponentAccess.naraka$get().naraka$getRenderTargets());
     }
 }

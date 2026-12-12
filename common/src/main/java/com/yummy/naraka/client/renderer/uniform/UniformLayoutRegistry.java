@@ -46,9 +46,9 @@ public class UniformLayoutRegistry implements AutoCloseable {
         this.uniformLayouts.put(uniformLayout.type(), uniformLayout);
     }
 
-    public void setConfig(long gameTime, PostEffectConfig config) {
+    public void prepare(long gameTime, PostEffectConfig config) {
         if (uniformLayouts.containsKey(config.type())) {
-            uniformLayouts.get(config.type()).setConfig(gameTime, config);
+            uniformLayouts.get(config.type()).prepare(gameTime, config);
         }
     }
 

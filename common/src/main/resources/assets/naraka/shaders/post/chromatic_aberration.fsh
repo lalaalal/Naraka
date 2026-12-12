@@ -4,10 +4,10 @@
 uniform sampler2D InSampler;
 
 layout(std140) uniform ChromaticAberrationConfig {
-    uniform float time;
-    uniform float intensity;
-    uniform float distortion;
-    uniform float zoom;
+    float time;
+    float intensity;
+    float distortion;
+    float zoom;
 };
 
 layout (location = 0) in vec2 texCoord;

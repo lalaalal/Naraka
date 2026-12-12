@@ -5,7 +5,7 @@ uniform sampler2D InSampler;
 uniform sampler2D RyoikiMaskSampler;
 
 layout(std140) uniform RyoikiGrayConfig {
-    uniform float delta;
+    float delta;
 };
 
 layout (location = 0) in vec2 texCoord;

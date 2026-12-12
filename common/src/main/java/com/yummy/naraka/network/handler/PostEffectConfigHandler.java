@@ -8,7 +8,7 @@ import net.minecraft.client.Minecraft;
 public class PostEffectConfigHandler {
     public static void handle(PostEffectConfigPacket packet, NetworkManager.Context context) {
         Minecraft.getInstance().execute(() -> {
-            UniformLayoutRegistry.getInstance().setConfig(context.player().tickCount, packet.config());
+            UniformLayoutRegistry.getInstance().prepare(context.player().tickCount, packet.config());
         });
     }
 }

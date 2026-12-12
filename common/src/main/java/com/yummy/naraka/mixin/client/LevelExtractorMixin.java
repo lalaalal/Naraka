@@ -6,6 +6,7 @@ import com.yummy.naraka.client.init.DimensionSkyRendererRegistry;
 import com.yummy.naraka.client.renderer.DimensionTypeProvider;
 import com.yummy.naraka.client.renderer.HiddenOreRenderState;
 import com.yummy.naraka.client.renderer.LevelRenderStateExtension;
+import com.yummy.naraka.client.util.IrisCompat;
 import com.yummy.naraka.config.NarakaConfig;
 import com.yummy.naraka.tags.ConventionalTags;
 import com.yummy.naraka.util.Color;
@@ -62,8 +63,11 @@ public abstract class LevelExtractorMixin {
 
     @ModifyExpressionValue(method = "extract", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/ARGB;colorFromVector4f(Lorg/joml/Vector4fc;)I"))
     private int modifyCloudColor(int original) {
-        if (NarakaClientContext.ENABLE_HEROBRINE_SKY.getValue())
+        if (NarakaClientContext.ENABLE_HEROBRINE_SKY.getValue()) {
+            if (IrisCompat.isShaderPackInUse())
+                return -1;
             return 0x50ffffff;
+        }
         return original;
     }
 

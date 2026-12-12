@@ -13,7 +13,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 
 public class LonginusPillar extends Entity {
-    private final int lifetime = 60;
+    private final int lifetime = 50;
     private final float initialSize = 1f;
     private float size = initialSize;
     private float prevSize = initialSize;

@@ -5,7 +5,7 @@ uniform sampler2D MaskSampler;
 uniform sampler2D BloomSampler;
 
 layout(std140) uniform BloomConfig {
-    uniform float intensity;
+    float intensity;
 };
 
 layout (location = 0) in vec2 texCoord;

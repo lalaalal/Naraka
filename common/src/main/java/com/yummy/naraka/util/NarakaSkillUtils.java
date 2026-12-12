@@ -141,7 +141,7 @@ public class NarakaSkillUtils {
         NetworkManager.clientbound().send(player, new PostEffectConfigPacket(config));
         NetworkManager.clientbound().send(player, new SoundControlPacket(SoundSource.MASTER, 0.1f, 10, FloatInterpolation.FAST_STEP_IN));
         NarakaServices.SERVER_JOB_MANAGER.register(
-                NarakaMod.identifier(player.getId() + ".volume.master.increase"),
+                NarakaMod.identifier(player.getPlainTextName() + ".volume.master.increase"),
                 JobManager.createSimple(
                         10,
                         _ -> NetworkManager.clientbound()
@@ -154,11 +154,16 @@ public class NarakaSkillUtils {
 
     public static void registerPostEffectRemoveJob(ServerPlayer player, Identifier id, float duration) {
         NarakaServices.SERVER_JOB_MANAGER.register(
-                NarakaMod.identifier(player.getId() + ".post_effect." + id.getPath() + ".remove"),
+                NarakaMod.identifier(player.getPlainTextName() + ".post_effect." + id.getPath() + ".remove"),
                 JobManager.createSimple(
                         Mth.ceil(duration),
                         _ -> player.removePostEffect(id)
                 )
         );
+    }
+
+    public static void registerPostEffectRemoveJobs(List<ServerPlayer> players, Identifier id, float duration) {
+        for (ServerPlayer player : players)
+            registerPostEffectRemoveJob(player, id, duration);
     }
 }

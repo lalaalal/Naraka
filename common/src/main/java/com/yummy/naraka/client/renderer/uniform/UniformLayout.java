@@ -36,11 +36,11 @@ public abstract class UniformLayout<T extends PostEffectConfig> implements AutoC
         return uniformName;
     }
 
-    protected abstract void readConfig(T config);
+    protected abstract void prepare(T config);
 
-    public final void setConfig(long startGameTime, PostEffectConfig config) {
+    public final void prepare(long startGameTime, PostEffectConfig config) {
         if (config.type() == this.type())
-            readConfig(type.cast(config));
+            prepare(type.cast(config));
         this.startGameTime = startGameTime;
     }
 
@@ -54,6 +54,10 @@ public abstract class UniformLayout<T extends PostEffectConfig> implements AutoC
         try (MemoryStack stack = MemoryStack.stackPush()) {
             RenderSystem.getDevice().createCommandEncoder().writeToBuffer(buffer.slice(), getBuffer(stack));
         }
+    }
+
+    protected void beforeApply() {
+
     }
 
     public void setUniform(RenderPass renderPass) {
