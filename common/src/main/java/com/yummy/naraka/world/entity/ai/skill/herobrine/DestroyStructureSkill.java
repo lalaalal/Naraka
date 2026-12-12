@@ -58,7 +58,6 @@ public class DestroyStructureSkill extends AttackSkill<Herobrine> {
 
     @Override
     protected void tickAlways(ServerLevel level, @Nullable LivingEntity target) {
-        runAt(10, mob::startHerobrineSky);
         runAt(25, () -> mob.playStaticAnimation(HerobrineAnimationIdentifiers.PREPARE_PHASE_3, 95, false, true));
 
         runAt(80, () -> mob.setNoGravity(true));
@@ -71,6 +70,7 @@ public class DestroyStructureSkill extends AttackSkill<Herobrine> {
             }
             level.addFreshEntity(new LonginusPillar(level, mob.position()));
             level.playSound(null, mob, SoundEvents.END_PORTAL_SPAWN, SoundSource.AMBIENT);
+            mob.startHerobrineSky();
             mob.fixTimeAndWeather(level);
         });
 
