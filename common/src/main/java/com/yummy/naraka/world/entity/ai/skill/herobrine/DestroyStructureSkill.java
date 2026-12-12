@@ -2,16 +2,19 @@ package com.yummy.naraka.world.entity.ai.skill.herobrine;
 
 import com.yummy.naraka.config.NarakaConfig;
 import com.yummy.naraka.core.particles.NarakaFlameParticleOption;
+import com.yummy.naraka.core.posteffects.ChromaticAberrationConfig;
 import com.yummy.naraka.util.NarakaSkillUtils;
 import com.yummy.naraka.util.NarakaUtils;
 import com.yummy.naraka.world.entity.AbstractHerobrine;
 import com.yummy.naraka.world.entity.Herobrine;
+import com.yummy.naraka.world.entity.LonginusPillar;
 import com.yummy.naraka.world.entity.ai.skill.AttackSkill;
 import com.yummy.naraka.world.entity.ai.skill.Skill;
 import com.yummy.naraka.world.entity.animation.HerobrineAnimationIdentifiers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
@@ -55,12 +58,20 @@ public class DestroyStructureSkill extends AttackSkill<Herobrine> {
 
     @Override
     protected void tickAlways(ServerLevel level, @Nullable LivingEntity target) {
+        runAt(10, mob::startHerobrineSky);
         runAt(25, () -> mob.playStaticAnimation(HerobrineAnimationIdentifiers.PREPARE_PHASE_3, 95, false, true));
 
         runAt(80, () -> mob.setNoGravity(true));
-        runAt(85, mob::startWhiteScreen);
         runAt(87, () -> mob.setDeltaMovement(0, 0.6, 0));
         runBetween(85, 100, () -> reduceSpeed(0.75));
+
+        runAt(95, () -> {
+            for (ServerPlayer player : mob.players()) {
+                NarakaSkillUtils.sendHurtChromaticAberration(player, ChromaticAberrationConfig.DEFAULT);
+            }
+            level.addFreshEntity(new LonginusPillar(level, mob.position()));
+            level.playSound(null, mob, SoundEvents.END_PORTAL_SPAWN, SoundSource.AMBIENT);
+        });
 
         runAt(140, () -> mob.fixTimeAndWeather(level));
         runAt(160, this::startPhase3);
@@ -83,7 +94,7 @@ public class DestroyStructureSkill extends AttackSkill<Herobrine> {
         if (positions.isEmpty()) {
             radius += 5;
             determinePositions(level);
-            destroyCount *= 2;
+            destroyCount = Math.min(destroyCount * 2, 20);
         } else {
             for (int i = 0; i < destroyCount; i++) {
                 int randomIndex = mob.getRandom().nextInt(positions.size());
@@ -136,8 +147,6 @@ public class DestroyStructureSkill extends AttackSkill<Herobrine> {
     }
 
     protected void startPhase3() {
-        mob.stopWhiteScreen();
-        mob.startHerobrineSky();
         mob.sendMusic(3);
         mob.setFinalModel(true);
         mob.playStaticAnimation(HerobrineAnimationIdentifiers.ENTER_PHASE_3, 120, false, true);

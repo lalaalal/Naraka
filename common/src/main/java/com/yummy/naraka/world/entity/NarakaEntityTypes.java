@@ -166,6 +166,15 @@ public class NarakaEntityTypes {
                     .noSave()
     );
 
+    public static final HolderProxy<EntityType<?>, EntityType<LonginusPillar>> LONGINUS_PILLAR = register(
+            "longinus_pillar",
+            EntityType.Builder.<LonginusPillar>of(LonginusPillar::new, MobCategory.MISC)
+                    .fireImmune()
+                    .sized(0, 0)
+                    .noSave()
+    );
+
+    @SuppressWarnings("NullableProblems")
     private static <T extends Entity> HolderProxy<EntityType<?>, EntityType<T>> register(String name, EntityType.Builder<T> builder) {
         return RegistryProxy.register(Registries.ENTITY_TYPE, name, () -> builder.build(createKey(name)));
     }

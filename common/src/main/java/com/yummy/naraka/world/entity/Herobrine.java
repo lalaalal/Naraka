@@ -517,20 +517,6 @@ public class Herobrine extends AbstractHerobrine {
         level.resetWeatherCycle();
     }
 
-    public void startWhiteScreen() {
-        NarakaClientboundEventPacket packet = new NarakaClientboundEventPacket(
-                NarakaClientboundEventPacket.Event.START_WHITE_SCREEN
-        );
-        NetworkManager.clientbound().send(bossEvent.getPlayers(), packet);
-    }
-
-    public void stopWhiteScreen() {
-        NarakaClientboundEventPacket packet = new NarakaClientboundEventPacket(
-                NarakaClientboundEventPacket.Event.STOP_WHITE_FOG
-        );
-        NetworkManager.clientbound().send(bossEvent.getPlayers(), packet);
-    }
-
     @Override
     public void stopSeenByPlayer(ServerPlayer serverPlayer) {
         super.stopSeenByPlayer(serverPlayer);

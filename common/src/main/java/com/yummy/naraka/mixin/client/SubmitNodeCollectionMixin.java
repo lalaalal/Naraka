@@ -58,7 +58,7 @@ public abstract class SubmitNodeCollectionMixin implements FeatureRenderPhaseExt
 
     @Inject(method = "submitModel", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/rendertype/RenderTypes;waterMask()Lnet/minecraft/client/renderer/rendertype/RenderType;"), cancellable = true)
     private <S> void submitNarakaPhasesOnModel(Model<? super S> model, S state, PoseStack poseStack, RenderType renderType, int lightCoords, int overlayCoords, int tintedColor, @Nullable UvMapping uvMapping, int outlineColor, CallbackInfo ci, @Local(name = "submit") ModelFeatureRenderer.Submit<S> submit) {
-        naraka$findMatch(renderType).ifPresent(renderTypeGroup -> {
+        naraka$findMatch(IrisCompat.unwrapIrisRenderType(renderType)).ifPresent(renderTypeGroup -> {
             naraka$getPhase(renderTypeGroup).submit(submit);
             ci.cancel();
         });

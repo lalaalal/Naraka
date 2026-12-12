@@ -59,18 +59,18 @@ public class HerobrineRenderer extends AbstractHerobrineRenderer<Herobrine, Hero
     @Override
     public void submit(HerobrineRenderState renderState, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState cameraRenderState) {
         if (renderState.dead)
-            submitChzzk(renderState, poseStack, submitNodeCollector, NarakaRenderTypes.longinusCutout(getTextureLocation(renderState)), 1, 10);
+            submitChzzk(renderState, poseStack, submitNodeCollector, NarakaRenderTypes.longinusCutout(getTextureLocation(renderState)), 10);
         super.submit(renderState, poseStack, submitNodeCollector, cameraRenderState);
     }
 
-    private void submitChzzk(HerobrineRenderState renderState, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, RenderType renderType, int order, int tickOffset) {
+    private void submitChzzk(HerobrineRenderState renderState, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, RenderType renderType, int tickOffset) {
         poseStack.pushPose();
         dyingModel.applyHeadRotation(renderState);
         dyingModel.setupChzzkAnim(renderState.chzzkAnimationState, renderState.ageInTicks + tickOffset);
         this.setupRotations(renderState, poseStack, renderState.bodyRot, renderState.scale);
         poseStack.scale(-0.935f, -0.935f, 0.935f);
         poseStack.translate(0, -1.501F, 0);
-        submitNodeCollector.order(order).submitModelPart(
+        submitNodeCollector.order(1).submitModelPart(
                 dyingModel.root(),
                 poseStack,
                 renderType,

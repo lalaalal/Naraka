@@ -1,15 +1,15 @@
 package com.yummy.naraka.client.renderer.entity;
 
 import com.yummy.naraka.client.core.ClientRegistryProxy;
+import com.yummy.naraka.core.registries.HolderProxy;
 import com.yummy.naraka.world.entity.NarakaEntityTypes;
 import net.minecraft.client.core.registries.ClientRegistries;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.core.Holder;
-import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 
 public class NarakaEntityRendererProviders {
+    @SuppressWarnings("NullableProblems")
     public static void initialize() {
         register(NarakaEntityTypes.HEROBRINE, HerobrineRenderer::new);
         register(NarakaEntityTypes.ORIGIN_HEROBRINE, OriginHerobrineRenderer::new);
@@ -34,15 +34,11 @@ public class NarakaEntityRendererProviders {
         register(NarakaEntityTypes.SHINY_EFFECT, ShinyEffectRenderer::new);
         register(NarakaEntityTypes.AREA_EFFECT, AreaEffectRenderer::new);
         register(NarakaEntityTypes.NARAKA_PORTAL, NarakaPortalRenderer::new);
+
+        register(NarakaEntityTypes.LONGINUS_PILLAR, LonginusPillarRenderer::new);
     }
 
-    private static <T extends Entity> void register(Holder<EntityType<?>> type, EntityRendererProvider<T> provider) {
-        ClientRegistryProxy.register(ClientRegistries.ENTITY_RENDERER, id(type), () -> provider);
-    }
-
-    private static Identifier id(Holder<EntityType<?>> type) {
-        return type.unwrapKey()
-                .orElseThrow()
-                .identifier();
+    private static <T extends Entity, D extends T> void register(HolderProxy<EntityType<?>, EntityType<D>> type, EntityRendererProvider<T> provider) {
+        ClientRegistryProxy.register(ClientRegistries.ENTITY_RENDERER, type.key().identifier(), () -> provider);
     }
 }
