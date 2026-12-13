@@ -32,8 +32,8 @@ public class SoundControlHandler {
         @Override
         public void tick(Minecraft instance) {
             SoundManager soundManager = instance.getSoundManager();
-            float delta = Math.clamp(tickCount / (float) packet.duration(), 0, 1);
-            float currentVolume = packet.interpolate(delta, startVolume);
+            float t = Math.clamp(tickCount / (float) packet.duration(), 0, 1);
+            float currentVolume = packet.interpolate(t, startVolume);
             soundManager.updateCategoryVolume(packet.source(), currentVolume);
             tickCount += 1;
         }

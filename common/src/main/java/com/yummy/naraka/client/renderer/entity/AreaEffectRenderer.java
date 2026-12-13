@@ -6,7 +6,8 @@ import com.yummy.naraka.client.NarakaRenderTypes;
 import com.yummy.naraka.client.NarakaTextures;
 import com.yummy.naraka.client.renderer.entity.state.AreaEffectRenderState;
 import com.yummy.naraka.client.util.IrisCompat;
-import com.yummy.naraka.util.NarakaUtils;
+import com.yummy.naraka.util.EasingFunction;
+import com.yummy.naraka.util.Interpolation;
 import com.yummy.naraka.world.entity.AreaEffect;
 import com.yummy.naraka.world.entity.AreaShape;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -68,7 +69,7 @@ public class AreaEffectRenderer extends EntityRenderer<AreaEffect, AreaEffectRen
 
     @Override
     public void submit(AreaEffectRenderState renderState, PoseStack poseStack, SubmitNodeCollector nodeCollector, CameraRenderState cameraRenderState) {
-        int alpha = (int) NarakaUtils.interpolate(renderState.ageInTicks / renderState.lifetime, 0, renderState.maxAlpha, NarakaUtils::fadeInOut);
+        int alpha = (int) Interpolation.interpolate(renderState.ageInTicks / renderState.lifetime, 0, renderState.maxAlpha, EasingFunction.ARCH_OUT);
         poseStack.pushPose();
         nodeCollector.order(renderState.index).submitCustomGeometry(poseStack, getRenderType(renderState), render(renderState, alpha));
         poseStack.popPose();

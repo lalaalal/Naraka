@@ -50,7 +50,7 @@ public record SoundControlPacket(SoundSource source, float targetVolume, int dur
         return TYPE;
     }
 
-    public float interpolate(float delta, float startVolume) {
-        return interpolation.interpolate(delta, startVolume, targetVolume);
+    public float interpolate(float t, float startVolume) {
+        return interpolation.apply(t, startVolume, targetVolume);
     }
 }

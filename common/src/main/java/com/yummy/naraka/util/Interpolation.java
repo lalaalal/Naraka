@@ -4,37 +4,40 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Quaternionf;
 import org.joml.Quaternionfc;
+import org.joml.Vector3f;
+import org.joml.Vector3fc;
 
-import java.util.function.Function;
-
+/**
+ * Use {@link FloatInterpolation} for float
+ */
 public interface Interpolation<T> {
-    Interpolation<Float> F_LINEAR = Mth::lerp;
-    Interpolation<Float> F_FAST_STEP_IN = fastStepIn(NarakaUtils::fastStepIn, F_LINEAR);
-    Interpolation<Float> F_FAST_STEP_OUT = fastStepIn(NarakaUtils::fastStepOut, F_LINEAR);
+    Interpolation<Vec3> VEC3_LINEAR = Mth::lerp;
+    Interpolation<Vec3> VEC3_EASE_OUT = VEC3_LINEAR.withEasing(EasingFunction.EASE_OUT);
+    Interpolation<Vec3> VEC3_EASE_IN = VEC3_LINEAR.withEasing(EasingFunction.EASE_IN);
 
-    Interpolation<Vec3> V_LINEAR = Mth::lerp;
-    Interpolation<Vec3> V_FAST_STEP_IN = fastStepIn(NarakaUtils::fastStepIn, V_LINEAR);
-    Interpolation<Vec3> V_FAST_STEP_OUT = fastStepOut(NarakaUtils::fastStepOut, V_LINEAR);
+    Interpolation<Vector3fc> VECTOR3F_LINEAR = (t, from, to) -> from.lerp(to, t, new Vector3f());
+    Interpolation<Vector3fc> VECTOR3F_EASE_OUT = VECTOR3F_LINEAR.withEasing(EasingFunction.EASE_OUT);
+    Interpolation<Vector3fc> VECTOR3F_EASE_IN = VECTOR3F_LINEAR.withEasing(EasingFunction.EASE_IN);
 
-    Interpolation<Quaternionfc> Q_LINEAR = (delta, from, to) -> from.slerp(to, delta, new Quaternionf());
-    Interpolation<Quaternionfc> Q_FAST_STEP_IN = fastStepIn(NarakaUtils::fastStepIn, Q_LINEAR);
-    Interpolation<Quaternionfc> Q_FAST_STEP_OUT = fastStepOut(NarakaUtils::fastStepOut, Q_LINEAR);
+    Interpolation<Quaternionfc> Q_LINEAR = (alpha, from, to) -> from.slerp(to, alpha, new Quaternionf());
+    Interpolation<Quaternionfc> Q_EASE_OUT = Q_LINEAR.withEasing(EasingFunction.EASE_OUT);
+    Interpolation<Quaternionfc> Q_EASE_IN = Q_LINEAR.withEasing(EasingFunction.EASE_IN);
 
-    static <T> Interpolation<T> fastStepIn(Function<Float, Float> deltaModifier, Interpolation<T> linearInterpolation) {
-        return (delta, from, to) -> linearInterpolation.interpolate(deltaModifier.apply(delta), from, to);
+    static <T> T interpolate(float t, T from, T to, EasingFunction easing, Interpolation<T> interpolation) {
+        return interpolation.apply(easing.apply(t), from, to);
     }
 
-    static <T> Interpolation<T> fastStepOut(Function<Float, Float> deltaModifier, Interpolation<T> linearInterpolation) {
-        return (delta, from, to) -> linearInterpolation.interpolate(deltaModifier.apply(delta), from, to);
+    static float interpolate(float t, float from, float to, EasingFunction easing) {
+        return Mth.lerp(easing.apply(t), from, to);
     }
 
-    static Interpolation<Float> bezier(float middle, Function<Float, Float> deltaModifier) {
-        return (delta, from, to) -> NarakaUtils.quadraticBezier(deltaModifier.apply(delta), from, middle, to);
+    T apply(float t, T from, T to);
+
+    default Interpolation<T> withEasing(EasingFunction easingFunction) {
+        return (t, from, to) -> interpolate(t, from, to, easingFunction, this);
     }
 
-    static Interpolation<Float> bezier(float middle) {
-        return bezier(middle, Function.identity());
+    interface Float {
+        float apply(float t, float from, float to);
     }
-
-    T interpolate(float delta, T from, T to);
 }

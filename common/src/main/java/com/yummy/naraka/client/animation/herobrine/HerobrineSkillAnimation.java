@@ -636,7 +636,7 @@ public class HerobrineSkillAnimation {
             ))
             .addAnimation("upper_body", new AnimationChannel(AnimationChannel.Targets.ROTATION,
                     new Keyframe(0.0F, KeyframeAnimations.degreeVec(42.53F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR),
-                    new Keyframe(0.875F, KeyframeAnimations.degreeVec(30.03F, 0.0F, 0.0F), NarakaInterpolations.FAST_STEP_OUT),
+                    new Keyframe(0.875F, KeyframeAnimations.degreeVec(30.03F, 0.0F, 0.0F), NarakaInterpolations.EASE_IN),
                     new Keyframe(1.125F, KeyframeAnimations.degreeVec(42.53F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR),
                     new Keyframe(3.0F, KeyframeAnimations.degreeVec(42.53F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR)
             ))
@@ -932,7 +932,7 @@ public class HerobrineSkillAnimation {
                     new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR),
                     new Keyframe(0.25F, KeyframeAnimations.degreeVec(-5.0F, -17.5F, 0.0F), AnimationChannel.Interpolations.LINEAR),
                     new Keyframe(0.875F, KeyframeAnimations.degreeVec(-12.5F, -17.5F, 0.0F), AnimationChannel.Interpolations.LINEAR),
-                    new Keyframe(1.125F, KeyframeAnimations.degreeVec(42.4988F, 32.9944F, 1.7187F), NarakaInterpolations.FAST_STEP_IN),
+                    new Keyframe(1.125F, KeyframeAnimations.degreeVec(42.4988F, 32.9944F, 1.7187F), NarakaInterpolations.EASE_OUT),
                     new Keyframe(1.375F, KeyframeAnimations.degreeVec(42.4988F, 32.9944F, 1.7187F), AnimationChannel.Interpolations.LINEAR),
                     new Keyframe(1.75F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR)
             ))

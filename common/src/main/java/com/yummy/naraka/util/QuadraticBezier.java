@@ -37,7 +37,11 @@ public record QuadraticBezier(Vec3 v1, Vec3 v2, Vec3 v3) {
         );
     }
 
-    public Vec3 interpolate(float delta) {
-        return NarakaUtils.quadraticBezier(delta, v1, v2, v3);
+    public Vec3 interpolate(float t) {
+        return NarakaInterpolationUtils.quadraticBezier(t, v1, v2, v3);
+    }
+
+    public Vec3 interpolate(float t, EasingFunction easing) {
+        return NarakaInterpolationUtils.quadraticBezier(easing.apply(t), v1, v2, v3);
     }
 }

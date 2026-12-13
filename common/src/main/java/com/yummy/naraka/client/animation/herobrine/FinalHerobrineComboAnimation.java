@@ -191,7 +191,7 @@ public class FinalHerobrineComboAnimation {
             .addAnimation("main", new AnimationChannel(AnimationChannel.Targets.ROTATION,
                     new Keyframe(0.0F, KeyframeAnimations.degreeVec(29.6643F, 27.5366F, 4.2652F), AnimationChannel.Interpolations.LINEAR),
                     new Keyframe(1.0F, KeyframeAnimations.degreeVec(13.5862F, -4.171F, -10.7197F), AnimationChannel.Interpolations.LINEAR),
-                    new Keyframe(2.0F, KeyframeAnimations.degreeVec(-7.5F, -382.5F, -13.57F), NarakaInterpolations.FAST_STEP_IN)
+                    new Keyframe(2.0F, KeyframeAnimations.degreeVec(-7.5F, -382.5F, -13.57F), NarakaInterpolations.EASE_OUT)
             ))
             .addAnimation("main", new AnimationChannel(AnimationChannel.Targets.POSITION,
                     new Keyframe(1.0F, KeyframeAnimations.posVec(0.0F, -5.0F, 0.0F), AnimationChannel.Interpolations.LINEAR),
@@ -364,8 +364,8 @@ public class FinalHerobrineComboAnimation {
                     new Keyframe(1.0F, KeyframeAnimations.degreeVec(-125.5212F, 22.1468F, -1.885F), AnimationChannel.Interpolations.CATMULLROM),
                     new Keyframe(1.0833F, KeyframeAnimations.degreeVec(-17.8733F, 26.3811F, -3.6348F), AnimationChannel.Interpolations.LINEAR),
                     new Keyframe(2.0F, KeyframeAnimations.degreeVec(-22.8733F, 26.3811F, -3.6348F), AnimationChannel.Interpolations.LINEAR),
-                    new Keyframe(2.25F, KeyframeAnimations.degreeVec(-111.685F, -13.2668F, 1.2071F), NarakaInterpolations.FAST_STEP_IN),
-                    new Keyframe(3.0F, KeyframeAnimations.degreeVec(18.1921F, 20.5607F, 18.8746F), NarakaInterpolations.FAST_STEP_OUT)
+                    new Keyframe(2.25F, KeyframeAnimations.degreeVec(-111.685F, -13.2668F, 1.2071F), NarakaInterpolations.EASE_OUT),
+                    new Keyframe(3.0F, KeyframeAnimations.degreeVec(18.1921F, 20.5607F, 18.8746F), NarakaInterpolations.EASE_IN)
             ))
             .addAnimation("right_arm", new AnimationChannel(AnimationChannel.Targets.POSITION,
                     new Keyframe(1.0F, KeyframeAnimations.posVec(-2.0F, 2.0F, -3.0F), AnimationChannel.Interpolations.CATMULLROM),

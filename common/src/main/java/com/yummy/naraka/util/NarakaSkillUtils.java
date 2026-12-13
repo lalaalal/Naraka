@@ -140,7 +140,7 @@ public class NarakaSkillUtils {
     public static void sendHurtChromaticAberration(ServerPlayer player, ChromaticAberrationConfig config) {
         player.addPostEffect(NarakaPostEffects.CHROMATIC_ABERRATION);
         NetworkManager.clientbound().send(player, new PostEffectConfigPacket(config));
-        NetworkManager.clientbound().send(player, new SoundControlPacket(SoundSource.MASTER, 0.1f, 10, FloatInterpolation.FAST_STEP_IN));
+        NetworkManager.clientbound().send(player, new SoundControlPacket(SoundSource.MASTER, 0.1f, 10, FloatInterpolation.EASE_OUT));
         NarakaServices.SERVER_JOB_MANAGER.register(
                 NarakaMod.identifier(player.getPlainTextName() + ".volume.master.increase"),
                 JobManager.createSimple(

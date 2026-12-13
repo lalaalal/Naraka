@@ -101,7 +101,7 @@ public class SwordSwingSkill extends AttackSkill<OriginHerobrine> {
                 level.playSound(null, mob.blockPosition(), SoundEvents.ENDER_EYE_DEATH, SoundSource.HOSTILE, 10, 0.55f);
             });
             runAt(90, () -> {
-                NetworkManager.clientbound().send(mob.players(), SoundControlPacket.decrease(SoundSource.MUSIC, 20, FloatInterpolation.FAST_STEP_IN));
+                NetworkManager.clientbound().send(mob.players(), SoundControlPacket.decrease(SoundSource.MUSIC, 20, FloatInterpolation.EASE_OUT));
             });
 
             runAt(110, () -> {

@@ -1,6 +1,6 @@
 package com.yummy.naraka.world.entity;
 
-import com.yummy.naraka.util.NarakaUtils;
+import com.yummy.naraka.util.FloatInterpolation;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundAddEntityPacket;
@@ -46,8 +46,8 @@ public class MassiveLightning extends Entity {
         super.tick();
         prevSize = size;
 
-        float delta = Math.clamp((tickCount / (float) LIFETIME), 0, 1);
-        float multiplier = NarakaUtils.interpolate(delta, 1, 0, NarakaUtils::fastStepOut);
+        float t = Math.clamp((tickCount / (float) LIFETIME), 0, 1);
+        float multiplier = FloatInterpolation.EASE_IN.apply(t, 1, 0);
         size = getMaxSize() * multiplier;
 
         if (level() instanceof ServerLevel serverLevel)

@@ -1,6 +1,7 @@
 package com.yummy.naraka.world.entity;
 
 import com.yummy.naraka.core.particles.NarakaFlameParticleOption;
+import com.yummy.naraka.util.EasingFunction;
 import com.yummy.naraka.util.NarakaUtils;
 import com.yummy.naraka.util.QuadraticBezier;
 import com.yummy.naraka.world.entity.data.Stigma;
@@ -251,16 +252,15 @@ public class CorruptedStar extends LightTailEntity implements StigmatizingEntity
         Vec3 basePosition = entityData.get(BASE_POSITION);
         float prepareDuration = entityData.get(PREPARE_DURATION);
 
-        float delta = NarakaUtils.interpolate(tickCount / prepareDuration, 0, 1, NarakaUtils::fastStepIn);
-
-        Vec3 position = basePosition.add(bezier.interpolate(delta));
+        float delta = tickCount / prepareDuration;
+        Vec3 position = basePosition.add(bezier.interpolate(delta, EasingFunction.EASE_OUT));
         setPos(position);
 
         final int tailUpdateCount = entityData.get(TAIL_UPDATE_COUNT);
         for (float count = 1; count <= tailUpdateCount; count++) {
             float positionDelta = count / (float) tailUpdateCount;
-            float tailDelta = NarakaUtils.interpolate((tickCount + positionDelta - 1.5f) / prepareDuration, 0, 1, NarakaUtils::fastStepIn);
-            Vec3 tailPosition = basePosition.add(bezier.interpolate(tailDelta));
+            float tailDelta = (tickCount + positionDelta - 1.5f) / prepareDuration;
+            Vec3 tailPosition = basePosition.add(bezier.interpolate(tailDelta, EasingFunction.EASE_OUT));
             tailPositions.addFirst(tailPosition);
             tailPositions.removeLast();
         }

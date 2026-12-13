@@ -5,7 +5,7 @@ import com.mojang.blaze3d.buffers.Std140SizeCalculator;
 import com.yummy.naraka.config.NarakaConfig;
 import com.yummy.naraka.core.posteffects.ChromaticAberrationConfig;
 import com.yummy.naraka.core.posteffects.NarakaDynamicPostEffectTypes;
-import com.yummy.naraka.util.NarakaUtils;
+import com.yummy.naraka.util.FloatInterpolation;
 import org.lwjgl.system.MemoryStack;
 
 import java.nio.ByteBuffer;
@@ -35,12 +35,12 @@ public class ChromaticAberrationUniformLayout extends UniformLayout<ChromaticAbe
 
     @Override
     protected void update(float time) {
-        float delta = Math.clamp(time / config.duration(), 0, 1);
+        float t = Math.clamp(time / config.duration(), 0, 1);
         float multiplier = NarakaConfig.CLIENT.chromaticAberrationMultiplier.getValue();
         this.time = time;
-        this.intensity = NarakaUtils.interpolate(delta, config.intensity() * multiplier, 0, NarakaUtils::fastStepIn);
-        this.distortion = NarakaUtils.interpolate(delta, config.distortion() * multiplier, 0, NarakaUtils::fastStepIn);
-        this.zoom = NarakaUtils.interpolate(delta, config.zoom() * multiplier, 0, NarakaUtils::fastStepIn);
+        this.intensity = FloatInterpolation.EASE_OUT.apply(t, config.intensity() * multiplier, 0);
+        this.distortion = FloatInterpolation.EASE_OUT.apply(t, config.distortion() * multiplier, 0);
+        this.zoom = FloatInterpolation.EASE_OUT.apply(t, config.zoom() * multiplier, 0);
     }
 
     @Override

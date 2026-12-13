@@ -5,25 +5,31 @@ import io.netty.buffer.ByteBuf;
 import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.util.Mth;
 import net.minecraft.util.StringRepresentable;
 
-public enum FloatInterpolation implements Interpolation<Float>, StringRepresentable {
-    LINEAR(Interpolation.F_LINEAR),
-    FAST_STEP_IN(Interpolation.F_FAST_STEP_IN),
-    FAST_STEP_OUT(Interpolation.F_FAST_STEP_OUT);
+/**
+ * Float specific interpolation to avoid auto boxing and to use codec.
+ * {@link Interpolation#interpolate(float, float, float, EasingFunction)} to use other {@linkplain EasingFunction}
+ */
+public enum FloatInterpolation implements Interpolation.Float, StringRepresentable {
+    LINEAR(EasingFunction.IDENTITY),
+    EASE_OUT(EasingFunction.EASE_OUT),
+    EASE_IN(EasingFunction.EASE_IN),
+    ;
 
     public static final Codec<FloatInterpolation> CODEC = StringRepresentable.fromEnum(FloatInterpolation::values);
     public static final StreamCodec<ByteBuf, FloatInterpolation> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC, NbtAccounter::defaultQuota);
 
-    private final Interpolation<Float> interpolation;
+    private final EasingFunction easingFunction;
 
-    FloatInterpolation(Interpolation<Float> interpolation) {
-        this.interpolation = interpolation;
+    FloatInterpolation(EasingFunction easingFunction) {
+        this.easingFunction = easingFunction;
     }
 
     @Override
-    public Float interpolate(float delta, Float from, Float to) {
-        return interpolation.interpolate(delta, from, to);
+    public float apply(float t, float from, float to) {
+        return Mth.lerp(easingFunction.apply(t), from, to);
     }
 
     @Override

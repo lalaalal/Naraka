@@ -1,6 +1,6 @@
 package com.yummy.naraka.world.entity;
 
-import com.yummy.naraka.util.NarakaUtils;
+import com.yummy.naraka.util.FloatInterpolation;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
@@ -35,8 +35,8 @@ public class LonginusPillar extends Entity {
         if (size <= 0)
             discard();
         if (tickCount > lifetime) {
-            float delta = (tickCount - lifetime) / 20f;
-            size = NarakaUtils.interpolate(delta, initialSize, 0, NarakaUtils::fastStepOut);
+            float t = (tickCount - lifetime) / 20f;
+            size = FloatInterpolation.EASE_IN.apply(t, initialSize, 0);
         }
     }
 
