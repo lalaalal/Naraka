@@ -54,7 +54,6 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import org.joml.Vector2f;
 import org.jspecify.annotations.Nullable;
 
 import java.util.*;
@@ -528,12 +527,7 @@ public class Herobrine extends AbstractHerobrine {
     }
 
     private void sendStopPacket(ServerPlayer serverPlayer) {
-        NarakaSkillUtils.sendGlitch(
-                serverPlayer,
-                new GlitchConfig(40, 0.25f,
-                        new Vector2f(2, 12), new Vector2f(10, 40)
-                )
-        );
+        NarakaSkillUtils.sendGlitch(serverPlayer, GlitchConfig.DEFAULT);
         level().playSound(null, this, SoundEvents.SCULK_SHRIEKER_SHRIEK, SoundSource.HOSTILE);
 
         CustomPacketPayload packet = new NarakaClientboundEventPacket(

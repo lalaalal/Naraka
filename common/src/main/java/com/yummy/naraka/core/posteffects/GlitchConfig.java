@@ -35,9 +35,9 @@ public record GlitchConfig(int duration, float maxGlitchChance, Vector2fc minGri
     );
 
     public static final Vector2fc DEFAULT_MIN_GRID = new Vector2f(2.0f, 12.0f);
-    public static final Vector2fc DEFAULT_MAX_GRID = new Vector2f(10.0f, 80.0f);
+    public static final Vector2fc DEFAULT_MAX_GRID = new Vector2f(10.0f, 40.0f);
 
-    public static final GlitchConfig DEFAULT = new GlitchConfig(40, 0.5f, DEFAULT_MIN_GRID, DEFAULT_MAX_GRID);
+    public static final GlitchConfig DEFAULT = new GlitchConfig(40, 0.25f, DEFAULT_MIN_GRID, DEFAULT_MAX_GRID);
 
     @Override
     public DynamicPostEffectType<?> type() {
