@@ -56,10 +56,6 @@ public abstract class UniformLayout<T extends PostEffectConfig> implements AutoC
         }
     }
 
-    protected void beforeApply() {
-
-    }
-
     public void setUniform(RenderPass renderPass) {
         renderPass.setUniform(uniformName, buffer);
     }

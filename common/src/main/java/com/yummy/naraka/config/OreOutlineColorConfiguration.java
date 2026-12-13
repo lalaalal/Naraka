@@ -44,7 +44,7 @@ public class OreOutlineColorConfiguration extends DynamicConfiguration<Color> {
     }
 
     @Override
-    public void internalLoadValues() throws IOException {
+    protected void internalLoadValues() throws IOException {
         super.internalLoadValues();
         loadMappings();
     }

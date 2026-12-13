@@ -41,7 +41,7 @@ public abstract class StaticConfiguration extends Configuration {
     }
 
     @Override
-    public synchronized void internalLoadValues() throws IOException {
+    protected synchronized void internalLoadValues() throws IOException {
         file.load();
         int counter = 0;
         for (ConfigValue<?> value : configurations) {

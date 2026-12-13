@@ -54,7 +54,7 @@ public abstract class DynamicConfiguration<T> extends Configuration {
     }
 
     @Override
-    public synchronized void internalLoadValues() throws IOException {
+    protected synchronized void internalLoadValues() throws IOException {
         configurations.clear();
         for (String key : file.load()) {
             ConfigValue<T> value = createDefaultValue(key);
