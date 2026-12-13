@@ -2,7 +2,7 @@ package com.yummy.naraka.world.entity.ai.skill.herobrine;
 
 import com.yummy.naraka.config.NarakaConfig;
 import com.yummy.naraka.core.particles.NarakaFlameParticleOption;
-import com.yummy.naraka.core.posteffects.ChromaticAberrationConfig;
+import com.yummy.naraka.core.posteffects.GlitchConfig;
 import com.yummy.naraka.util.NarakaSkillUtils;
 import com.yummy.naraka.util.NarakaUtils;
 import com.yummy.naraka.world.entity.AbstractHerobrine;
@@ -66,7 +66,7 @@ public class DestroyStructureSkill extends AttackSkill<Herobrine> {
 
         runAt(95, () -> {
             for (ServerPlayer player : mob.players()) {
-                NarakaSkillUtils.sendHurtChromaticAberration(player, ChromaticAberrationConfig.STRONG);
+                NarakaSkillUtils.sendGlitch(player, GlitchConfig.ENTER_PHASE3);
             }
             level.addFreshEntity(new LonginusPillar(level, mob.position()));
             level.playSound(null, mob, SoundEvents.END_PORTAL_SPAWN, SoundSource.AMBIENT);
@@ -87,14 +87,14 @@ public class DestroyStructureSkill extends AttackSkill<Herobrine> {
     }
 
     private boolean canDestroyStructure() {
-        return after(95) && radius < 95 && !NarakaConfig.COMMON.disableHerobrineDestroyingStructure.getValue() && mob.hasSpawnPosition();
+        return after(95) && radius < 95 && mob.hasSpawnPosition();
     }
 
     private void destroyStructure(ServerLevel level) {
         if (positions.isEmpty()) {
             radius += 5;
             determinePositions(level);
-            destroyCount = Math.min(destroyCount * 2, 20);
+            destroyCount = Math.min(destroyCount + 15, NarakaConfig.COMMON.destroyingSanctuarySpeed.getValue());
         } else {
             for (int i = 0; i < destroyCount; i++) {
                 int randomIndex = mob.getRandom().nextInt(positions.size());
@@ -166,10 +166,16 @@ public class DestroyStructureSkill extends AttackSkill<Herobrine> {
             float circumference = Mth.TWO_PI * radius;
             int n = (int) circumference / SPHERE_RADIUS;
             float angle = Mth.TWO_PI / n;
+            float tolerance = 20 * Mth.DEG_TO_RAD;
             for (int t = 0; t < n; t++) {
-                int x = (int) (Mth.cos(angle * t) * radius) + mob.getBlockX();
-                int z = (int) (Mth.sin(angle * t) * radius) + mob.getBlockZ();
-                positions.add(new BlockPos(x, y, z));
+                float currentAngle = angle * t;
+                float mod = currentAngle % Mth.HALF_PI;
+
+                if (radius < 55 || mod <= tolerance || mod >= Mth.HALF_PI - tolerance) {
+                    int x = (int) (Mth.cos(currentAngle) * radius) + mob.getBlockX();
+                    int z = (int) (Mth.sin(currentAngle) * radius) + mob.getBlockZ();
+                    positions.add(new BlockPos(x, y, z));
+                }
             }
         }
     }
@@ -179,7 +185,9 @@ public class DestroyStructureSkill extends AttackSkill<Herobrine> {
         BlockPos end = new BlockPos(pos.getX() + SPHERE_RADIUS, pos.getY() + SPHERE_RADIUS, pos.getZ() + SPHERE_RADIUS);
         BoundingBox box = BoundingBox.fromCorners(start, end);
         NarakaUtils.sphere(box, 1, blockPos -> {
-            level.setBlock(blockPos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+            if (!level.getBlockState(blockPos).isAir()) {
+                level.setBlock(blockPos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+            }
         });
     }
 
