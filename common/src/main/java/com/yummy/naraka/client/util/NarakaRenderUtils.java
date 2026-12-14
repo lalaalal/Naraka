@@ -209,4 +209,22 @@ public class NarakaRenderUtils {
         bufferBuilder.addVertex(0.0F, 1.0F, 0.0F);
         BufferUploader.draw(bufferBuilder.buildOrThrow());
     }
+
+    public static void pillar(VertexConsumer vertexConsumer, PoseStack.Pose pose, float innerSize, float outerSize, float minY, float maxY, int color) {
+        plane(vertexConsumer, pose, new Vector3f(-innerSize, minY, outerSize), new Vector3f(innerSize, maxY, outerSize), color);
+        plane(vertexConsumer, pose, new Vector3f(-innerSize, maxY, -outerSize), new Vector3f(innerSize, minY, -outerSize), color);
+        plane(vertexConsumer, pose, new Vector3f(outerSize, minY, innerSize), new Vector3f(outerSize, maxY, -innerSize), color);
+        plane(vertexConsumer, pose, new Vector3f(-outerSize, maxY, innerSize), new Vector3f(-outerSize, minY, -innerSize), color);
+    }
+
+    public static void plane(VertexConsumer vertexConsumer, PoseStack.Pose pose, Vector3f min, Vector3f max, int color) {
+        vertex(vertexConsumer, pose, new Vector3f(min.x, max.y, min.z), color);
+        vertex(vertexConsumer, pose, new Vector3f(min.x, min.y, min.z), color);
+        vertex(vertexConsumer, pose, new Vector3f(max.x, min.y, max.z), color);
+        vertex(vertexConsumer, pose, new Vector3f(max.x, max.y, max.z), color);
+    }
+
+    public static void vertex(VertexConsumer vertexConsumer, PoseStack.Pose pose, Vector3f position, int color) {
+        vertexConsumer.addVertex(pose, position).setColor(color);
+    }
 }

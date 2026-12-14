@@ -35,11 +35,11 @@ public abstract class UniformLayout<C extends PostEffectConfig> {
         return uniformName;
     }
 
-    protected abstract void readConfig(C config);
+    protected abstract void prepare(C config);
 
     public final void setConfig(long startGameTime, PostEffectConfig config) {
         if (config.type() == this.type())
-            readConfig(type.cast(config));
+            prepare(type.cast(config));
         this.startGameTime = startGameTime;
     }
 

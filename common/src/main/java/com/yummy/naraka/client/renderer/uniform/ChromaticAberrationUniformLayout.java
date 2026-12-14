@@ -18,7 +18,7 @@ public class ChromaticAberrationUniformLayout extends UniformLayout<ChromaticAbe
     }
 
     @Override
-    protected void readConfig(ChromaticAberrationConfig config) {
+    protected void prepare(ChromaticAberrationConfig config) {
         this.config = config;
     }
 

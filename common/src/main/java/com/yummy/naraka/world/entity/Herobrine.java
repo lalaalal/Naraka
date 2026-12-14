@@ -3,6 +3,7 @@ package com.yummy.naraka.world.entity;
 import com.yummy.naraka.config.NarakaConfig;
 import com.yummy.naraka.core.component.NarakaDataComponentTypes;
 import com.yummy.naraka.core.particles.NarakaFlameParticleOption;
+import com.yummy.naraka.core.posteffects.GlitchConfig;
 import com.yummy.naraka.event.EntityEvents;
 import com.yummy.naraka.network.NetworkManager;
 import com.yummy.naraka.network.packet.NarakaClientboundEntityEventPacket;
@@ -516,20 +517,6 @@ public class Herobrine extends AbstractHerobrine {
         level.resetWeatherCycle();
     }
 
-    public void startWhiteScreen() {
-        NarakaClientboundEventPacket packet = new NarakaClientboundEventPacket(
-                NarakaClientboundEventPacket.Event.START_WHITE_SCREEN
-        );
-        NetworkManager.clientbound().send(bossEvent.getPlayers(), packet);
-    }
-
-    public void stopWhiteScreen() {
-        NarakaClientboundEventPacket packet = new NarakaClientboundEventPacket(
-                NarakaClientboundEventPacket.Event.STOP_WHITE_FOG
-        );
-        NetworkManager.clientbound().send(bossEvent.getPlayers(), packet);
-    }
-
     @Override
     public void stopSeenByPlayer(ServerPlayer serverPlayer) {
         super.stopSeenByPlayer(serverPlayer);
@@ -539,9 +526,11 @@ public class Herobrine extends AbstractHerobrine {
     }
 
     private void sendStopPacket(ServerPlayer serverPlayer) {
+        NarakaSkillUtils.sendGlitch(serverPlayer, GlitchConfig.DEFAULT);
+        level().playSound(null, this.blockPosition(), SoundEvents.SCULK_SHRIEKER_SHRIEK, SoundSource.HOSTILE);
+
         CustomPacketPayload packet = new NarakaClientboundEventPacket(
-                NarakaClientboundEventPacket.Event.STOP_HEROBRINE_SKY,
-                NarakaClientboundEventPacket.Event.STOP_WHITE_FOG
+                NarakaClientboundEventPacket.Event.STOP_HEROBRINE_SKY
         );
         CustomPacketPayload entityEventPacket = new NarakaClientboundEntityEventPacket(
                 NarakaClientboundEntityEventPacket.Event.STOP_BOSS_MUSIC,
