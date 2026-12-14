@@ -3,9 +3,9 @@ package com.yummy.naraka.world.entity.ai.skill.herobrine;
 import com.yummy.naraka.core.particles.NarakaFlameParticleOption;
 import com.yummy.naraka.core.particles.NarakaParticleTypes;
 import com.yummy.naraka.network.packet.AddBeamEffectPacket;
-import com.yummy.naraka.util.FloatInterpolation;
 import com.yummy.naraka.util.NarakaSkillUtils;
 import com.yummy.naraka.util.NarakaUtils;
+import com.yummy.naraka.util.interpolation.Interpolation;
 import com.yummy.naraka.world.entity.AbstractHerobrine;
 import com.yummy.naraka.world.entity.Herobrine;
 import com.yummy.naraka.world.entity.MagicCircle;
@@ -71,7 +71,7 @@ public class ExplosionSkill extends AttackSkill<Herobrine> {
         int duration = endTick - startTick;
         int scaleTick = tickCount - startTick;
         float t = scaleTick / (float) duration;
-        float scale = FloatInterpolation.EASE_IN.apply(t, from, to);
+        float scale = Interpolation.FLOAT_EASE_IN.apply(t, from, to);
         magicCircle.setScale(scale);
     }
 

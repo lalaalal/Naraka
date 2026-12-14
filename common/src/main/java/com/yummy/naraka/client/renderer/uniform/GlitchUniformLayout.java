@@ -4,8 +4,8 @@ import com.mojang.blaze3d.buffers.Std140Builder;
 import com.mojang.blaze3d.buffers.Std140SizeCalculator;
 import com.yummy.naraka.core.posteffects.GlitchConfig;
 import com.yummy.naraka.core.posteffects.NarakaDynamicPostEffectTypes;
-import com.yummy.naraka.util.EasingFunction;
-import com.yummy.naraka.util.Interpolation;
+import com.yummy.naraka.util.interpolation.EasingFunction;
+import com.yummy.naraka.util.interpolation.Interpolation;
 import org.lwjgl.system.MemoryStack;
 
 import java.nio.ByteBuffer;

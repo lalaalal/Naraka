@@ -1,4 +1,4 @@
-package com.yummy.naraka.util;
+package com.yummy.naraka.util.interpolation;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;

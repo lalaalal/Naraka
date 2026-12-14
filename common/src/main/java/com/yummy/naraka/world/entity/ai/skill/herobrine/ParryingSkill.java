@@ -4,9 +4,9 @@ import com.yummy.naraka.core.particles.NarakaFlameParticleOption;
 import com.yummy.naraka.core.particles.NarakaParticleTypes;
 import com.yummy.naraka.core.posteffects.ChromaticAberrationConfig;
 import com.yummy.naraka.sounds.NarakaSoundEvents;
-import com.yummy.naraka.util.FloatInterpolation;
 import com.yummy.naraka.util.NarakaEntityUtils;
 import com.yummy.naraka.util.NarakaSkillUtils;
+import com.yummy.naraka.util.interpolation.Interpolation;
 import com.yummy.naraka.world.damagesource.NarakaDamageSources;
 import com.yummy.naraka.world.entity.AbstractHerobrine;
 import com.yummy.naraka.world.entity.ai.skill.AttackSkill;
@@ -127,7 +127,7 @@ public class ParryingSkill extends AttackSkill<AbstractHerobrine> {
         runAt(tickCount(2), () -> level.sendParticles(NarakaFlameParticleOption.NECTARIUM, mob.getX(), mob.getY() + 1, mob.getZ(), 15, 1, 0.3, 1, 0.1));
         run(isDamageCritical(target) && between(tickCount(7), tickCount(15)), () -> {
             float t = (tickCount - tickCount(7)) / 5f;
-            float tickRate = FloatInterpolation.EASE_IN.apply(t, originalTickRate * 0.375f, originalTickRate);
+            float tickRate = Interpolation.FLOAT_EASE_IN.apply(t, originalTickRate * 0.375f, originalTickRate);
             tickRateManager.setTickRate(Math.clamp(tickRate, 1, originalTickRate));
         });
         runAt(tickCount(20), () -> moveToTarget(target, false, 1.5));

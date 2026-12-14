@@ -2,6 +2,7 @@ package com.yummy.naraka.core.registries;
 
 import com.yummy.naraka.NarakaMod;
 import com.yummy.naraka.core.posteffects.DynamicPostEffectType;
+import com.yummy.naraka.util.interpolation.EasingFunction;
 import com.yummy.naraka.world.entity.data.EntityDataType;
 import com.yummy.naraka.world.item.equipmentset.EquipmentSetEffect;
 import com.yummy.naraka.world.item.reinforcement.ReinforcementEffect;
@@ -19,6 +20,7 @@ public class NarakaRegistries {
     public static final Registry<EquipmentSetEffect.Type<?>> EQUIPMENT_SET_EFFECT_TYPE = RegistryFactory.create(Keys.EQUIPMENT_SET_EFFECT_TYPE);
     public static final Registry<ProgressOverlayExtensionType<?>> PROGRESS_OVERLAY_EXTENSION_TYPE = RegistryFactory.create(Keys.PROGRESS_OVERLAY_EXTENSION_TYPE);
     public static final Registry<DynamicPostEffectType<?>> DYNAMIC_POST_EFFECT_TYPE = RegistryFactory.create(Keys.DYNAMIC_POST_EFFECT_TYPE);
+    public static final Registry<EasingFunction> EASING_FUNCTION = RegistryFactory.create(Keys.EASING_FUNCTION);
 
     public static void initialize() {
 
@@ -32,6 +34,7 @@ public class NarakaRegistries {
         public static final ResourceKey<Registry<EquipmentSetEffect.Type<?>>> EQUIPMENT_SET_EFFECT_TYPE = create("equipment_set_effect_type");
         public static final ResourceKey<Registry<ProgressOverlayExtensionType<?>>> PROGRESS_OVERLAY_EXTENSION_TYPE = create("progress_overlay_extension_type");
         public static final ResourceKey<Registry<DynamicPostEffectType<?>>> DYNAMIC_POST_EFFECT_TYPE = create("dynamic_post_effect_type");
+        public static final ResourceKey<Registry<EasingFunction>> EASING_FUNCTION = create("easing_function");
 
         private static <T> ResourceKey<Registry<T>> create(String name) {
             return ResourceKey.createRegistryKey(NarakaMod.identifier(name));

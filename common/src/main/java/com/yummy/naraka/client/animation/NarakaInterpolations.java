@@ -1,6 +1,6 @@
 package com.yummy.naraka.client.animation;
 
-import com.yummy.naraka.util.Interpolation;
+import com.yummy.naraka.util.interpolation.Interpolation;
 import net.minecraft.client.animation.AnimationChannel;
 import org.joml.Vector3fc;
 

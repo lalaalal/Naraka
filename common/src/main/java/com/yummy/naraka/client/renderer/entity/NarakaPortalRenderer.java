@@ -5,9 +5,8 @@ import com.mojang.math.Axis;
 import com.yummy.naraka.client.NarakaRenderTypes;
 import com.yummy.naraka.client.renderer.entity.state.NarakaPortalRenderState;
 import com.yummy.naraka.client.util.NarakaRenderUtils;
-import com.yummy.naraka.util.EasingFunction;
-import com.yummy.naraka.util.FloatInterpolation;
-import com.yummy.naraka.util.Interpolation;
+import com.yummy.naraka.util.interpolation.EasingFunction;
+import com.yummy.naraka.util.interpolation.Interpolation;
 import com.yummy.naraka.world.entity.NarakaPortal;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.culling.Frustum;
@@ -44,7 +43,7 @@ public class NarakaPortalRenderer extends EntityRenderer<NarakaPortal, NarakaPor
 
         reusedState.yRot = entity.getViewYRot(partialTick);
         reusedState.width = Interpolation.interpolate(t, 0, 1, EasingFunction.ARCH_OUT);
-        reusedState.height = FloatInterpolation.EASE_IN.apply(t, 8, 4);
+        reusedState.height = Interpolation.FLOAT_EASE_IN.apply(t, 8, 4);
     }
 
     @Override

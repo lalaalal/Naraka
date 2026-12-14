@@ -5,7 +5,7 @@ import com.mojang.math.Axis;
 import com.yummy.naraka.client.NarakaRenderTypes;
 import com.yummy.naraka.client.renderer.entity.state.ShinyEffectRenderState;
 import com.yummy.naraka.client.util.NarakaRenderUtils;
-import com.yummy.naraka.util.FloatInterpolation;
+import com.yummy.naraka.util.interpolation.Interpolation;
 import com.yummy.naraka.world.entity.ShinyEffect;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.culling.Frustum;
@@ -77,8 +77,8 @@ public class ShinyEffectRenderer extends EntityRenderer<ShinyEffect, ShinyEffect
 
     private static void submitShiny(float tick, int lifetime, int color, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, RenderType renderType) {
         poseStack.pushPose();
-        float width = FloatInterpolation.EASE_OUT.apply(tick / lifetime, 0, 20);
-        float height = FloatInterpolation.EASE_IN.apply(tick / lifetime, 0.1f, 0);
+        float width = Interpolation.FLOAT_EASE_OUT.apply(tick / lifetime, 0, 20);
+        float height = Interpolation.FLOAT_EASE_IN.apply(tick / lifetime, 0.1f, 0);
 
         submitNodeCollector.order(1).submitCustomGeometry(poseStack, NarakaRenderTypes.bloomMask(), renderRhombus(width * 0.75f, height * 5f, 0x88, color));
         submitNodeCollector.order(0).submitCustomGeometry(poseStack, renderType, renderRhombus(width, height, 0xff, 0xffffff));

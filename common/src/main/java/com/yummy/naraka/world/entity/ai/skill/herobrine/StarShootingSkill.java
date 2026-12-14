@@ -2,7 +2,7 @@ package com.yummy.naraka.world.entity.ai.skill.herobrine;
 
 import com.yummy.naraka.sounds.NarakaSoundEvents;
 import com.yummy.naraka.util.NarakaUtils;
-import com.yummy.naraka.util.QuadraticBezier;
+import com.yummy.naraka.util.interpolation.QuadraticBezier;
 import com.yummy.naraka.world.entity.AbstractHerobrine;
 import com.yummy.naraka.world.entity.CorruptedStar;
 import com.yummy.naraka.world.entity.Herobrine;

@@ -1,4 +1,4 @@
-package com.yummy.naraka.util;
+package com.yummy.naraka.util.interpolation;
 
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
@@ -28,6 +28,15 @@ public class NarakaInterpolationUtils {
         x = Math.clamp(x, 0, 1);
         float triangle = x < 0.5f ? x * 2.0f : (1.0f - x) * 2.0f;
         return easing.apply(triangle);
+    }
+
+    public static float roundTrip(float x, EasingFunction first, EasingFunction second) {
+        x = Math.clamp(x, 0.0f, 1.0f);
+        if (x < 0.5f) {
+            return first.apply(x * 2.0f);
+        } else {
+            return 1 - second.apply((x - 0.5f) * 2.0f);
+        }
     }
 
     public static float quadraticBezier(float alpha, float v1, float v2, float v3) {

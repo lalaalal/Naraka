@@ -1,9 +1,9 @@
 package com.yummy.naraka.world.entity;
 
 import com.yummy.naraka.core.particles.NarakaFlameParticleOption;
-import com.yummy.naraka.util.EasingFunction;
 import com.yummy.naraka.util.NarakaUtils;
-import com.yummy.naraka.util.QuadraticBezier;
+import com.yummy.naraka.util.interpolation.EasingFunction;
+import com.yummy.naraka.util.interpolation.QuadraticBezier;
 import com.yummy.naraka.world.entity.data.Stigma;
 import com.yummy.naraka.world.item.SoulType;
 import net.minecraft.core.BlockPos;
