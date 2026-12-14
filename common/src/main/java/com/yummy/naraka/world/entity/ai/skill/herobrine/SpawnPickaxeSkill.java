@@ -1,7 +1,8 @@
 package com.yummy.naraka.world.entity.ai.skill.herobrine;
 
 import com.yummy.naraka.core.particles.NarakaFlameParticleOption;
-import com.yummy.naraka.util.NarakaUtils;
+import com.yummy.naraka.util.interpolation.Interpolation;
+import com.yummy.naraka.util.interpolation.NarakaInterpolationUtils;
 import com.yummy.naraka.world.entity.Herobrine;
 import com.yummy.naraka.world.entity.NarakaPickaxe;
 import com.yummy.naraka.world.entity.ai.skill.AttackSkill;
@@ -56,14 +57,14 @@ public class SpawnPickaxeSkill extends AttackSkill<Herobrine> {
     private void sendShootingParticles(ServerLevel level) {
         if (SHOOT_TICK <= tickCount && tickCount < SHOOT_TICK + SHOOT_DURATION) {
             int tick = tickCount - SHOOT_TICK;
-            float deltaStart = tick / (float) SHOOT_DURATION;
-            float deltaEnd = tick + 1 / (float) SHOOT_DURATION;
+            float tStart = tick / (float) SHOOT_DURATION;
+            float tEnd = tick + 1 / (float) SHOOT_DURATION;
 
-            Vec3 from = NarakaUtils.interpolateVec3(deltaStart, mob.position(), destination, NarakaUtils::fastStepIn);
-            Vec3 to = NarakaUtils.interpolateVec3(deltaEnd, mob.position(), destination, NarakaUtils::fastStepIn);
+            Vec3 from = Interpolation.VEC3_EASE_OUT.apply(tStart, mob.position(), destination);
+            Vec3 to = Interpolation.VEC3_EASE_OUT.apply(tEnd, mob.position(), destination);
 
             for (float i = 0; i <= 1; i += 0.1f) {
-                Vec3 position = NarakaUtils.lerp(i, from, to);
+                Vec3 position = NarakaInterpolationUtils.lerp(i, from, to);
                 level.sendParticles(NarakaFlameParticleOption.EMERALD, position.x, position.y, position.z, 5, 0.2, 0.2, 0.2, 0);
             }
         }

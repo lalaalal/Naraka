@@ -1,44 +1,38 @@
 package com.yummy.naraka.network.packet;
 
 import com.yummy.naraka.NarakaMod;
-import com.yummy.naraka.util.FloatInterpolation;
-import io.netty.buffer.ByteBuf;
-import net.minecraft.Util;
-import net.minecraft.core.IdMapper;
+import com.yummy.naraka.network.NarakaStreamCodecs;
+import com.yummy.naraka.util.interpolation.EasingFunction;
+import com.yummy.naraka.util.interpolation.Interpolation;
+import net.minecraft.core.Holder;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.sounds.SoundSource;
 
 public record SoundControlPacket(SoundSource source, float targetVolume, int duration,
-                                 FloatInterpolation interpolation) implements CustomPacketPayload {
+                                 Holder<EasingFunction> easing) implements CustomPacketPayload {
     public static final Type<SoundControlPacket> TYPE = new Type<>(NarakaMod.location("sound_control"));
 
-    private static final StreamCodec<ByteBuf, SoundSource> SOUND_SOURCE_STREAM_CODEC = ByteBufCodecs.idMapper(
-            Util.make(new IdMapper<>(), mapper -> {
-                for (SoundSource value : SoundSource.values())
-                    mapper.add(value);
-            })
-    );
-
-    public static final StreamCodec<ByteBuf, SoundControlPacket> CODEC = StreamCodec.composite(
-            SOUND_SOURCE_STREAM_CODEC,
+    public static final StreamCodec<RegistryFriendlyByteBuf, SoundControlPacket> CODEC = StreamCodec.composite(
+            NarakaStreamCodecs.SOUND_SOURCE,
             SoundControlPacket::source,
             ByteBufCodecs.FLOAT,
             SoundControlPacket::targetVolume,
             ByteBufCodecs.INT,
             SoundControlPacket::duration,
-            FloatInterpolation.STREAM_CODEC,
-            SoundControlPacket::interpolation,
+            EasingFunction.STREAM_CODEC,
+            SoundControlPacket::easing,
             SoundControlPacket::new
     );
 
-    public static SoundControlPacket increase(SoundSource source, int duration, FloatInterpolation interpolation) {
-        return new SoundControlPacket(source, 1, duration, interpolation);
+    public static SoundControlPacket increase(SoundSource source, int duration, Holder<EasingFunction> easing) {
+        return new SoundControlPacket(source, 1, duration, easing);
     }
 
-    public static SoundControlPacket decrease(SoundSource source, int duration, FloatInterpolation interpolation) {
-        return new SoundControlPacket(source, 0, duration, interpolation);
+    public static SoundControlPacket decrease(SoundSource source, int duration, Holder<EasingFunction> easing) {
+        return new SoundControlPacket(source, 0, duration, easing);
     }
 
     @Override
@@ -46,7 +40,7 @@ public record SoundControlPacket(SoundSource source, float targetVolume, int dur
         return TYPE;
     }
 
-    public float interpolate(float delta, float startVolume) {
-        return interpolation.interpolate(delta, startVolume, targetVolume);
+    public float interpolate(float t, float startVolume) {
+        return Interpolation.interpolate(t, startVolume, targetVolume, easing.value());
     }
 }

@@ -1,9 +1,9 @@
-package com.yummy.naraka.util;
+package com.yummy.naraka.util.interpolation;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.yummy.naraka.network.NarakaStreamCodecs;
 import io.netty.buffer.ByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.phys.Vec3;
 
@@ -16,13 +16,12 @@ public record QuadraticBezier(Vec3 v1, Vec3 v2, Vec3 v3) {
             Vec3.CODEC.fieldOf("v3").forGetter(QuadraticBezier::v3)
     ).apply(instance, QuadraticBezier::new));
 
-    private static final StreamCodec<ByteBuf, Vec3> VEC3_STREAM_CODEC = ByteBufCodecs.fromCodec(Vec3.CODEC);
     public static final StreamCodec<ByteBuf, QuadraticBezier> STREAM_CODEC = StreamCodec.composite(
-            VEC3_STREAM_CODEC,
+            NarakaStreamCodecs.VEC3,
             QuadraticBezier::v1,
-            VEC3_STREAM_CODEC,
+            NarakaStreamCodecs.VEC3,
             QuadraticBezier::v2,
-            VEC3_STREAM_CODEC,
+            NarakaStreamCodecs.VEC3,
             QuadraticBezier::v3,
             QuadraticBezier::new
     );
@@ -39,7 +38,11 @@ public record QuadraticBezier(Vec3 v1, Vec3 v2, Vec3 v3) {
         );
     }
 
-    public Vec3 interpolate(float delta) {
-        return NarakaUtils.quadraticBezier(delta, v1, v2, v3);
+    public Vec3 interpolate(float t) {
+        return NarakaInterpolationUtils.quadraticBezier(t, v1, v2, v3);
+    }
+
+    public Vec3 interpolate(float t, EasingFunction easing) {
+        return NarakaInterpolationUtils.quadraticBezier(easing.apply(t), v1, v2, v3);
     }
 }

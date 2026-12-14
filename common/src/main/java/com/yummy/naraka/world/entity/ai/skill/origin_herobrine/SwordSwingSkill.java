@@ -7,9 +7,9 @@ import com.yummy.naraka.network.NetworkManager;
 import com.yummy.naraka.network.packet.NarakaClientboundEventPacket;
 import com.yummy.naraka.network.packet.PostEffectConfigPacket;
 import com.yummy.naraka.network.packet.SoundControlPacket;
-import com.yummy.naraka.util.FloatInterpolation;
 import com.yummy.naraka.util.NarakaSkillUtils;
 import com.yummy.naraka.util.NarakaUtils;
+import com.yummy.naraka.util.interpolation.NarakaEasingFunctions;
 import com.yummy.naraka.world.damagesource.NarakaDamageSources;
 import com.yummy.naraka.world.entity.NarakaSword;
 import com.yummy.naraka.world.entity.OriginHerobrine;
@@ -101,7 +101,7 @@ public class SwordSwingSkill extends AttackSkill<OriginHerobrine> {
                 level.playSound(null, mob.blockPosition(), SoundEvents.ENDER_EYE_DEATH, SoundSource.HOSTILE, 10, 0.55f);
             });
             runAt(90, () -> {
-                NetworkManager.clientbound().send(mob.players(), SoundControlPacket.decrease(SoundSource.MUSIC, 20, FloatInterpolation.FAST_STEP_IN));
+                NetworkManager.clientbound().send(mob.players(), SoundControlPacket.decrease(SoundSource.MUSIC, 20, NarakaEasingFunctions.EASE_OUT));
             });
 
             runAt(110, () -> {
@@ -142,7 +142,7 @@ public class SwordSwingSkill extends AttackSkill<OriginHerobrine> {
             });
 
             runAt(150, () -> {
-                NetworkManager.clientbound().send(mob.players(), SoundControlPacket.increase(SoundSource.MUSIC, 20, FloatInterpolation.LINEAR));
+                NetworkManager.clientbound().send(mob.players(), SoundControlPacket.increase(SoundSource.MUSIC, 20, NarakaEasingFunctions.LINEAR));
             });
         }
     }
@@ -178,6 +178,6 @@ public class SwordSwingSkill extends AttackSkill<OriginHerobrine> {
         if (narakaSword != null)
             narakaSword.discard();
         DynamicPostEffectHelper.removeDynamicPostEffects(mob.players(), NarakaPostEffects.MONOCHROME, NarakaPostEffects.CHROMATIC_ABERRATION);
-        NetworkManager.clientbound().send(mob.players(), SoundControlPacket.increase(SoundSource.MUSIC, 10, FloatInterpolation.LINEAR));
+        NetworkManager.clientbound().send(mob.players(), SoundControlPacket.increase(SoundSource.MUSIC, 10, NarakaEasingFunctions.LINEAR));
     }
 }

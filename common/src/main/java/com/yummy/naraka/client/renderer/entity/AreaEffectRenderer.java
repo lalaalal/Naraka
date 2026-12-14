@@ -6,7 +6,8 @@ import com.yummy.naraka.client.NarakaRenderTypes;
 import com.yummy.naraka.client.NarakaTextures;
 import com.yummy.naraka.client.renderer.NarakaRenderBuffers;
 import com.yummy.naraka.client.util.IrisCompat;
-import com.yummy.naraka.util.NarakaUtils;
+import com.yummy.naraka.util.interpolation.EasingFunction;
+import com.yummy.naraka.util.interpolation.Interpolation;
 import com.yummy.naraka.world.entity.AreaEffect;
 import com.yummy.naraka.world.entity.AreaShape;
 import net.minecraft.client.renderer.LightTexture;
@@ -53,7 +54,7 @@ public class AreaEffectRenderer extends EntityRenderer<AreaEffect> {
         float ageInTicks = entity.tickCount + partialTick;
 
         int color = entity.getColor();
-        int alpha = (int) NarakaUtils.interpolate(ageInTicks / entity.getLifetime(), 0, entity.getMaxAlpha(), NarakaUtils::fadeInOut);
+        int alpha = (int) Interpolation.interpolate(ageInTicks / entity.getLifetime(), 0, entity.getMaxAlpha(), EasingFunction.ARCH_OUT);
         AreaShape shape = entity.getShape();
         poseStack.pushPose();
 

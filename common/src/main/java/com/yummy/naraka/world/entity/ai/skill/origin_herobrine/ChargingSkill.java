@@ -3,7 +3,7 @@ package com.yummy.naraka.world.entity.ai.skill.origin_herobrine;
 import com.yummy.naraka.core.particles.NarakaFlameParticleOption;
 import com.yummy.naraka.core.particles.SoulParticleOption;
 import com.yummy.naraka.util.NarakaSkillUtils;
-import com.yummy.naraka.util.QuadraticBezier;
+import com.yummy.naraka.util.interpolation.QuadraticBezier;
 import com.yummy.naraka.world.entity.CorruptedStar;
 import com.yummy.naraka.world.entity.OriginHerobrine;
 import com.yummy.naraka.world.entity.ai.skill.Skill;

@@ -1,17 +1,17 @@
 package com.yummy.naraka.world.entity.motion;
 
-import com.yummy.naraka.util.Interpolation;
+import com.yummy.naraka.util.interpolation.Interpolation;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Quaternionf;
 import org.joml.Quaternionfc;
 
 public record MotionKeyframe<T>(int tick, T value, Interpolation<T> interpolation) {
     public static Builder<Vec3> position(int tick) {
-        return new Builder<>(tick, Vec3.ZERO, Interpolation.V_LINEAR);
+        return new Builder<>(tick, Vec3.ZERO, Interpolation.VEC3_LINEAR);
     }
 
     public static Builder<Vec3> position(int tick, double x, double y, double z) {
-        return new Builder<>(tick, new Vec3(x, y, z), Interpolation.V_LINEAR);
+        return new Builder<>(tick, new Vec3(x, y, z), Interpolation.VEC3_LINEAR);
     }
 
     public static Builder<Quaternionfc> rotation(int tick) {

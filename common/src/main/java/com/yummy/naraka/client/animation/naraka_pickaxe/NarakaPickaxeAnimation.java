@@ -20,12 +20,12 @@ public class NarakaPickaxeAnimation {
             .addAnimation("main", new AnimationChannel(AnimationChannel.Targets.ROTATION,
                     new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR),
                     new Keyframe(0.25F, KeyframeAnimations.degreeVec(0.0F, 0.0F, -360.0F), AnimationChannel.Interpolations.LINEAR),
-                    new Keyframe(1.0F, KeyframeAnimations.degreeVec(0.0F, -80.0F, -500.0F), NarakaInterpolations.FAST_STEP_IN),
+                    new Keyframe(1.0F, KeyframeAnimations.degreeVec(0.0F, -80.0F, -500.0F), NarakaInterpolations.EASE_OUT),
                     new Keyframe(2.0F, KeyframeAnimations.degreeVec(0.0F, -80.0F, -500.0F), AnimationChannel.Interpolations.LINEAR),
                     new Keyframe(3.0F, KeyframeAnimations.degreeVec(-67.3529F, -63.194F, -430.4248F), AnimationChannel.Interpolations.LINEAR),
                     new Keyframe(3.375F, KeyframeAnimations.degreeVec(-67.35F, -460.0F, -430.42F), AnimationChannel.Interpolations.LINEAR),
-                    new Keyframe(6.0F, KeyframeAnimations.degreeVec(-67.35F, -860.0F, -430.42F), NarakaInterpolations.FAST_STEP_IN),
-                    new Keyframe(7.0F, KeyframeAnimations.degreeVec(0.0F, -720.0F, -360.0F), NarakaInterpolations.FAST_STEP_OUT)
+                    new Keyframe(6.0F, KeyframeAnimations.degreeVec(-67.35F, -860.0F, -430.42F), NarakaInterpolations.EASE_OUT),
+                    new Keyframe(7.0F, KeyframeAnimations.degreeVec(0.0F, -720.0F, -360.0F), NarakaInterpolations.EASE_IN)
             ))
             .addAnimation("main", new AnimationChannel(AnimationChannel.Targets.POSITION,
                     new Keyframe(0.0F, KeyframeAnimations.posVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR)
@@ -35,7 +35,7 @@ public class NarakaPickaxeAnimation {
     public static final AnimationDefinition EXPLODE = AnimationDefinition.Builder.withLength(2.0F)
             .addAnimation("main", new AnimationChannel(AnimationChannel.Targets.ROTATION,
                     new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR),
-                    new Keyframe(2.0F, KeyframeAnimations.degreeVec(0.0F, 0.0F, -900.0F), NarakaInterpolations.FAST_STEP_IN)
+                    new Keyframe(2.0F, KeyframeAnimations.degreeVec(0.0F, 0.0F, -900.0F), NarakaInterpolations.EASE_OUT)
             ))
             .build();
 
