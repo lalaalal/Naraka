@@ -73,7 +73,9 @@ public final class NarakaRenderTypes {
             false,
             false,
             RenderType.CompositeState.builder()
+                    .setCullState(RenderStateShard.NO_CULL)
                     .setShaderState(new RenderStateShard.ShaderStateShard(NarakaShaders::bloomMask))
+                    .setWriteMaskState(RenderStateShard.COLOR_WRITE)
                     .setOutputState(NarakaRenderStateShards.BLOOM_MASK_TARGET)
                     .setTransparencyState(RenderStateShard.TRANSLUCENT_TRANSPARENCY)
                     .createCompositeState(false)

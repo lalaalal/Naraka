@@ -172,6 +172,14 @@ public class NarakaEntityTypes {
                     .noSave()
     );
 
+    public static final HolderProxy<EntityType<?>, EntityType<FlashExplosion>> FLASH_EXPLOSION = register(
+            "flash_explosion",
+            EntityType.Builder.<FlashExplosion>of(FlashExplosion::new, MobCategory.MISC)
+                    .fireImmune()
+                    .sized(0, 0)
+                    .noSave()
+    );
+
     private static <T extends Entity> HolderProxy<EntityType<?>, EntityType<T>> register(String name, EntityType.Builder<T> builder) {
         return RegistryProxy.register(Registries.ENTITY_TYPE, name, () -> builder.build(name));
     }
