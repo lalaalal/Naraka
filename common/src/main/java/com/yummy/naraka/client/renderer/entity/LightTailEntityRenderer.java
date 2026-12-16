@@ -3,18 +3,20 @@ package com.yummy.naraka.client.renderer.entity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.yummy.naraka.client.NarakaRenderTypes;
+import com.yummy.naraka.client.renderer.NarakaRenderBuffers;
 import com.yummy.naraka.client.util.NarakaRenderUtils;
 import com.yummy.naraka.util.Color;
 import com.yummy.naraka.world.entity.LightTailEntity;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.util.Mth;
-import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 public abstract class LightTailEntityRenderer<T extends LightTailEntity> extends EntityRenderer<T> {
     private static final float TAIL_WIDTH = 0.15f;
@@ -31,34 +33,33 @@ public abstract class LightTailEntityRenderer<T extends LightTailEntity> extends
     @Override
     public void render(T entity, float entityYaw, float partialTick, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight) {
         super.render(entity, entityYaw, partialTick, poseStack, bufferSource, packedLight);
-        Vec3 partialTranslation = entity.position()
-                .subtract(entity.getPosition(partialTick));
-        renderTail(entity, partialTick, poseStack, bufferSource, partialTranslation);
+        renderTail(entity, partialTick, poseStack, bufferSource);
     }
 
-    protected void renderTail(T entity, float partialTick, PoseStack poseStack, MultiBufferSource bufferSource, Vec3 translation) {
+    protected void renderTail(T entity, float partialTick, PoseStack poseStack, MultiBufferSource bufferSource) {
         poseStack.pushPose();
         poseStack.translate(0, 0.25, 0);
-        poseStack.translate(translation.x, translation.y, translation.z);
-        List<Vector3f> tailPositions = entity.getTailPositions().stream()
-                .map(position -> position.subtract(entity.position()))
+        List<Vector3f> tailPositions = entity.getTailPositions(partialTick)
+                .stream()
+                .map(position -> position.subtract(entity.getPosition(partialTick)))
                 .map(NarakaRenderUtils::vector3f)
-                .toList();
-        VertexConsumer vertexConsumer = bufferSource.getBuffer(NarakaRenderTypes.emissive());
+                .collect(Collectors.toList());
+        VertexConsumer vertexConsumer = NarakaRenderBuffers.naraka$get()
+                .naraka$getBuffer(NarakaRenderTypes.bloomMask(), bufferSource.getBuffer(RenderType.lightning()));
+        tailPositions.add(0, new Vector3f());
         float partSize = 1 / (float) tailPositions.size();
         for (int index = 0; index < tailPositions.size() - 1; index++) {
             Vector3f from = tailPositions.get(index);
             Vector3f to = tailPositions.get(index + 1);
             float delta = index / (float) tailPositions.size();
             int alpha = calculateAlpha(delta);
-            if (alpha > 0.4) {
+            if (delta > 0.4) {
                 float nextDelta = (index + entity.getTailUpdateCount()) / (float) tailPositions.size();
                 int nextAlpha = calculateAlpha(nextDelta);
                 alpha = Mth.lerpInt(partialTick, alpha, nextAlpha);
             }
 
-            Color color = Color.of(entity.getTailColor()).withAlpha(alpha);
-            renderTailPart(entity, partialTick, poseStack.last(), vertexConsumer, from, to, delta, partSize, color.pack());
+            renderTailPart(entity, partialTick, poseStack.last(), vertexConsumer, from, to, delta, partSize, Color.combine(alpha, entity.getTailColor()));
         }
 
         poseStack.popPose();

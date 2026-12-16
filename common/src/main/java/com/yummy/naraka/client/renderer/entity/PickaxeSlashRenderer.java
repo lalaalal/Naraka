@@ -13,7 +13,6 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
 
 import java.util.function.BiFunction;
@@ -30,6 +29,8 @@ public class PickaxeSlashRenderer extends LightTailEntityRenderer<PickaxeSlash> 
 
     @Override
     public void render(PickaxeSlash entity, float entityYaw, float partialTick, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight) {
+        if (entity.tickCount < 1)
+            return;
         super.render(entity, entityYaw, partialTick, poseStack, bufferSource, packedLight);
         int color = entity.getColor(partialTick);
         float yRot = 180 + entity.getYRot();
@@ -40,7 +41,7 @@ public class PickaxeSlashRenderer extends LightTailEntityRenderer<PickaxeSlash> 
         poseStack.translate(0, -0.25, 0);
         poseStack.mulPose(Axis.YN.rotationDegrees(yRot));
         poseStack.rotateAround(Axis.ZN.rotationDegrees(zRot), 0, 0.5f, 0);
-        poseStack.translate(0, 0, -0.25);
+        poseStack.translate(0, 0, -0.3);
         RenderType renderType = RenderType.entityTranslucentEmissive(getTextureLocation(entity));
         VertexConsumer vertexConsumer = bufferSource.getBuffer(renderType);
         NarakaRenderUtils.renderFlatImage(poseStack.last(), vertexConsumer, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, color, Direction.Axis.X);
@@ -48,11 +49,12 @@ public class PickaxeSlashRenderer extends LightTailEntityRenderer<PickaxeSlash> 
     }
 
     @Override
-    protected void renderTail(PickaxeSlash entity, float partialTick, PoseStack poseStack, MultiBufferSource bufferSource, Vec3 translation) {
-        Vector3f vector3f = new Vector3f(0, 0, 1)
-                .rotate(Axis.ZN.rotationDegrees(entity.getZRot()))
-                .rotate(Axis.YN.rotationDegrees(180 + entity.getYRot()));
-        super.renderTail(entity, partialTick, poseStack, bufferSource, new Vec3(vector3f).add(translation).add(0, 1.2, 0));
+    protected void renderTail(PickaxeSlash entity, float partialTick, PoseStack poseStack, MultiBufferSource bufferSource) {
+        poseStack.pushPose();
+        poseStack.translate(0, 1.2, 0);
+        super.renderTail(entity, partialTick, poseStack, bufferSource);
+
+        poseStack.popPose();
     }
 
     @Override

@@ -41,12 +41,42 @@ public final class NarakaRenderTypes {
             false,
             RenderType.CompositeState.builder()
                     .setShaderState(new RenderStateShard.ShaderStateShard(NarakaShaders::longinus))
+                    .setOutputState(NarakaRenderStateShards.LONGINUS_TARGET)
                     .setTextureState(
                             RenderStateShard.MultiTextureStateShard.builder()
                                     .add(TheEndPortalRenderer.END_SKY_LOCATION, false, false)
                                     .add(NarakaTextures.LONGINUS, false, false)
                                     .build()
                     )
+                    .createCompositeState(false)
+    );
+
+    private static final RenderType RYOIKI_MASK = RenderType.create(
+            "ryoiki_mask",
+            DefaultVertexFormat.POSITION_COLOR,
+            VertexFormat.Mode.QUADS,
+            1536,
+            false,
+            false,
+            RenderType.CompositeState.builder()
+                    .setShaderState(new RenderStateShard.ShaderStateShard(NarakaShaders::ryoikiMask))
+                    .setOutputState(NarakaRenderStateShards.RYOIKI_MASK_TARGET)
+                    .createCompositeState(false)
+    );
+
+    private static final RenderType BLOOM_MASK = RenderType.create(
+            "bloom_mask",
+            DefaultVertexFormat.POSITION_COLOR,
+            VertexFormat.Mode.QUADS,
+            1536,
+            false,
+            false,
+            RenderType.CompositeState.builder()
+                    .setCullState(RenderStateShard.NO_CULL)
+                    .setShaderState(new RenderStateShard.ShaderStateShard(NarakaShaders::bloomMask))
+                    .setWriteMaskState(RenderStateShard.COLOR_WRITE)
+                    .setOutputState(NarakaRenderStateShards.BLOOM_MASK_TARGET)
+                    .setTransparencyState(RenderStateShard.TRANSLUCENT_TRANSPARENCY)
                     .createCompositeState(false)
     );
 
@@ -62,7 +92,16 @@ public final class NarakaRenderTypes {
         return RenderType.lightning();
     }
 
-    public static void initialize() {
+    public static RenderType ryoikiMask() {
+        return RYOIKI_MASK;
+    }
 
+    public static RenderType bloomMask() {
+        return BLOOM_MASK;
+    }
+
+    public static void initialize() {
+        RenderTypeGroup.RYOIKI_MASK.add(RYOIKI_MASK);
+        RenderTypeGroup.BLOOM_MASK.add(BLOOM_MASK);
     }
 }

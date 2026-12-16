@@ -1,0 +1,10 @@
+{
+  "vertex": "minecraft:blit_screen",
+  "fragment": "naraka:copy_depth",
+  "samplers": [
+    {
+      "name": "DepthSampler"
+    }
+  ],
+  "uniforms": []
+}

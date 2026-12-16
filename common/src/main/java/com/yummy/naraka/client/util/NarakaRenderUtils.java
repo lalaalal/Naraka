@@ -1,8 +1,11 @@
 package com.yummy.naraka.client.util;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.blaze3d.pipeline.RenderTarget;
+import com.mojang.blaze3d.platform.GlStateManager;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.*;
 import com.mojang.math.Axis;
+import com.yummy.naraka.client.NarakaShaders;
 import com.yummy.naraka.util.Color;
 import com.yummy.naraka.util.NarakaUtils;
 import net.minecraft.client.Minecraft;
@@ -10,6 +13,7 @@ import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.Direction;
@@ -21,9 +25,11 @@ import net.minecraft.world.phys.Vec3;
 import org.joml.Quaternionf;
 import org.joml.Vector2f;
 import org.joml.Vector3f;
+import org.lwjgl.opengl.GL11;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.function.BiFunction;
 
 public class NarakaRenderUtils {
@@ -208,5 +214,87 @@ public class NarakaRenderUtils {
                 .normal(pose.normal(), 0, 1, 0)
                 .color(Color.combine(alpha, color))
                 .endVertex();
+    }
+
+    public static void drawFullScreenBuffer() {
+        BufferBuilder bufferBuilder = RenderSystem.renderThreadTesselator().getBuilder();
+        bufferBuilder.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION);
+        bufferBuilder.vertex(0.0F, 0.0F, 0.0F);
+        bufferBuilder.vertex(1.0F, 0.0F, 0.0F);
+        bufferBuilder.vertex(1.0F, 1.0F, 0.0F);
+        bufferBuilder.vertex(0.0F, 1.0F, 0.0F);
+        BufferUploader.draw(bufferBuilder.end());
+    }
+
+    public static void pillar(VertexConsumer vertexConsumer, PoseStack.Pose pose, float innerSize, float outerSize, float minY, float maxY, int color) {
+        plane(vertexConsumer, pose, new Vector3f(-innerSize, minY, outerSize), new Vector3f(innerSize, maxY, outerSize), color);
+        plane(vertexConsumer, pose, new Vector3f(-innerSize, maxY, -outerSize), new Vector3f(innerSize, minY, -outerSize), color);
+        plane(vertexConsumer, pose, new Vector3f(outerSize, minY, innerSize), new Vector3f(outerSize, maxY, -innerSize), color);
+        plane(vertexConsumer, pose, new Vector3f(-outerSize, maxY, innerSize), new Vector3f(-outerSize, minY, -innerSize), color);
+    }
+
+    public static void plane(VertexConsumer vertexConsumer, PoseStack.Pose pose, Vector3f min, Vector3f max, int color) {
+        vertex(vertexConsumer, pose, new Vector3f(min.x, max.y, min.z), color);
+        vertex(vertexConsumer, pose, new Vector3f(min.x, min.y, min.z), color);
+        vertex(vertexConsumer, pose, new Vector3f(max.x, min.y, max.z), color);
+        vertex(vertexConsumer, pose, new Vector3f(max.x, max.y, max.z), color);
+    }
+
+    public static void vertex(VertexConsumer vertexConsumer, PoseStack.Pose pose, Vector3f position, int color) {
+        vertexConsumer.vertex(pose.pose(), position.x(), position.y(), position.z()).color(color);
+    }
+
+    public static void blitToMain(RenderTarget renderTarget, ShaderInstance shaderInstance) {
+        RenderTarget mainTarget = Minecraft.getInstance().getMainRenderTarget();
+        mainTarget.bindWrite(false);
+
+        RenderSystem.blendFuncSeparate(
+                GlStateManager.SourceFactor.SRC_ALPHA,
+                GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA,
+                GlStateManager.SourceFactor.ZERO,
+                GlStateManager.DestFactor.ONE
+        );
+        RenderSystem.disableDepthTest();
+        shaderInstance.setSampler("DiffuseSampler", renderTarget.getColorTextureId());
+        shaderInstance.apply();
+        drawFullScreenBuffer();
+        shaderInstance.clear();
+
+        RenderSystem.enableDepthTest();
+    }
+
+    public static void copyDepth(RenderTarget sourceTarget, RenderTarget destinationTarget) {
+        destinationTarget.bindWrite(true);
+
+        RenderSystem.colorMask(false, false, false, false);
+        RenderSystem.enableDepthTest();
+        RenderSystem.depthMask(true);
+        RenderSystem.depthFunc(GL11.GL_ALWAYS);
+        RenderSystem.disableBlend();
+        RenderSystem.disableCull();
+
+        ShaderInstance shaderInstance = Objects.requireNonNull(NarakaShaders.copyDepth());
+        shaderInstance.setSampler("DepthSampler", sourceTarget.getDepthTextureId());
+        shaderInstance.apply();
+        drawFullScreenBuffer();
+        shaderInstance.clear();
+
+        RenderSystem.depthFunc(GL11.GL_LEQUAL);
+        RenderSystem.colorMask(true, true, true, true);
+        RenderSystem.enableCull();
+    }
+
+    public static void clearTargetFromTexture(RenderTarget renderTarget, int textureId) {
+        renderTarget.bindWrite(false);
+
+        RenderSystem.disableDepthTest();
+        RenderSystem.disableBlend();
+        ShaderInstance shaderInstance = Objects.requireNonNull(NarakaShaders.clearHandMask());
+        shaderInstance.setSampler("DiffuseSampler", textureId);
+        shaderInstance.apply();
+        NarakaRenderUtils.drawFullScreenBuffer();
+        shaderInstance.clear();
+
+        RenderSystem.enableDepthTest();
     }
 }

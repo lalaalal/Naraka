@@ -7,6 +7,7 @@
   "client": [
     "client.BossHealthOverlayMixin",
     "client.BufferBuilderMixin",
+    "client.BufferSourceMixin",
     "client.CameraMixin",
     "client.ClientHandshakePacketListenerImplMixin",
     "client.ClientLevelMixin",
@@ -20,6 +21,7 @@
     "client.HumanoidArmorLayerMixin",
     "client.ItemBlockRenderTypesMixin",
     "client.ItemEntityRendererMixin",
+    "client.ItemInHandRendererMixin",
     "client.ItemRendererMixin",
     "client.ItemStackMixin",
     "client.KeyboardInputMixin",
@@ -31,6 +33,7 @@
     "client.ParticleEngineMixin",
     "client.PostChainMixin",
     "client.PostPassMixin",
+    "client.RenderBuffersMixin",
     "client.ScreenEffectRendererMixin",
     "client.SoundEngineMixin",
     "client.SoundManagerMixin",

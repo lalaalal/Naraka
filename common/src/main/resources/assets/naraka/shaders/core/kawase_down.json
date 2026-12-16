@@ -1,0 +1,10 @@
+{
+  "vertex": "minecraft:blit_screen",
+  "fragment": "naraka:kawase_down",
+  "samplers": [
+    {
+      "name": "InSampler"
+    }
+  ],
+  "uniforms": []
+}

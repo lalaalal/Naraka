@@ -1,0 +1,10 @@
+{
+  "vertex": "minecraft:blit_screen",
+  "fragment": "naraka:clear_hand_mask",
+  "samplers": [
+    {
+      "name": "DiffuseSampler"
+    }
+  ],
+  "uniforms": []
+}

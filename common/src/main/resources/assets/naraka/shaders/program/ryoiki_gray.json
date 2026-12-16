@@ -12,6 +12,9 @@
   "samplers": [
     {
       "name": "DiffuseSampler"
+    },
+    {
+      "name": "RyoikiMaskSampler"
     }
   ],
   "uniforms": [

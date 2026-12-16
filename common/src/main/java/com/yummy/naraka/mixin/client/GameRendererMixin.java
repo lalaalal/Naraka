@@ -1,12 +1,19 @@
 package com.yummy.naraka.mixin.client;
 
+import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.yummy.naraka.client.renderer.NarakaRenderComponentAccess;
+import com.yummy.naraka.client.renderer.NarakaRenderTargets;
 import com.yummy.naraka.client.renderer.uniform.UniformLayoutRegistry;
+import com.yummy.naraka.client.util.IrisCompat;
+import com.yummy.naraka.client.util.NarakaRenderUtils;
 import com.yummy.naraka.world.entity.data.DynamicPostEffectHelper;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.PostChain;
+import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.entity.player.Player;
@@ -19,9 +26,11 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import javax.annotation.Nullable;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 @Mixin(GameRenderer.class)
 public abstract class GameRendererMixin {
@@ -39,6 +48,10 @@ public abstract class GameRendererMixin {
 
     @Shadow
     public abstract Camera getMainCamera();
+
+    @Shadow
+    @Nullable
+    public ShaderInstance blitShader;
 
     @Unique
     private final List<PostChain> naraka$dynamicPostChains = new ArrayList<>();
@@ -85,5 +98,25 @@ public abstract class GameRendererMixin {
                 postChain.process(partialTicks);
             }
         }
+    }
+
+    @Inject(method = "renderItemInHand", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vertex/PoseStack;popPose()V", shift = At.Shift.AFTER))
+    private void clearRyoikiHandMask(PoseStack poseStack, Camera activeRenderInfo, float partialTicks, CallbackInfo ci) {
+        if (IrisCompat.isShaderPackInUse())
+            return;
+
+        RenderTarget mainTarget = Minecraft.getInstance().getMainRenderTarget();
+        NarakaRenderTargets narakaRenderTargets = NarakaRenderComponentAccess.naraka$get().naraka$getRenderTargets();
+        RenderTarget renderTarget = narakaRenderTargets.ryoikiMask;
+        NarakaRenderUtils.clearTargetFromTexture(renderTarget, mainTarget.getDepthTextureId());
+        NarakaRenderUtils.clearTargetFromTexture(renderTarget, narakaRenderTargets.longinus.getDepthTextureId());
+        mainTarget.bindWrite(false);
+    }
+
+    @Inject(method = "renderLevel", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/GameRenderer;renderItemInHand(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/Camera;F)V"))
+    private void executeNarakaRenderTargetsWithoutIris(float partialTicks, long finishTimeNano, PoseStack poseStack, CallbackInfo ci) {
+        NarakaRenderComponentAccess narakaRenderComponents = NarakaRenderComponentAccess.naraka$get();
+        narakaRenderComponents.naraka$getBloomRenderer().executeBloomComposite(minecraft.getMainRenderTarget());
+        NarakaRenderUtils.blitToMain(narakaRenderComponents.naraka$getRenderTargets().longinus, Objects.requireNonNull(blitShader));
     }
 }

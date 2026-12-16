@@ -1,0 +1,22 @@
+{
+  "vertex": "minecraft:blit_screen",
+  "fragment": "naraka:bloom_composite",
+  "samplers": [
+    {
+      "name": "MaskSampler"
+    },
+    {
+      "name": "BloomSampler"
+    }
+  ],
+  "uniforms": [
+    {
+      "name": "intensity",
+      "type": "float",
+      "count": 1,
+      "values": [
+        3.0
+      ]
+    }
+  ]
+}

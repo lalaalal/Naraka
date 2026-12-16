@@ -18,6 +18,7 @@ import net.minecraft.world.phys.Vec3;
 
 public class ShinyEffect extends Entity {
     public static final EntityDataAccessor<Boolean> IS_VERTICAL = SynchedEntityData.defineId(ShinyEffect.class, EntityDataSerializers.BOOLEAN);
+    public static final EntityDataAccessor<Boolean> RYOIKI_MASK = SynchedEntityData.defineId(ShinyEffect.class, EntityDataSerializers.BOOLEAN);
     public static final EntityDataAccessor<Float> SCALE = SynchedEntityData.defineId(ShinyEffect.class, EntityDataSerializers.FLOAT);
     public static final EntityDataAccessor<Integer> LIFETIME = SynchedEntityData.defineId(ShinyEffect.class, EntityDataSerializers.INT);
     public static final EntityDataAccessor<Integer> COLOR = SynchedEntityData.defineId(ShinyEffect.class, EntityDataSerializers.INT);
@@ -52,8 +53,16 @@ public class ShinyEffect extends Entity {
         entityData.set(ROTATION, rotation);
     }
 
+    public void setRyoikiMask(boolean ryoikiMask) {
+        entityData.set(RYOIKI_MASK, ryoikiMask);
+    }
+
     public boolean isVertical() {
         return entityData.get(IS_VERTICAL);
+    }
+
+    public boolean isRyoikiMask() {
+        return entityData.get(RYOIKI_MASK);
     }
 
     public float getScale() {
@@ -73,18 +82,19 @@ public class ShinyEffect extends Entity {
     }
 
     @Override
+    public void tick() {
+        if (tickCount > getLifetime())
+            discard();
+    }
+
+    @Override
     protected void defineSynchedData() {
         entityData.define(IS_VERTICAL, false);
+        entityData.define(RYOIKI_MASK, false);
         entityData.define(SCALE, 1.0f);
         entityData.define(LIFETIME, 20);
         entityData.define(COLOR, 0xffffff);
         entityData.define(ROTATION, 0.0f);
-    }
-
-    @Override
-    public void tick() {
-        if (tickCount > getLifetime())
-            discard();
     }
 
     @Override

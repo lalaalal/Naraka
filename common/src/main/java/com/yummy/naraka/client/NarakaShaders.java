@@ -13,9 +13,19 @@ public final class NarakaShaders {
     @Nullable
     private static ShaderInstance longinusCutout;
     @Nullable
-    private static ShaderInstance space;
+    private static ShaderInstance ryoikiMask;
     @Nullable
-    private static ShaderInstance spaceCutout;
+    private static ShaderInstance clearHandMask;
+    @Nullable
+    private static ShaderInstance bloomMask;
+    @Nullable
+    private static ShaderInstance kawaseDown;
+    @Nullable
+    private static ShaderInstance kawaseUp;
+    @Nullable
+    private static ShaderInstance bloomComposite;
+    @Nullable
+    private static ShaderInstance copyDepth;
 
     public static ShaderInstance longinus() {
         if (longinus == null)
@@ -29,16 +39,46 @@ public final class NarakaShaders {
         return longinusCutout;
     }
 
-    public static ShaderInstance space() {
-        if (space == null)
-            throw new IllegalStateException("space shader is not initialized");
-        return space;
+    public static ShaderInstance ryoikiMask() {
+        if (ryoikiMask == null)
+            throw new IllegalStateException("ryoiki_mask is not initialized");
+        return ryoikiMask;
     }
 
-    public static ShaderInstance spaceCutout() {
-        if (spaceCutout == null)
-            throw new IllegalStateException("space_cutout shader is not initialized");
-        return spaceCutout;
+    public static ShaderInstance clearHandMask() {
+        if (clearHandMask == null)
+            throw new IllegalStateException("clear_hand_mask is not initialized");
+        return clearHandMask;
+    }
+
+    public static ShaderInstance bloomMask() {
+        if (bloomMask == null)
+            throw new IllegalStateException("bloom_mask is not initialized");
+        return bloomMask;
+    }
+
+    public static ShaderInstance kawaseDown() {
+        if (kawaseDown == null)
+            throw new IllegalStateException("kawase_down is not initialized");
+        return kawaseDown;
+    }
+
+    public static ShaderInstance kawaseUp() {
+        if (kawaseUp == null)
+            throw new IllegalStateException("kawase_up is not initialized");
+        return kawaseUp;
+    }
+
+    public static ShaderInstance bloomComposite() {
+        if (bloomComposite == null)
+            throw new IllegalStateException("bloom_composite is not initialized");
+        return bloomComposite;
+    }
+
+    public static ShaderInstance copyDepth() {
+        if (copyDepth == null)
+            throw new IllegalStateException("copy_depth is not initialized");
+        return copyDepth;
     }
 
     public static void initialize() {
@@ -48,11 +88,26 @@ public final class NarakaShaders {
         ShaderRegistry.register(NarakaMod.location("longinus_cutout"), DefaultVertexFormat.POSITION_TEX, shaderInstance -> {
             longinusCutout = shaderInstance;
         });
-        ShaderRegistry.register(NarakaMod.location("space"), DefaultVertexFormat.POSITION, shaderInstance -> {
-            space = shaderInstance;
+        ShaderRegistry.register(NarakaMod.location("ryoiki_mask"), DefaultVertexFormat.POSITION_COLOR, shaderInstance -> {
+            ryoikiMask = shaderInstance;
         });
-        ShaderRegistry.register(NarakaMod.location("space_cutout"), DefaultVertexFormat.POSITION_TEX, shaderInstance -> {
-            spaceCutout = shaderInstance;
+        ShaderRegistry.register(NarakaMod.location("clear_hand_mask"), DefaultVertexFormat.POSITION, shaderInstance -> {
+            clearHandMask = shaderInstance;
+        });
+        ShaderRegistry.register(NarakaMod.location("bloom_mask"), DefaultVertexFormat.POSITION_COLOR, shaderInstance -> {
+            bloomMask = shaderInstance;
+        });
+        ShaderRegistry.register(NarakaMod.location("kawase_down"), DefaultVertexFormat.POSITION, shaderInstance -> {
+            kawaseDown = shaderInstance;
+        });
+        ShaderRegistry.register(NarakaMod.location("kawase_up"), DefaultVertexFormat.POSITION, shaderInstance -> {
+            kawaseUp = shaderInstance;
+        });
+        ShaderRegistry.register(NarakaMod.location("bloom_composite"), DefaultVertexFormat.POSITION, shaderInstance -> {
+            bloomComposite = shaderInstance;
+        });
+        ShaderRegistry.register(NarakaMod.location("copy_depth"), DefaultVertexFormat.POSITION, shaderInstance -> {
+            copyDepth = shaderInstance;
         });
     }
 }
