@@ -1,15 +1,12 @@
 package com.yummy.naraka.mixin.client;
 
 import com.mojang.blaze3d.pipeline.RenderTarget;
-import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.yummy.naraka.client.NarakaShaders;
+import com.yummy.naraka.client.renderer.NarakaRenderComponentAccess;
 import com.yummy.naraka.client.renderer.NarakaRenderTargets;
-import com.yummy.naraka.client.renderer.RenderTargetsAccess;
 import com.yummy.naraka.client.renderer.uniform.UniformLayoutRegistry;
 import com.yummy.naraka.client.util.IrisCompat;
 import com.yummy.naraka.client.util.NarakaRenderUtils;
-import com.yummy.naraka.config.NarakaConfig;
 import com.yummy.naraka.world.entity.data.DynamicPostEffectHelper;
 import net.minecraft.client.Camera;
 import net.minecraft.client.DeltaTracker;
@@ -106,73 +103,23 @@ public abstract class GameRendererMixin {
         }
     }
 
-    @Unique
-    private void naraka$blitToMain(RenderTarget renderTarget, ShaderInstance shaderInstance) {
-        RenderTarget mainTarget = Minecraft.getInstance().getMainRenderTarget();
-        mainTarget.bindWrite(false);
-
-        RenderSystem.blendFuncSeparate(
-                GlStateManager.SourceFactor.SRC_ALPHA,
-                GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA,
-                GlStateManager.SourceFactor.ZERO,
-                GlStateManager.DestFactor.ONE
-        );
-        RenderSystem.disableDepthTest();
-        shaderInstance.setSampler("DiffuseSampler", renderTarget.getColorTextureId());
-        shaderInstance.apply();
-        NarakaRenderUtils.drawFullScreenBuffer();
-        shaderInstance.clear();
-
-        RenderSystem.enableDepthTest();
-    }
-
     @Inject(method = "renderItemInHand", at = @At(value = "INVOKE", target = "Lorg/joml/Matrix4fStack;popMatrix()Lorg/joml/Matrix4fStack;"))
     private void clearRyoikiHandMask(Camera camera, float partialTick, Matrix4f projectionMatrix, CallbackInfo ci) {
         if (IrisCompat.isShaderPackInUse())
             return;
 
         RenderTarget mainTarget = Minecraft.getInstance().getMainRenderTarget();
-        RenderTarget renderTarget = RenderTargetsAccess.naraka$get().ryoikiMask;
-        renderTarget.bindWrite(false);
-
-        RenderSystem.disableDepthTest();
-        RenderSystem.disableBlend();
-        ShaderInstance shaderInstance = Objects.requireNonNull(NarakaShaders.clearHandMask());
-        shaderInstance.setSampler("DiffuseSampler", mainTarget.getDepthTextureId());
-        shaderInstance.apply();
-        NarakaRenderUtils.drawFullScreenBuffer();
-        shaderInstance.clear();
-
-        RenderSystem.enableDepthTest();
+        NarakaRenderTargets narakaRenderTargets = NarakaRenderComponentAccess.naraka$get().naraka$getRenderTargets();
+        RenderTarget renderTarget = narakaRenderTargets.ryoikiMask;
+        NarakaRenderUtils.clearTargetFromTexture(renderTarget, mainTarget.getDepthTextureId());
+        NarakaRenderUtils.clearTargetFromTexture(renderTarget, narakaRenderTargets.longinus.getDepthTextureId());
         mainTarget.bindWrite(false);
     }
 
     @Inject(method = "renderLevel", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/GameRenderer;renderItemInHand(Lnet/minecraft/client/Camera;FLorg/joml/Matrix4f;)V"))
     private void executeNarakaRenderTargetsWithoutIris(DeltaTracker deltaTracker, CallbackInfo ci) {
-        naraka$executeBloomComposite();
-        naraka$blitToMain(RenderTargetsAccess.naraka$get().longinus, Objects.requireNonNull(blitShader));
-    }
-
-    @Unique
-    private void naraka$executeBloomComposite() {
-        RenderTarget mainTarget = this.minecraft.getMainRenderTarget();
-        NarakaRenderTargets narakaRenderTargets = RenderTargetsAccess.naraka$get();
-
-        mainTarget.bindWrite(false);
-
-        RenderSystem.disableDepthTest();
-        RenderSystem.enableBlend();
-        RenderSystem.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE);
-
-        ShaderInstance shaderInstance = Objects.requireNonNull(NarakaShaders.bloomComposite());
-        shaderInstance.setSampler("MaskSampler", narakaRenderTargets.bloomMask.getColorTextureId());
-        shaderInstance.setSampler("BloomSampler", narakaRenderTargets.kawase[0].getColorTextureId());
-        shaderInstance.safeGetUniform("intensity").set(NarakaConfig.CLIENT.bloomMultiplier.getValue());
-        shaderInstance.apply();
-        NarakaRenderUtils.drawFullScreenBuffer();
-        shaderInstance.clear();
-
-        RenderSystem.enableDepthTest();
-        RenderSystem.defaultBlendFunc();
+        NarakaRenderComponentAccess narakaRenderComponents = NarakaRenderComponentAccess.naraka$get();
+        narakaRenderComponents.naraka$getBloomRenderer().executeBloomComposite(minecraft.getMainRenderTarget());
+        NarakaRenderUtils.blitToMain(narakaRenderComponents.naraka$getRenderTargets().longinus, Objects.requireNonNull(blitShader));
     }
 }
