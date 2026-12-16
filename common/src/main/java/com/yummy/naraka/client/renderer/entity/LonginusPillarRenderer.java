@@ -3,7 +3,7 @@ package com.yummy.naraka.client.renderer.entity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import com.yummy.naraka.client.NarakaRenderTypes;
-import com.yummy.naraka.client.renderer.entity.state.LonginusPillarRenderState;
+import com.yummy.naraka.client.renderer.entity.state.SizedEntityRenderState;
 import com.yummy.naraka.client.util.NarakaRenderUtils;
 import com.yummy.naraka.world.entity.LonginusPillar;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -12,7 +12,7 @@ import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 
-public class LonginusPillarRenderer extends EntityRenderer<LonginusPillar, LonginusPillarRenderState> {
+public class LonginusPillarRenderer extends EntityRenderer<LonginusPillar, SizedEntityRenderState> {
     public LonginusPillarRenderer(EntityRendererProvider.Context context) {
         super(context);
     }
@@ -23,18 +23,18 @@ public class LonginusPillarRenderer extends EntityRenderer<LonginusPillar, Longi
     }
 
     @Override
-    public LonginusPillarRenderState createRenderState() {
-        return new LonginusPillarRenderState();
+    public SizedEntityRenderState createRenderState() {
+        return new SizedEntityRenderState();
     }
 
     @Override
-    public void extractRenderState(LonginusPillar entity, LonginusPillarRenderState state, float partialTicks) {
+    public void extractRenderState(LonginusPillar entity, SizedEntityRenderState state, float partialTicks) {
         super.extractRenderState(entity, state, partialTicks);
         state.size = entity.getSize(partialTicks);
     }
 
     @Override
-    public void submit(LonginusPillarRenderState state, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState camera) {
+    public void submit(SizedEntityRenderState state, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState camera) {
         super.submit(state, poseStack, submitNodeCollector, camera);
         poseStack.pushPose();
         poseStack.rotate(Axis.YP.rotation(state.ageInTicks * 0.05f));

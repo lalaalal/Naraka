@@ -13,7 +13,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 
 public class LonginusPillar extends Entity {
-    private final int lifetime = 50;
+    private static final int LIFETIME = 50;
     private final float initialSize = 1f;
     private float size = initialSize;
     private float prevSize = initialSize;
@@ -34,8 +34,8 @@ public class LonginusPillar extends Entity {
 
         if (size <= 0)
             discard();
-        if (tickCount > lifetime) {
-            float t = (tickCount - lifetime) / 20f;
+        if (tickCount > LIFETIME) {
+            float t = (tickCount - LIFETIME) / 20f;
             size = Interpolation.FLOAT_EASE_IN.apply(t, initialSize, 0);
         }
     }

@@ -36,6 +36,7 @@ public class NarakaEntityRendererProviders {
         register(NarakaEntityTypes.NARAKA_PORTAL, NarakaPortalRenderer::new);
 
         register(NarakaEntityTypes.LONGINUS_PILLAR, LonginusPillarRenderer::new);
+        register(NarakaEntityTypes.FLASH_EXPLOSION, FlashExplosionRenderer::new);
     }
 
     private static <T extends Entity, D extends T> void register(HolderProxy<EntityType<?>, EntityType<D>> type, EntityRendererProvider<T> provider) {

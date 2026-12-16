@@ -48,7 +48,7 @@ public record GlitchConfig(int duration, float maxGlitchChance, Vector2fc minGri
     public static final CompositeEasing DEFAULT_EASING = CompositeEasing.roundTrip(NarakaEasingFunctions.EASE_OUT, NarakaEasingFunctions.EASE_OUT);
 
     public static final GlitchConfig DEFAULT = new GlitchConfig(40, 0.25f, DEFAULT_MIN_GRID, DEFAULT_MAX_GRID, DEFAULT_EASING);
-    public static final GlitchConfig ENTER_PHASE3 = new GlitchConfig(60, 0.15f, ENTER_PHASE3_MIN_GRID, ENTER_PHASE3_MAX_GRID, DEFAULT_EASING);
+    public static final GlitchConfig ENTER_PHASE3 = new GlitchConfig(40, 0.15f, ENTER_PHASE3_MIN_GRID, ENTER_PHASE3_MAX_GRID, DEFAULT_EASING);
 
     @Override
     public DynamicPostEffectType<?> type() {

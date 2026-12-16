@@ -2,10 +2,7 @@ package com.yummy.naraka.client;
 
 import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.renderpearl.api.pipeline.BlendFunction;
-import com.mojang.renderpearl.api.pipeline.ColorTargetState;
-import com.mojang.renderpearl.api.pipeline.DepthStencilState;
-import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
+import com.mojang.renderpearl.api.pipeline.*;
 import com.yummy.naraka.NarakaMod;
 import com.yummy.naraka.client.init.RenderPipelineRegistry;
 import net.minecraft.client.renderer.BindGroupLayouts;
@@ -118,7 +115,8 @@ public final class NarakaRenderPipelines {
                     .withBindGroupLayout(BindGroupLayouts.DYNAMIC_TRANSFORMS)
                     .withPrimitiveTopology(PrimitiveTopology.QUADS)
                     .withColorTargetState(new ColorTargetState(Optional.of(BlendFunction.TRANSLUCENT), ColorTargetState.WRITE_ALL))
-                    .withDepthStencilState(DepthStencilState.DEFAULT)
+                    .withDepthStencilState(new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false))
+                    .withCull(false)
                     .build(),
             RenderPassLayouts.COLOR_DEPTH
     );

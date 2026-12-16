@@ -6,6 +6,7 @@ import com.yummy.naraka.core.posteffects.GlitchConfig;
 import com.yummy.naraka.util.NarakaSkillUtils;
 import com.yummy.naraka.util.NarakaUtils;
 import com.yummy.naraka.world.entity.AbstractHerobrine;
+import com.yummy.naraka.world.entity.FlashExplosion;
 import com.yummy.naraka.world.entity.Herobrine;
 import com.yummy.naraka.world.entity.LonginusPillar;
 import com.yummy.naraka.world.entity.ai.skill.AttackSkill;
@@ -32,8 +33,9 @@ import java.util.function.Predicate;
 public class DestroyStructureSkill extends AttackSkill<Herobrine> {
     public static final Identifier LOCATION = skillIdentifier("herobrine.destroy_structure");
     private static final int SPHERE_RADIUS = 10;
-    private static final int FLOOR_DESTROY_START_TICK = 100;
-    private static final int FLOOR_DESTROY_END_TICK = 117;
+    private static final int DESTROY_START_TICK = 110;
+    private static final int FLOOR_DESTROY_START_TICK = DESTROY_START_TICK + 5;
+    private static final int FLOOR_DESTROY_END_TICK = FLOOR_DESTROY_START_TICK + 17;
     private static final int FLOOR_DESTROY_BASE_RADIUS = 25;
 
     private final List<BlockPos> positions = new ArrayList<>();
@@ -60,18 +62,26 @@ public class DestroyStructureSkill extends AttackSkill<Herobrine> {
     protected void tickAlways(ServerLevel level, @Nullable LivingEntity target) {
         runAt(25, () -> mob.playStaticAnimation(HerobrineAnimationIdentifiers.PREPARE_PHASE_3, 95, false, true));
 
+        runAt(70, () -> level.addFreshEntity(new FlashExplosion(level, mob.getEyePosition())));
         runAt(80, () -> mob.setNoGravity(true));
         runAt(87, () -> mob.setDeltaMovement(0, 0.6, 0));
         runBetween(85, 100, () -> reduceSpeed(0.75));
 
         runAt(95, () -> {
             for (ServerPlayer player : mob.players()) {
-                NarakaSkillUtils.sendGlitch(player, GlitchConfig.ENTER_PHASE3);
+                NarakaSkillUtils.sendHurtChromaticAberration(player);
             }
+            level.addFreshEntity(new FlashExplosion(level, mob.getEyePosition(), FlashExplosion.SHOCKWAVE_SIZE_EASING, FlashExplosion.SHOCKWAVE_ALPHA_EASING));
             level.addFreshEntity(new LonginusPillar(level, mob.position()));
-            level.playSound(null, mob, SoundEvents.END_PORTAL_SPAWN, SoundSource.AMBIENT);
+            level.playSound(null, mob, SoundEvents.END_PORTAL_SPAWN, SoundSource.AMBIENT, 5000, 1);
             mob.startHerobrineSky();
             mob.fixTimeAndWeather(level);
+        });
+
+        runAt(110, () -> {
+            for (ServerPlayer player : mob.players()) {
+                NarakaSkillUtils.sendGlitch(player, GlitchConfig.ENTER_PHASE3);
+            }
         });
 
         runAt(160, this::startPhase3);
@@ -87,7 +97,7 @@ public class DestroyStructureSkill extends AttackSkill<Herobrine> {
     }
 
     private boolean canDestroyStructure() {
-        return after(95) && radius < 95 && mob.hasSpawnPosition();
+        return after(DESTROY_START_TICK) && radius < 95 && mob.hasSpawnPosition();
     }
 
     private void destroyStructure(ServerLevel level) {

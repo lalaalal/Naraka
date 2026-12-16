@@ -3,7 +3,7 @@ package com.yummy.naraka.client.renderer.entity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import com.yummy.naraka.client.NarakaRenderTypes;
-import com.yummy.naraka.client.renderer.entity.state.MassiveLightningRenderState;
+import com.yummy.naraka.client.renderer.entity.state.SizedEntityRenderState;
 import com.yummy.naraka.client.util.NarakaRenderUtils;
 import com.yummy.naraka.world.entity.MassiveLightning;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -12,18 +12,18 @@ import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 
-public class MassiveLightningRenderer extends EntityRenderer<MassiveLightning, MassiveLightningRenderState> {
+public class MassiveLightningRenderer extends EntityRenderer<MassiveLightning, SizedEntityRenderState> {
     public MassiveLightningRenderer(EntityRendererProvider.Context context) {
         super(context);
     }
 
     @Override
-    public MassiveLightningRenderState createRenderState() {
-        return new MassiveLightningRenderState();
+    public SizedEntityRenderState createRenderState() {
+        return new SizedEntityRenderState();
     }
 
     @Override
-    public void extractRenderState(MassiveLightning entity, MassiveLightningRenderState reusedState, float partialTick) {
+    public void extractRenderState(MassiveLightning entity, SizedEntityRenderState reusedState, float partialTick) {
         super.extractRenderState(entity, reusedState, partialTick);
         reusedState.size = entity.getSize(partialTick);
     }
@@ -39,7 +39,7 @@ public class MassiveLightningRenderer extends EntityRenderer<MassiveLightning, M
     }
 
     @Override
-    public void submit(MassiveLightningRenderState renderState, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState cameraRenderState) {
+    public void submit(SizedEntityRenderState renderState, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState cameraRenderState) {
         poseStack.pushPose();
         poseStack.rotate(Axis.YP.rotation(renderState.ageInTicks * 0.05f));
         submitNodeCollector.submitCustomGeometry(poseStack, NarakaRenderTypes.emissive(), (pose, vertexConsumer) -> {

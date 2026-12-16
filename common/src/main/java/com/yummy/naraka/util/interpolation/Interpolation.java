@@ -26,10 +26,12 @@ public interface Interpolation<T> {
     Interpolation<Quaternionfc> Q_EASE_IN = Q_LINEAR.withEasing(EasingFunction.EASE_IN);
 
     static <T> T interpolate(float t, T from, T to, EasingFunction easing, Interpolation<T> interpolation) {
+        t = Math.clamp(t, 0, 1);
         return interpolation.apply(easing.apply(t), from, to);
     }
 
     static float interpolate(float t, float from, float to, EasingFunction easing) {
+        t = Math.clamp(t, 0, 1);
         return Mth.lerp(easing.apply(t), from, to);
     }
 
