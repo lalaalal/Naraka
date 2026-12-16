@@ -15,6 +15,8 @@ public interface RegistryReader<T> {
 
     Codec<T> codec();
 
+    Codec<Holder<T>> holderCodec();
+
     Optional<HolderOwner<T>> owner();
 
     Optional<Holder.Reference<T>> getHolder(ResourceKey<T> key);
@@ -42,6 +44,11 @@ public interface RegistryReader<T> {
         @Override
         public Codec<T> codec() {
             return registry.byNameCodec();
+        }
+
+        @Override
+        public Codec<Holder<T>> holderCodec() {
+            return registry.holderByNameCodec();
         }
 
         @Override

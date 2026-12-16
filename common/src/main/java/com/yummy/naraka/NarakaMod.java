@@ -15,6 +15,7 @@ import com.yummy.naraka.init.NarakaInitializer;
 import com.yummy.naraka.network.NarakaNetworks;
 import com.yummy.naraka.service.NarakaServices;
 import com.yummy.naraka.sounds.NarakaSoundEvents;
+import com.yummy.naraka.util.interpolation.NarakaEasingFunctions;
 import com.yummy.naraka.world.NarakaBiomes;
 import com.yummy.naraka.world.block.NarakaBlocks;
 import com.yummy.naraka.world.block.entity.NarakaBlockEntityTypes;
@@ -59,6 +60,7 @@ public final class NarakaMod {
         NarakaRegistries.initialize();
 
         NarakaDynamicPostEffectTypes.initialize();
+        NarakaEasingFunctions.initialize();
 
         NarakaCriteriaTriggers.initialize();
 

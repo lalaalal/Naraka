@@ -3,7 +3,7 @@ package com.yummy.naraka.client.renderer.uniform;
 import com.yummy.naraka.config.NarakaConfig;
 import com.yummy.naraka.core.posteffects.ChromaticAberrationConfig;
 import com.yummy.naraka.core.posteffects.NarakaDynamicPostEffectTypes;
-import com.yummy.naraka.util.NarakaUtils;
+import com.yummy.naraka.util.interpolation.Interpolation;
 import net.minecraft.util.Mth;
 
 public class ChromaticAberrationUniformLayout extends UniformLayout<ChromaticAberrationConfig> {
@@ -24,11 +24,11 @@ public class ChromaticAberrationUniformLayout extends UniformLayout<ChromaticAbe
 
     @Override
     protected void update(float time) {
-        float delta = Mth.clamp(time / config.duration(), 0, 1);
+        float t = Mth.clamp(time / config.duration(), 0, 1);
         float multiplier = NarakaConfig.CLIENT.chromaticAberrationMultiplier.getValue();
         this.time.storeValue(time);
-        this.intensity.storeValue(NarakaUtils.interpolate(delta, config.intensity() * multiplier, 0, NarakaUtils::fastStepIn));
-        this.distortion.storeValue(NarakaUtils.interpolate(delta, config.distortion() * multiplier, 0, NarakaUtils::fastStepIn));
-        this.zoom.storeValue(NarakaUtils.interpolate(delta, config.zoom() * multiplier, 0, NarakaUtils::fastStepIn));
+        this.intensity.storeValue(Interpolation.FLOAT_EASE_OUT.apply(t, config.intensity() * multiplier, 0));
+        this.distortion.storeValue(Interpolation.FLOAT_EASE_OUT.apply(t, config.distortion() * multiplier, 0));
+        this.zoom.storeValue(Interpolation.FLOAT_EASE_OUT.apply(t, config.zoom() * multiplier, 0));
     }
 }

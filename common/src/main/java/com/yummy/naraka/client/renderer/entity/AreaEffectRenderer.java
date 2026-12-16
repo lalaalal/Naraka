@@ -3,9 +3,12 @@ package com.yummy.naraka.client.renderer.entity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.yummy.naraka.client.NarakaClientContext;
+import com.yummy.naraka.client.NarakaRenderTypes;
 import com.yummy.naraka.client.NarakaTextures;
+import com.yummy.naraka.client.renderer.NarakaRenderBuffers;
 import com.yummy.naraka.util.Color;
-import com.yummy.naraka.util.NarakaUtils;
+import com.yummy.naraka.util.interpolation.EasingFunction;
+import com.yummy.naraka.util.interpolation.Interpolation;
 import com.yummy.naraka.world.entity.AreaEffect;
 import com.yummy.naraka.world.entity.AreaShape;
 import net.minecraft.client.renderer.LightTexture;
@@ -38,18 +41,24 @@ public class AreaEffectRenderer extends EntityRenderer<AreaEffect> {
         return RenderType.lightning();
     }
 
+    private VertexConsumer getBuffer(MultiBufferSource bufferSource, AreaEffect entity) {
+        VertexConsumer vertexConsumer = bufferSource.getBuffer(getRenderType(entity));
+        if (entity.isRyoikiMask())
+            return NarakaRenderBuffers.naraka$get()
+                    .naraka$getBuffer(NarakaRenderTypes.ryoikiMask(), vertexConsumer);
+        return vertexConsumer;
+    }
+
     @Override
     public void render(AreaEffect entity, float entityYaw, float partialTick, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight) {
         float ageInTicks = entity.tickCount + partialTick;
 
         int color = entity.getColor();
-        int alpha = (int) NarakaUtils.interpolate(ageInTicks / entity.getLifetime(), 0, entity.getMaxAlpha(), NarakaUtils::fadeInOut);
+        int alpha = (int) Interpolation.interpolate(ageInTicks / entity.getLifetime(), 0, entity.getMaxAlpha(), EasingFunction.ARCH_OUT);
         AreaShape shape = entity.getShape();
         poseStack.pushPose();
 
-        float x = entity.getXWidth() / 2;
-        float z = entity.getZWidth() / 2;
-        VertexConsumer vertexConsumer = bufferSource.getBuffer(getRenderType(entity));
+        VertexConsumer vertexConsumer = getBuffer(bufferSource, entity);
 
         PoseStack.Pose pose = poseStack.last();
         if (shape == AreaShape.RECTANGLE)

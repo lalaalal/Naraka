@@ -2078,7 +2078,7 @@ public class FinalHerobrineSkillAnimation {
             .addAnimation("main", new AnimationChannel(AnimationChannel.Targets.ROTATION,
                     new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
                     new Keyframe(0.625F, KeyframeAnimations.degreeVec(-17.5F, -22.5F, 0.0F), AnimationChannel.Interpolations.LINEAR),
-                    new Keyframe(1.25F, KeyframeAnimations.degreeVec(-3.17F, 338.73F, 2.31F), NarakaInterpolations.FAST_STEP_IN),
+                    new Keyframe(1.25F, KeyframeAnimations.degreeVec(-3.17F, 338.73F, 2.31F), NarakaInterpolations.EASE_OUT),
                     new Keyframe(1.4167F, KeyframeAnimations.degreeVec(-2.77F, 350.72F, 2.39F), AnimationChannel.Interpolations.LINEAR),
                     new Keyframe(2.2917F, KeyframeAnimations.degreeVec(-0.4377F, 351.8814F, 2.5353F), AnimationChannel.Interpolations.LINEAR),
                     new Keyframe(2.4167F, KeyframeAnimations.degreeVec(-0.4377F, 351.8814F, 2.5353F), AnimationChannel.Interpolations.LINEAR),

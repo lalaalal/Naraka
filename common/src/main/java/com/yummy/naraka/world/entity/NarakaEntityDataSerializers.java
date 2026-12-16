@@ -3,7 +3,7 @@ package com.yummy.naraka.world.entity;
 import com.mojang.serialization.Codec;
 import com.yummy.naraka.NarakaMod;
 import com.yummy.naraka.init.EntityDataSerializerRegistry;
-import com.yummy.naraka.util.QuadraticBezier;
+import com.yummy.naraka.util.interpolation.QuadraticBezier;
 import com.yummy.naraka.world.item.SoulType;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.syncher.EntityDataSerializer;

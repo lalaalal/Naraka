@@ -241,7 +241,7 @@ public class NarakaRenderUtils {
     }
 
     public static void vertex(VertexConsumer vertexConsumer, PoseStack.Pose pose, Vector3f position, int color) {
-        vertexConsumer.vertex(pose.pose(), position.x(), position.y(), position.z()).color(color);
+        vertexConsumer.vertex(pose.pose(), position.x(), position.y(), position.z()).color(color).endVertex();
     }
 
     public static void blitToMain(RenderTarget renderTarget, ShaderInstance shaderInstance) {

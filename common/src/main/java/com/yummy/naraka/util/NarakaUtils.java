@@ -9,8 +9,6 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.phys.Vec3;
-import org.joml.Vector3f;
-import org.joml.Vector3fc;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -18,75 +16,8 @@ import java.util.List;
 import java.util.function.BiConsumer;
 import java.util.function.BiPredicate;
 import java.util.function.Consumer;
-import java.util.function.Function;
 
 public class NarakaUtils {
-    private static final float A2 = 0.41421f;
-    private static final float A3 = 0.30277f;
-
-    public static float fastStepIn(float x) {
-        final float a = A3;
-        return ((-1 / (3 * x + a)) + a) / 3 + 1;
-    }
-
-    public static float fastStepOut(float x) {
-        final float a = A3;
-        return ((-1 / (3 * (x - 1) - a)) - a) / 3;
-    }
-
-    public static float easeInOut(float delta, float partition, float start, float end) {
-        float middle = (start + end) * partition;
-        if (delta < partition) {
-            float newDelta = fastStepOut(delta * (1 / partition));
-            return Mth.lerp(Mth.clamp(newDelta, 0, 1), start, middle);
-        } else {
-            float newDelta = fastStepIn((delta - partition) * (1 / (1 - partition)));
-            return Mth.lerp(Mth.clamp(newDelta, 0, 1), middle, end);
-        }
-    }
-
-    public static float fadeInOut(float x) {
-        if (x < 0.125f)
-            return Mth.sin(4 * Mth.PI * x);
-        if (x > 0.875f)
-            return -Mth.sin(4 * Mth.PI * x);
-        return 1;
-    }
-
-    public static Vector3f easeInOut(float delta, float partition, Vector3fc start, Vector3fc end, Vector3f dest) {
-        return dest.set(
-                easeInOut(delta, partition, start.x(), end.x()),
-                easeInOut(delta, partition, start.y(), end.y()),
-                easeInOut(delta, partition, start.z(), end.z())
-        );
-    }
-
-    public static float quadraticBezier(float delta, float v1, float v2, float v3) {
-        float m1 = Mth.lerp(delta, v1, v2);
-        float m2 = Mth.lerp(delta, v2, v3);
-        return Mth.lerp(delta, m1, m2);
-    }
-
-    public static Vec3 quadraticBezier(float delta, Vec3 v1, Vec3 v2, Vec3 v3) {
-        Vec3 m1 = v1.lerp(v2, delta);
-        Vec3 m2 = v2.lerp(v3, delta);
-        return m1.lerp(m2, delta);
-    }
-
-    public static float interpolate(float delta, float start, float end, Function<Float, Float> function) {
-        float newDelta = function.apply(delta);
-        return Mth.lerp(Mth.clamp(newDelta, 0, 1), start, end);
-    }
-
-    public static Vec3 interpolateVec3(float delta, Vec3 start, Vec3 end, Function<Float, Float> function) {
-        float newDelta = function.apply(delta);
-        return new Vec3(
-                Mth.lerp(Mth.clamp(newDelta, 0, 1), start.x, end.x),
-                Mth.lerp(Mth.clamp(newDelta, 0, 1), start.y, end.y),
-                Mth.lerp(Mth.clamp(newDelta, 0, 1), start.z, end.z)
-        );
-    }
-
     public static Vec3 lerp(float delta, Vec3 start, Vec3 end) {
         return new Vec3(
                 Mth.lerp(delta, start.x, end.x),

@@ -8,6 +8,7 @@ import com.yummy.naraka.network.NetworkManager;
 import com.yummy.naraka.network.packet.PostEffectConfigPacket;
 import com.yummy.naraka.network.packet.SoundControlPacket;
 import com.yummy.naraka.service.NarakaServices;
+import com.yummy.naraka.util.interpolation.NarakaEasingFunctions;
 import com.yummy.naraka.world.entity.data.DynamicPostEffectHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -105,7 +106,7 @@ public class NarakaSkillUtils {
 
     public static void sendRyoikiTenkai(ServerPlayer player, RyoikiTenkaiConfig config) {
         ResourceLocation postEffectId = config.type().id();
-        DynamicPostEffectHelper.addDynamicPostEffects(player, NarakaPostEffects.CHROMATIC_ABERRATION, postEffectId);
+        DynamicPostEffectHelper.addDynamicPostEffects(player, postEffectId, NarakaPostEffects.CHROMATIC_ABERRATION);
         NetworkManager.clientbound().send(player, new PostEffectConfigPacket(ChromaticAberrationConfig.DISTORTION_ONLY));
         registerPostEffectRemoveJob(player, NarakaPostEffects.CHROMATIC_ABERRATION, 50);
 
@@ -120,13 +121,13 @@ public class NarakaSkillUtils {
     public static void sendHurtChromaticAberration(ServerPlayer player, ChromaticAberrationConfig config) {
         DynamicPostEffectHelper.addDynamicPostEffects(player, NarakaPostEffects.CHROMATIC_ABERRATION);
         NetworkManager.clientbound().send(player, new PostEffectConfigPacket(config));
-        NetworkManager.clientbound().send(player, new SoundControlPacket(SoundSource.MASTER, 0.1f, 10, FloatInterpolation.FAST_STEP_IN));
+        NetworkManager.clientbound().send(player, new SoundControlPacket(SoundSource.MASTER, 0.1f, 10, NarakaEasingFunctions.EASE_OUT));
         NarakaServices.SERVER_JOB_MANAGER.register(
                 NarakaMod.location(player.getId() + ".volume.master.increase"),
                 JobManager.createSimple(
                         10,
                         server -> NetworkManager.clientbound()
-                                .send(player, SoundControlPacket.increase(SoundSource.MASTER, 20, FloatInterpolation.LINEAR))
+                                .send(player, SoundControlPacket.increase(SoundSource.MASTER, 20, NarakaEasingFunctions.LINEAR))
                 )
         );
         registerPostEffectRemoveJob(player, NarakaPostEffects.CHROMATIC_ABERRATION, config.duration());

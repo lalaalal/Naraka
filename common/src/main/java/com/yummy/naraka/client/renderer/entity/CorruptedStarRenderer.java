@@ -9,7 +9,7 @@ import com.yummy.naraka.client.NarakaRenderTypes;
 import com.yummy.naraka.client.renderer.NarakaRenderBuffers;
 import com.yummy.naraka.client.util.NarakaRenderUtils;
 import com.yummy.naraka.util.Color;
-import com.yummy.naraka.util.NarakaUtils;
+import com.yummy.naraka.util.interpolation.Interpolation;
 import com.yummy.naraka.world.entity.CorruptedStar;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -60,7 +60,6 @@ public class CorruptedStarRenderer extends LightTailEntityRenderer<CorruptedStar
         poseStack.rotateAround(Axis.YP.rotationDegrees(rotation), 0, 0.25f, 0);
         poseStack.rotateAround(Axis.ZP.rotationDegrees(rotation), 0, 0.25f, 0);
         float alphaMultiplier = entity.getAlphaMultiplier(partialTick);
-
         VertexConsumer vertexConsumer = bufferSource.getBuffer(NarakaRenderTypes.emissive());
         Color innerColor = Color.white((int) (0xaa * alphaMultiplier));
         inner.render(poseStack, vertexConsumer, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, innerColor.red01(), innerColor.green01(), innerColor.blue01(), innerColor.alpha01());
@@ -104,7 +103,7 @@ public class CorruptedStarRenderer extends LightTailEntityRenderer<CorruptedStar
 
         poseStack.translate(0, 0.25f, 0);
         poseStack.mulPose(Axis.YN.rotationDegrees(player.getYRot() + 180));
-        float width = NarakaUtils.interpolate(Math.min(tickPart / 10, 1), 0, 0.05f, NarakaUtils::fastStepOut);
+        float width = Interpolation.FLOAT_EASE_IN.apply(Math.min(tickPart / 10, 1), 0, 0.05f);
 
         renderTargetPoint(poseStack.last(), vertexConsumer, 0.25f, width, 1.5f, 0xab, entity.getTailColor());
 

@@ -2,8 +2,8 @@ package com.yummy.naraka.world.entity;
 
 import com.yummy.naraka.core.particles.NarakaFlameParticleOption;
 import com.yummy.naraka.util.NarakaUtils;
-import com.yummy.naraka.util.QuadraticBezier;
-import com.yummy.naraka.world.damagesource.NarakaDamageSources;
+import com.yummy.naraka.util.interpolation.EasingFunction;
+import com.yummy.naraka.util.interpolation.QuadraticBezier;
 import com.yummy.naraka.world.entity.data.Stigma;
 import com.yummy.naraka.world.item.SoulType;
 import net.minecraft.core.BlockPos;
@@ -13,13 +13,12 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.Mth;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -204,20 +203,32 @@ public class CorruptedStar extends LightTailEntity implements StigmatizingEntity
     @Override
     protected void onHit(HitResult result) {
         super.onHit(result);
-        if (hitTick == 0) {
-            Vec3 hitLocation = result.getLocation();
-            level().explode(this, damageSources().explosion(this, getOwner()), null, hitLocation.x(), hitLocation.y(), hitLocation.z(), 1.5f, false, Level.ExplosionInteraction.NONE, false);
+        Vec3 hitLocation = result.getLocation();
+        if (level().isClientSide() && hitTick == 0) {
+            addParticles(hitLocation, 0.1, 120);
+            addParticles(hitLocation, 0.3, 60);
+            hitTick = tickCount;
+            shineRotation = 0;
+            startShine(20);
+            shineScale = 0.5f;
+            alphaMultiplier = 0.95f;
+        } else if (hitTick == 0) {
+            level().explode(this, damageSources().explosion(this, getOwner()), null, hitLocation, 2, false, Level.ExplosionInteraction.NONE);
             hitTick = tickCount;
             setTargetPosition(Vec3.ZERO);
-            if (level().isClientSide()) {
-                addParticles(hitLocation, 0.1, 120);
-                addParticles(hitLocation, 0.3, 60);
-                shineRotation = 0;
-                startShine(20);
-                shineScale = 0.5f;
-                alphaMultiplier = 0.95f;
-            }
         }
+    }
+
+    @Override
+    public boolean ignoreExplosion() {
+        return true;
+    }
+
+    @Override
+    protected void onHitBlock(BlockHitResult result) {
+        super.onHitBlock(result);
+        setPos(result.getLocation());
+        setDeltaMovement(Vec3.ZERO);
     }
 
     private void addParticles(Vec3 hitLocation, double baseSpeed, int count) {
@@ -237,9 +248,8 @@ public class CorruptedStar extends LightTailEntity implements StigmatizingEntity
         super.onHitEntity(result);
         if (level() instanceof ServerLevel serverLevel && result.getEntity() instanceof LivingEntity livingEntity) {
             stigmatizeEntity(serverLevel, livingEntity);
-            livingEntity.hurt(NarakaDamageSources.corruptedStar(this), 6);
         }
-        if (entityData.get(STOP_ON_ENTITY_HIT))
+        if (entityData.get(STOP_ON_ENTITY_HIT) && result.getEntity().getType() != this.getType())
             setDeltaMovement(Vec3.ZERO);
     }
 
@@ -248,16 +258,15 @@ public class CorruptedStar extends LightTailEntity implements StigmatizingEntity
         Vec3 basePosition = entityData.get(BASE_POSITION);
         float prepareDuration = entityData.get(PREPARE_DURATION);
 
-        float delta = NarakaUtils.interpolate(tickCount / prepareDuration, 0, 1, NarakaUtils::fastStepIn);
-
-        Vec3 position = basePosition.add(bezier.interpolate(delta));
+        float t = tickCount / prepareDuration;
+        Vec3 position = basePosition.add(bezier.interpolate(t, EasingFunction.EASE_OUT));
         setPos(position);
 
         final int tailUpdateCount = entityData.get(TAIL_UPDATE_COUNT);
         for (float count = 1; count <= tailUpdateCount; count++) {
             float positionDelta = count / (float) tailUpdateCount;
-            float tailDelta = NarakaUtils.interpolate((tickCount + positionDelta - 1.5f) / prepareDuration, 0, 1, NarakaUtils::fastStepIn);
-            Vec3 tailPosition = basePosition.add(bezier.interpolate(tailDelta));
+            float tailT = (tickCount + positionDelta - 1.5f) / prepareDuration;
+            Vec3 tailPosition = basePosition.add(bezier.interpolate(tailT, EasingFunction.EASE_OUT));
             tailPositions.add(0, tailPosition);
             tailPositions.remove(tailPositions.size() - 1);
         }
@@ -265,13 +274,6 @@ public class CorruptedStar extends LightTailEntity implements StigmatizingEntity
 
     private boolean canBeDeflected() {
         return canBeDeflectedByPlayer && tickCount > entityData.get(PREPARE_DURATION);
-    }
-
-    @Override
-    public boolean hurt(DamageSource source, float amount) {
-        if (canBeDeflected() || source.is(DamageTypeTags.BYPASSES_INVULNERABILITY))
-            return super.hurt(source, amount);
-        return false;
     }
 
     @Override

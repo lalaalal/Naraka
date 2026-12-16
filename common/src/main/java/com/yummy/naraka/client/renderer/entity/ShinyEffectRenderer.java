@@ -7,7 +7,7 @@ import com.yummy.naraka.NarakaMod;
 import com.yummy.naraka.client.NarakaRenderTypes;
 import com.yummy.naraka.client.renderer.NarakaRenderBuffers;
 import com.yummy.naraka.client.util.NarakaRenderUtils;
-import com.yummy.naraka.util.NarakaUtils;
+import com.yummy.naraka.util.interpolation.Interpolation;
 import com.yummy.naraka.world.entity.ShinyEffect;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LightTexture;
@@ -85,8 +85,8 @@ public class ShinyEffectRenderer extends EntityRenderer<ShinyEffect> {
 
     private static void renderShiny(PoseStack poseStack, VertexConsumer vertexConsumer, VertexConsumer bloomBuffer, float tick, int lifetime, int color) {
         poseStack.pushPose();
-        float width = NarakaUtils.interpolate(tick / lifetime, 0, 20, NarakaUtils::fastStepIn);
-        float height = NarakaUtils.interpolate(tick / lifetime, 0.1f, 0, NarakaUtils::fastStepOut);
+        float width = Interpolation.FLOAT_EASE_OUT.apply(tick / lifetime, 0, 20);
+        float height = Interpolation.FLOAT_EASE_IN.apply(tick / lifetime, 0.1f, 0);
 
         NarakaRenderUtils.renderRhombus(poseStack.last(), bloomBuffer, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, width * 0.75f, height * 5f, 0x66, color);
         NarakaRenderUtils.renderRhombus(poseStack.last(), vertexConsumer, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, width, height, 0xff, 0xffffff);

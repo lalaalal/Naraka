@@ -61,11 +61,11 @@ public class MotionChannel<T> {
 
     private void apply(Motionable motionable, MotionKeyframe<T> current, MotionKeyframe<T> next) {
         float length = next.tick() - current.tick();
-        float delta = (tickCount - current.tick()) / length;
+        float t = (tickCount - current.tick()) / length;
         if (length <= 0)
-            delta = 1;
+            t = 1;
 
-        T value = next.interpolation().interpolate(delta, current.value(), next.value());
+        T value = next.interpolation().apply(t, current.value(), next.value());
         if (original != null)
             motionApplier.apply(motionable, original, value);
     }

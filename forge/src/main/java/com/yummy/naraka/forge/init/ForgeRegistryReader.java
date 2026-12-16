@@ -10,7 +10,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraftforge.registries.IForgeRegistry;
 
 import javax.annotation.Nullable;
-
 import java.util.Optional;
 import java.util.stream.Stream;
 
@@ -46,6 +45,13 @@ public class ForgeRegistryReader<T> implements RegistryReader<T> {
         if (registry == null)
             throw new IllegalStateException("Registry is null");
         return registry.getCodec();
+    }
+
+    @Override
+    public Codec<Holder<T>> holderCodec() {
+        if (registry == null)
+            throw new IllegalStateException("Registry is null");
+        return registry.getCodec().xmap(registry::getDelegateOrThrow, Holder::value);
     }
 
     @Override

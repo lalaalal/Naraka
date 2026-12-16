@@ -1,12 +1,11 @@
 package com.yummy.naraka.world.entity.ai.skill.herobrine;
 
-import com.yummy.naraka.util.NarakaUtils;
+import com.yummy.naraka.util.interpolation.Interpolation;
 import com.yummy.naraka.world.entity.Herobrine;
 import com.yummy.naraka.world.entity.NarakaPortal;
 import com.yummy.naraka.world.entity.ai.skill.Skill;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 
@@ -47,9 +46,9 @@ public class DespawnSkill extends Skill<Herobrine> {
             mob.setDisplayEye(false);
         });
         runAfter(0, () -> {
-            float delta = NarakaUtils.interpolate(tickCount / 60f, 0, 1, NarakaUtils::fastStepIn);
-            int alpha = (int) Mth.clamp((1 - delta) * 255, 0, 255);
-            Vec3 currentPosition = NarakaUtils.lerp(delta, originalPosition, movingPosition);
+            float t = tickCount / 60f;
+            Vec3 currentPosition = Interpolation.VEC3_EASE_OUT.apply(t, originalPosition, movingPosition);
+            int alpha = (int) Interpolation.FLOAT_EASE_OUT.apply(t, 255, 0);
             mob.setPos(currentPosition);
             mob.setAlpha(alpha);
         });

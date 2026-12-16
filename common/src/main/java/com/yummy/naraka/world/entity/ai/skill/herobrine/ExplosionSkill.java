@@ -5,6 +5,7 @@ import com.yummy.naraka.core.particles.NarakaParticleTypes;
 import com.yummy.naraka.network.packet.AddBeamEffectPacket;
 import com.yummy.naraka.util.NarakaSkillUtils;
 import com.yummy.naraka.util.NarakaUtils;
+import com.yummy.naraka.util.interpolation.Interpolation;
 import com.yummy.naraka.world.entity.AbstractHerobrine;
 import com.yummy.naraka.world.entity.Herobrine;
 import com.yummy.naraka.world.entity.MagicCircle;
@@ -19,7 +20,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 
 import javax.annotation.Nullable;
-
 import java.util.function.Predicate;
 
 public class ExplosionSkill extends AttackSkill<Herobrine> {
@@ -70,8 +70,8 @@ public class ExplosionSkill extends AttackSkill<Herobrine> {
             return;
         int duration = endTick - startTick;
         int scaleTick = tickCount - startTick;
-        float delta = scaleTick / (float) duration;
-        float scale = NarakaUtils.interpolate(delta, from, to, NarakaUtils::fastStepOut);
+        float t = scaleTick / (float) duration;
+        float scale = Interpolation.FLOAT_EASE_IN.apply(t, from, to);
         magicCircle.setScale(scale);
     }
 

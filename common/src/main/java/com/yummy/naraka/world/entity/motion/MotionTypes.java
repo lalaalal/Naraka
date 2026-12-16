@@ -2,7 +2,7 @@ package com.yummy.naraka.world.entity.motion;
 
 import com.mojang.math.Axis;
 import com.yummy.naraka.NarakaMod;
-import com.yummy.naraka.util.Interpolation;
+import com.yummy.naraka.util.interpolation.Interpolation;
 import com.yummy.naraka.world.entity.data.MotionData;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
@@ -28,7 +28,7 @@ public class MotionTypes {
                             .value(Axis.XP.rotationDegrees(-90)
                                     .rotateZ(Mth.PI)
                             )
-                            .interpolation(Interpolation.Q_FAST_STEP_OUT)
+                            .interpolation(Interpolation.Q_EASE_IN)
                     )
                     .keyframe(MotionKeyframe.rotation(48)
                             .value(Axis.XP.rotationDegrees(-90)
@@ -43,7 +43,7 @@ public class MotionTypes {
                     .keyframe(MotionKeyframe.rotation(75)
                             .value(Axis.XP.rotationDegrees(-180)
                                     .rotateY(Mth.PI)
-                            ).interpolation(Interpolation.Q_FAST_STEP_IN)
+                            ).interpolation(Interpolation.Q_EASE_OUT)
                     )
                     .keyframe(MotionKeyframe.rotation(85)
                             .value(Axis.XP.rotationDegrees(-180)
@@ -54,13 +54,13 @@ public class MotionTypes {
                             .value(Axis.XP.rotationDegrees(-180)
                                     .rotateZ(Mth.PI * 0.6f)
                             )
-                            .interpolation(Interpolation.Q_FAST_STEP_IN)
+                            .interpolation(Interpolation.Q_EASE_OUT)
                     )
             )
             .channel(MotionChannel.translation(true)
                     .keyframe(MotionKeyframe.position(0))
                     .keyframe(MotionKeyframe.position(35, 5, -9.3, 0)
-                            .interpolation(Interpolation.V_FAST_STEP_OUT)
+                            .interpolation(Interpolation.VEC3_EASE_IN)
                     )
                     .keyframe(MotionKeyframe.position(40, 10, -11, 5.5))
                     .keyframe(MotionKeyframe.position(44, 14.5, -11.8, 0))
@@ -69,7 +69,7 @@ public class MotionTypes {
                     .keyframe(MotionKeyframe.position(80, 10.3, -16.2, 0.7))
                     .keyframe(MotionKeyframe.position(85, 9.5, -15, 0.6))
                     .keyframe(MotionKeyframe.position(100, 4.1, -9, 0.2)
-                            .interpolation(Interpolation.V_FAST_STEP_IN)
+                            .interpolation(Interpolation.VEC3_EASE_OUT)
                     )
             )
     );
@@ -81,7 +81,7 @@ public class MotionTypes {
                             .value(Axis.YP.rotation(Mth.PI)
                                     .rotateZ(Mth.PI * 0.95f)
                             )
-                            .interpolation(Interpolation.Q_FAST_STEP_OUT)
+                            .interpolation(Interpolation.Q_EASE_IN)
                     )
                     .keyframe(MotionKeyframe.rotation(82)
                             .value(Axis.YP.rotation(Mth.PI)
@@ -92,16 +92,16 @@ public class MotionTypes {
                             .value(Axis.YP.rotation(Mth.PI)
                                     .rotateZ(Mth.TWO_PI * 0.8f)
                             )
-                            .interpolation(Interpolation.Q_FAST_STEP_IN)
+                            .interpolation(Interpolation.Q_EASE_OUT)
                     )
             )
             .channel(MotionChannel.translation(true)
                     .keyframe(MotionKeyframe.position(0))
                     .keyframe(MotionKeyframe.position(40, 10.2, -14, 0.3)
-                            .interpolation(Interpolation.V_FAST_STEP_OUT))
+                            .interpolation(Interpolation.VEC3_EASE_IN))
                     .keyframe(MotionKeyframe.position(82, 10.5, -15.1, 0.3))
                     .keyframe(MotionKeyframe.position(90, 4.3, -9, 0.1)
-                            .interpolation(Interpolation.V_FAST_STEP_IN)
+                            .interpolation(Interpolation.VEC3_EASE_OUT)
                     )
             )
     );
