@@ -4,15 +4,12 @@ import com.mojang.blaze3d.buffers.Std140Builder;
 import com.mojang.blaze3d.buffers.Std140SizeCalculator;
 import com.yummy.naraka.core.posteffects.GlitchConfig;
 import com.yummy.naraka.core.posteffects.NarakaDynamicPostEffectTypes;
-import com.yummy.naraka.util.interpolation.EasingFunction;
 import com.yummy.naraka.util.interpolation.Interpolation;
 import org.lwjgl.system.MemoryStack;
 
 import java.nio.ByteBuffer;
 
 public class GlitchUniformLayout extends UniformLayout<GlitchConfig> {
-    private static final EasingFunction INTENSITY_EASING = EasingFunction.EASE_OUT.roundTrip(EasingFunction.EASE_OUT);
-
     private static final int UBO_SIZE = new Std140SizeCalculator()
             .putFloat()
             .putFloat()
@@ -35,7 +32,7 @@ public class GlitchUniformLayout extends UniformLayout<GlitchConfig> {
     @Override
     protected void update(float tick) {
         float delta = Math.clamp(tick / config.duration(), 0, 1);
-        intensity = Interpolation.interpolate(delta, 0, 1, INTENSITY_EASING);
+        intensity = Interpolation.interpolate(delta, 0, 1, config.easing());
     }
 
     @Override

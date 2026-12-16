@@ -13,8 +13,10 @@ public interface EasingFunction {
     StreamCodec<RegistryFriendlyByteBuf, Holder<EasingFunction>> STREAM_CODEC = ByteBufCodecs.holderRegistry(NarakaRegistries.Keys.EASING_FUNCTION);
 
     EasingFunction IDENTITY = x -> x;
+    EasingFunction CONSTANT = _ -> 1;
     EasingFunction EASE_IN = NarakaInterpolationUtils::easeIn;
     EasingFunction EASE_OUT = NarakaInterpolationUtils::easeOut;
+    EasingFunction EASE_IN_OUT = NarakaInterpolationUtils::easeInOut;
     EasingFunction ARCH_OUT = EASE_OUT.pingPong();
 
     float apply(float x);
@@ -23,6 +25,9 @@ public interface EasingFunction {
         return x -> NarakaInterpolationUtils.pingPong(x, this);
     }
 
+    /**
+     * Reverse output
+     */
     default EasingFunction reverse() {
         return x -> 1 - this.apply(x);
     }
