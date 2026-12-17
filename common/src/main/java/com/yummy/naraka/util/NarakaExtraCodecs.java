@@ -11,7 +11,7 @@ public class NarakaExtraCodecs {
     public static final Codec<Vector2fc> VECTOR2F = Codec.FLOAT
             .listOf()
             .comapFlatMap(
-                    list -> Util.fixedSize(list, 3).map(listx -> new Vector2f(listx.getFirst(), listx.get(1))),
+                    list -> Util.fixedSize(list, 2).map(listx -> new Vector2f(listx.getFirst(), listx.get(1))),
                     vector2f -> List.of(vector2f.x(), vector2f.y())
             );
 }
