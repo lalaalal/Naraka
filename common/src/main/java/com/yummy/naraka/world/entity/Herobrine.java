@@ -852,7 +852,7 @@ public class Herobrine extends AbstractHerobrine {
             return;
         super.readAdditionalSaveData(input);
         hurtDamageLimit = input.getFloatOr("HurtDamageLimit", MAX_HURT_DAMAGE_LIMIT);
-        hibernateMode = input.getBooleanOr("HibernatedMode", false);
+        hibernateMode = input.getBooleanOr("HibernateMode", false);
         if (hibernateMode)
             startHibernateMode(level);
         input.read("SpawnPosition", BlockPos.CODEC).ifPresent(pos -> spawnPosition = pos);

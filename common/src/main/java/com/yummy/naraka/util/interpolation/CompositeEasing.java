@@ -144,7 +144,6 @@ public class CompositeEasing implements EasingFunction {
             return append(end, easing, 1, 0, reversed);
         }
 
-
         public CompositeEasing build() {
             if (currentStart != 1.0f)
                 throw new IllegalStateException("Easing is not completed");
