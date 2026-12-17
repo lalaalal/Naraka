@@ -858,7 +858,7 @@ public class Herobrine extends AbstractHerobrine {
         if (input.contains("HurtDamageLimit"))
             hurtDamageLimit = input.getFloat("HurtDamageLimit");
         else hurtDamageLimit = MAX_HURT_DAMAGE_LIMIT;
-        hibernateMode = input.getBoolean("HibernatedMode");
+        hibernateMode = input.getBoolean("HibernateMode");
         if (hibernateMode)
             startHibernateMode(level);
         NarakaNbtUtils.read(input, "SpawnPosition", BlockPos.CODEC).ifPresent(pos -> spawnPosition = pos);
