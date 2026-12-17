@@ -10,12 +10,14 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.phys.Vec3;
 
+import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.function.BiConsumer;
 import java.util.function.BiPredicate;
 import java.util.function.Consumer;
+import java.util.function.Supplier;
 
 public class NarakaUtils {
     public static Vec3 lerp(float delta, Vec3 start, Vec3 end) {
@@ -209,5 +211,19 @@ public class NarakaUtils {
     public static Vec3 projection(Vec3 target, Vec3 base) {
         base = base.normalize();
         return base.scale(target.dot(base) / base.length());
+    }
+
+    public static <T> Supplier<T> memoize(Supplier<T> supplier) {
+        return new Supplier<T>() {
+            @Nullable
+            private T cached;
+
+            @Override
+            public T get() {
+                if (cached == null)
+                    return cached = supplier.get();
+                return cached;
+            }
+        };
     }
 }

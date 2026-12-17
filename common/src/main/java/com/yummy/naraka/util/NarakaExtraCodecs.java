@@ -8,15 +8,22 @@ import com.google.gson.JsonParseException;
 import com.mojang.datafixers.util.Pair;
 import com.mojang.datafixers.util.Unit;
 import com.mojang.serialization.*;
+import com.yummy.naraka.core.registries.RegistryReader;
 import net.minecraft.Util;
+import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Style;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.entity.EquipmentSlot;
+import org.joml.Vector2f;
+import org.joml.Vector2fc;
 
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Function;
+import java.util.function.Supplier;
 
 public class NarakaExtraCodecs {
     public static final Gson GSON = new GsonBuilder()
@@ -25,6 +32,12 @@ public class NarakaExtraCodecs {
 
     public static final Codec<SoundSource> SOUND_SOURCE = ExtraCodecs.stringResolverCodec(SoundSource::getName, Util.memoize(NarakaExtraCodecs::getSoundSourceByName));
     public static final Codec<EquipmentSlot> EQUIPMENT_SLOT = ExtraCodecs.stringResolverCodec(EquipmentSlot::getName, EquipmentSlot::byName);
+    public static final Codec<Vector2fc> VECTOR2F = Codec.FLOAT
+            .listOf()
+            .comapFlatMap(
+                    list -> Util.fixedSize(list, 2).map(listx -> new Vector2f(listx.get(0), listx.get(1))),
+                    vector2f -> List.of(vector2f.x(), vector2f.y())
+            );
     public static final Codec<Style> STYLE = ExtraCodecs.JSON.flatXmap(jsonElement -> {
         try {
             return DataResult.success(GSON.fromJson(jsonElement, Style.class));
@@ -49,6 +62,32 @@ public class NarakaExtraCodecs {
 
     public static <K, V> Codec<Map<K, V>> dispatchMap(Codec<K> keyCodec, Function<K, Codec<? extends V>> elementCodec) {
         return new DynamicMapCodec<>(keyCodec, elementCodec);
+    }
+
+    public static <T> Codec<Holder<T>> holderCodec(RegistryReader<T> registry) {
+        Supplier<Codec<ResourceKey<T>>> keyCodecSupplier = NarakaUtils.memoize(() -> ResourceKey.codec(registry.registryKey()));
+        return Codec.of(new Encoder<>() {
+            @Override
+            public <R> DataResult<R> encode(Holder<T> input, DynamicOps<R> ops, R prefix) {
+                Codec<ResourceKey<T>> keyCodec = keyCodecSupplier.get();
+                return input.unwrapKey()
+                        .map(key -> keyCodec.encode(key, ops, prefix))
+                        .orElseGet(() -> DataResult.error(() -> "Holder is not bound"));
+            }
+        }, new Decoder<>() {
+            @Override
+            public <R> DataResult<Pair<Holder<T>, R>> decode(DynamicOps<R> ops, R input) {
+                Codec<ResourceKey<T>> keyCodec = keyCodecSupplier.get();
+                DataResult<Pair<ResourceKey<T>, R>> result = keyCodec.decode(ops, input);
+                return result.flatMap(pair -> {
+                    ResourceKey<T> key = pair.getFirst();
+                    return registry.getHolder(key).<DataResult<Pair<Holder<T>, R>>>map(tReference -> DataResult.success(
+                                    Pair.of(tReference, pair.getSecond()))
+                            )
+                            .orElseGet(() -> DataResult.error(() -> "Key %s not found from %s".formatted(key, registry.registryKey())));
+                });
+            }
+        });
     }
 
     private record DynamicMapCodec<K, V>(Codec<K> keyCodec, Function<K, Codec<? extends V>> elementCodec)

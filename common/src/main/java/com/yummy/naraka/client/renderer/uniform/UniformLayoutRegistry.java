@@ -30,6 +30,7 @@ public class UniformLayoutRegistry {
 
     public UniformLayoutRegistry() {
         add(new ChromaticAberrationUniformLayout());
+        add(new GlitchUniformLayout());
         add(RyoikiTenkaiUniformLayout.green());
         add(RyoikiTenkaiUniformLayout.gray());
 

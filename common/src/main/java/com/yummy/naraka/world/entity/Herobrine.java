@@ -3,6 +3,7 @@ package com.yummy.naraka.world.entity;
 import com.mojang.serialization.Codec;
 import com.yummy.naraka.config.NarakaConfig;
 import com.yummy.naraka.core.particles.NarakaFlameParticleOption;
+import com.yummy.naraka.core.posteffects.GlitchConfig;
 import com.yummy.naraka.event.EntityEvents;
 import com.yummy.naraka.network.NetworkManager;
 import com.yummy.naraka.network.packet.NarakaClientboundEntityEventPacket;
@@ -339,7 +340,7 @@ public class Herobrine extends AbstractHerobrine {
             StigmaHelper.increaseStigma(level, target, this);
             targetManager.tryAddTarget(target);
             if (!NarakaConfig.COMMON.enableStigma.getValue() && !isHibernateMode())
-                this.heal(0.5f);
+                this.heal(1.5f);
         }
     }
 
@@ -505,20 +506,6 @@ public class Herobrine extends AbstractHerobrine {
         level.setDayTime(18000);
     }
 
-    public void startWhiteScreen() {
-        NarakaClientboundEventPacket packet = new NarakaClientboundEventPacket(
-                NarakaClientboundEventPacket.Event.START_WHITE_SCREEN
-        );
-        NetworkManager.clientbound().send(bossEvent.getPlayers(), packet);
-    }
-
-    public void stopWhiteScreen() {
-        NarakaClientboundEventPacket packet = new NarakaClientboundEventPacket(
-                NarakaClientboundEventPacket.Event.STOP_WHITE_FOG
-        );
-        NetworkManager.clientbound().send(bossEvent.getPlayers(), packet);
-    }
-
     @Override
     public void stopSeenByPlayer(ServerPlayer serverPlayer) {
         super.stopSeenByPlayer(serverPlayer);
@@ -528,9 +515,11 @@ public class Herobrine extends AbstractHerobrine {
     }
 
     private void sendStopPacket(ServerPlayer serverPlayer) {
+        NarakaSkillUtils.sendGlitch(serverPlayer, GlitchConfig.DEFAULT);
+        level().playSound(null, this.blockPosition(), SoundEvents.SCULK_SHRIEKER_SHRIEK, SoundSource.HOSTILE);
+
         NarakaClientboundEventPacket packet = new NarakaClientboundEventPacket(
-                NarakaClientboundEventPacket.Event.STOP_HEROBRINE_SKY,
-                NarakaClientboundEventPacket.Event.STOP_WHITE_FOG
+                NarakaClientboundEventPacket.Event.STOP_HEROBRINE_SKY
         );
         NarakaClientboundEntityEventPacket entityEventPacket = new NarakaClientboundEntityEventPacket(
                 NarakaClientboundEntityEventPacket.Event.STOP_BOSS_MUSIC,
@@ -552,7 +541,9 @@ public class Herobrine extends AbstractHerobrine {
                 if (sourceEntity.getMainHandItem().is(NarakaItemTags.ENTER_NARAKA_DIMENSION)) {
                     teleportTargetToNarakaDimension(level, sourceEntity);
                 } else {
-                    NarakaEntityTypes.SHINY_EFFECT.getConcreteValue().spawn(level, blockPosition().above(), MobSpawnType.EVENT);
+                    ShinyEffect shinyEffect = new ShinyEffect(level, 20, false, 1, 0, 0x888888);
+                    shinyEffect.setPos(getEyePosition());
+                    level.addFreshEntity(shinyEffect);
                     remove(RemovalReason.KILLED);
                 }
                 return false;

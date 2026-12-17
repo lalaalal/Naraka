@@ -10,7 +10,6 @@ import java.util.function.Supplier;
 public class NarakaRenderStateShards {
     public static final RenderStateShard.OutputStateShard RYOIKI_MASK_TARGET = createSimple("ryoiki_mask_target", () -> NarakaRenderComponentAccess.naraka$renderTargets().ryoikiMask);
     public static final RenderStateShard.OutputStateShard BLOOM_MASK_TARGET = createSimple("bloom_mask_target", () -> NarakaRenderComponentAccess.naraka$renderTargets().bloomMask);
-    public static final RenderStateShard.OutputStateShard LONGINUS_TARGET = createSimple("longinus", () -> NarakaRenderComponentAccess.naraka$renderTargets().longinus);
 
     private static RenderStateShard.OutputStateShard createSimple(String name, Supplier<RenderTarget> renderTarget) {
         return new RenderStateShard.OutputStateShard(

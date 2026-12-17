@@ -1,0 +1,32 @@
+package com.yummy.naraka.client.renderer.uniform;
+
+import com.yummy.naraka.core.posteffects.GlitchConfig;
+import com.yummy.naraka.core.posteffects.NarakaDynamicPostEffectTypes;
+import com.yummy.naraka.util.interpolation.Interpolation;
+import org.joml.Vector2fc;
+
+public class GlitchUniformLayout extends UniformLayout<GlitchConfig> {
+    private GlitchConfig config = GlitchConfig.DEFAULT;
+    private final UniformBuffer<Float> intensity = register(UniformBuffer.createFloat("intensity"));
+    private final UniformBuffer<Float> maxGlitchChance = register(UniformBuffer.createFloat("maxGlitchChance"));
+    private final UniformBuffer<Vector2fc> minGridSize = register(UniformBuffer.createVector2f("minGridSize"));
+    private final UniformBuffer<Vector2fc> maxGridSize = register(UniformBuffer.createVector2f("maxGridSize"));
+
+    public GlitchUniformLayout() {
+        super(NarakaDynamicPostEffectTypes.GLITCH.getConcreteValue(), "GlitchConfig");
+    }
+
+    @Override
+    protected void prepare(GlitchConfig config) {
+        this.config = config;
+    }
+
+    @Override
+    protected void update(float tick) {
+        float t = tick / config.duration();
+        intensity.storeValue(Interpolation.interpolate(t, 0, 1, config.easing()));
+        maxGlitchChance.storeValue(config.maxGlitchChance());
+        minGridSize.storeValue(config.minGridSize());
+        maxGridSize.storeValue(config.maxGridSize());
+    }
+}

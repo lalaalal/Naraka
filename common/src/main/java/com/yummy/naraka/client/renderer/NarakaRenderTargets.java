@@ -11,7 +11,6 @@ public class NarakaRenderTargets {
 
     public final RenderTarget ryoikiMask;
     public final RenderTarget bloomMask;
-    public final RenderTarget longinus;
     public final RenderTarget[] kawase = new RenderTarget[6];
 
     private static RenderTarget createTextureTarget(int width, int height) {
@@ -28,7 +27,6 @@ public class NarakaRenderTargets {
 
         ryoikiMask = createTextureTarget(width, height);
         bloomMask = createTextureTarget(width, height);
-        longinus = createTextureTarget(width, height);
 
         float aspect = (float) width / height;
         height = KAWASE_HEIGHT;
@@ -45,7 +43,10 @@ public class NarakaRenderTargets {
     public void clear() {
         ryoikiMask.clear(Minecraft.ON_OSX);
         bloomMask.clear(Minecraft.ON_OSX);
-        longinus.clear(Minecraft.ON_OSX);
+
+        for (RenderTarget renderTarget : kawase) {
+            renderTarget.clear(Minecraft.ON_OSX);
+        }
 
         Minecraft.getInstance().getMainRenderTarget().bindWrite(true);
     }
@@ -53,7 +54,6 @@ public class NarakaRenderTargets {
     public void resize(int width, int height) {
         ryoikiMask.resize(width, height, Minecraft.ON_OSX);
         bloomMask.resize(width, height, Minecraft.ON_OSX);
-        longinus.resize(width, height, Minecraft.ON_OSX);
 
         float aspect = (float) width / height;
         height = KAWASE_HEIGHT;
@@ -68,7 +68,6 @@ public class NarakaRenderTargets {
     public void destroyBuffers() {
         ryoikiMask.destroyBuffers();
         bloomMask.destroyBuffers();
-        longinus.destroyBuffers();
         for (RenderTarget bloom : kawase)
             bloom.destroyBuffers();
     }

@@ -129,6 +129,8 @@ public final class NarakaModClient {
         EntityRendererRegistry.register(NarakaEntityTypes.SHINY_EFFECT, ShinyEffectRenderer::new);
         EntityRendererRegistry.register(NarakaEntityTypes.AREA_EFFECT, AreaEffectRenderer::new);
         EntityRendererRegistry.register(NarakaEntityTypes.NARAKA_PORTAL, NarakaPortalRenderer::new);
+        EntityRendererRegistry.register(NarakaEntityTypes.LONGINUS_PILLAR, LonginusPillarRenderer::new);
+        EntityRendererRegistry.register(NarakaEntityTypes.FLASH_EXPLOSION, FlashExplosionRenderer::new);
     }
 
     private static void registerHudRenders() {

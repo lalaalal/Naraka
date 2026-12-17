@@ -11,7 +11,6 @@ import net.minecraft.world.entity.projectile.Fireball;
 import net.minecraft.world.phys.Vec3;
 
 import javax.annotation.Nullable;
-
 import java.util.function.Function;
 
 public class ThrowFireballSkill extends TargetSkill<SkillUsingMob> {
@@ -67,7 +66,6 @@ public class ThrowFireballSkill extends TargetSkill<SkillUsingMob> {
 
         fireball = fireballCreator.apply(level);
         fireball.setPos(fireballPosition);
-        fireball.setOwner(mob);
         level.addFreshEntity(fireball);
     }
 

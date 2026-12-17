@@ -30,7 +30,6 @@ import javax.annotation.Nullable;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 
 @Mixin(GameRenderer.class)
 public abstract class GameRendererMixin {
@@ -108,8 +107,7 @@ public abstract class GameRendererMixin {
         RenderTarget mainTarget = Minecraft.getInstance().getMainRenderTarget();
         NarakaRenderTargets narakaRenderTargets = NarakaRenderComponentAccess.naraka$get().naraka$getRenderTargets();
         RenderTarget renderTarget = narakaRenderTargets.ryoikiMask;
-        NarakaRenderUtils.clearTargetFromTexture(renderTarget, mainTarget.getDepthTextureId());
-        NarakaRenderUtils.clearTargetFromTexture(renderTarget, narakaRenderTargets.longinus.getDepthTextureId());
+        NarakaRenderUtils.clearDepthFromTexture(renderTarget, mainTarget.getDepthTextureId());
         mainTarget.bindWrite(false);
     }
 
@@ -117,6 +115,5 @@ public abstract class GameRendererMixin {
     private void executeNarakaRenderTargetsWithoutIris(float partialTicks, long finishTimeNano, PoseStack poseStack, CallbackInfo ci) {
         NarakaRenderComponentAccess narakaRenderComponents = NarakaRenderComponentAccess.naraka$get();
         narakaRenderComponents.naraka$getBloomRenderer().executeBloomComposite(minecraft.getMainRenderTarget());
-        NarakaRenderUtils.blitToMain(narakaRenderComponents.naraka$getRenderTargets().longinus, Objects.requireNonNull(blitShader));
     }
 }

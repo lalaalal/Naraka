@@ -91,22 +91,22 @@ public final class NarakaShaders {
         ShaderRegistry.register(NarakaMod.location("ryoiki_mask"), DefaultVertexFormat.POSITION_COLOR, shaderInstance -> {
             ryoikiMask = shaderInstance;
         });
-        ShaderRegistry.register(NarakaMod.location("clear_hand_mask"), DefaultVertexFormat.POSITION, shaderInstance -> {
+        ShaderRegistry.register(NarakaMod.location("clear_hand_mask"), DefaultVertexFormat.BLIT_SCREEN, shaderInstance -> {
             clearHandMask = shaderInstance;
         });
         ShaderRegistry.register(NarakaMod.location("bloom_mask"), DefaultVertexFormat.POSITION_COLOR, shaderInstance -> {
             bloomMask = shaderInstance;
         });
-        ShaderRegistry.register(NarakaMod.location("kawase_down"), DefaultVertexFormat.POSITION, shaderInstance -> {
+        ShaderRegistry.register(NarakaMod.location("kawase_down"), DefaultVertexFormat.BLIT_SCREEN, shaderInstance -> {
             kawaseDown = shaderInstance;
         });
-        ShaderRegistry.register(NarakaMod.location("kawase_up"), DefaultVertexFormat.POSITION, shaderInstance -> {
+        ShaderRegistry.register(NarakaMod.location("kawase_up"), DefaultVertexFormat.BLIT_SCREEN, shaderInstance -> {
             kawaseUp = shaderInstance;
         });
-        ShaderRegistry.register(NarakaMod.location("bloom_composite"), DefaultVertexFormat.POSITION, shaderInstance -> {
+        ShaderRegistry.register(NarakaMod.location("bloom_composite"), DefaultVertexFormat.BLIT_SCREEN, shaderInstance -> {
             bloomComposite = shaderInstance;
         });
-        ShaderRegistry.register(NarakaMod.location("copy_depth"), DefaultVertexFormat.POSITION, shaderInstance -> {
+        ShaderRegistry.register(NarakaMod.location("copy_depth"), DefaultVertexFormat.BLIT_SCREEN, shaderInstance -> {
             copyDepth = shaderInstance;
         });
     }

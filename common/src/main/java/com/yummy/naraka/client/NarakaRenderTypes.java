@@ -41,7 +41,6 @@ public final class NarakaRenderTypes {
             false,
             RenderType.CompositeState.builder()
                     .setShaderState(new RenderStateShard.ShaderStateShard(NarakaShaders::longinus))
-                    .setOutputState(NarakaRenderStateShards.LONGINUS_TARGET)
                     .setTextureState(
                             RenderStateShard.MultiTextureStateShard.builder()
                                     .add(TheEndPortalRenderer.END_SKY_LOCATION, false, false)

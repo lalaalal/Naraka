@@ -1,7 +1,6 @@
 package com.yummy.naraka.client.util;
 
 import com.mojang.blaze3d.pipeline.RenderTarget;
-import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.*;
 import com.mojang.math.Axis;
@@ -22,6 +21,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
+import org.joml.Matrix4f;
 import org.joml.Quaternionf;
 import org.joml.Vector2f;
 import org.joml.Vector3f;
@@ -216,13 +216,18 @@ public class NarakaRenderUtils {
                 .endVertex();
     }
 
-    public static void drawFullScreenBuffer() {
+    public static void drawFullScreenBuffer(RenderTarget renderTarget) {
+        int width = renderTarget.width;
+        int height = renderTarget.height;
+        float u = renderTarget.viewWidth / (float) renderTarget.width;
+        float v = renderTarget.viewHeight / (float) renderTarget.height;
+
         BufferBuilder bufferBuilder = RenderSystem.renderThreadTesselator().getBuilder();
-        bufferBuilder.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION);
-        bufferBuilder.vertex(0.0F, 0.0F, 0.0F);
-        bufferBuilder.vertex(1.0F, 0.0F, 0.0F);
-        bufferBuilder.vertex(1.0F, 1.0F, 0.0F);
-        bufferBuilder.vertex(0.0F, 1.0F, 0.0F);
+        bufferBuilder.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.BLIT_SCREEN);
+        bufferBuilder.vertex(0.0F, height, 0.0F).uv(0, 0).color(-1).endVertex();
+        bufferBuilder.vertex(width, height, 0.0F).uv(u, 0).color(-1).endVertex();
+        bufferBuilder.vertex(width, 0.0F, 0.0F).uv(u, v).color(-1).endVertex();
+        bufferBuilder.vertex(0.0F, 0.0F, 0.0F).uv(0, v).color(-1).endVertex();
         BufferUploader.draw(bufferBuilder.end());
     }
 
@@ -244,25 +249,6 @@ public class NarakaRenderUtils {
         vertexConsumer.vertex(pose.pose(), position.x(), position.y(), position.z()).color(color).endVertex();
     }
 
-    public static void blitToMain(RenderTarget renderTarget, ShaderInstance shaderInstance) {
-        RenderTarget mainTarget = Minecraft.getInstance().getMainRenderTarget();
-        mainTarget.bindWrite(false);
-
-        RenderSystem.blendFuncSeparate(
-                GlStateManager.SourceFactor.SRC_ALPHA,
-                GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA,
-                GlStateManager.SourceFactor.ZERO,
-                GlStateManager.DestFactor.ONE
-        );
-        RenderSystem.disableDepthTest();
-        shaderInstance.setSampler("DiffuseSampler", renderTarget.getColorTextureId());
-        shaderInstance.apply();
-        drawFullScreenBuffer();
-        shaderInstance.clear();
-
-        RenderSystem.enableDepthTest();
-    }
-
     public static void copyDepth(RenderTarget sourceTarget, RenderTarget destinationTarget) {
         destinationTarget.bindWrite(true);
 
@@ -275,8 +261,17 @@ public class NarakaRenderUtils {
 
         ShaderInstance shaderInstance = Objects.requireNonNull(NarakaShaders.copyDepth());
         shaderInstance.setSampler("DepthSampler", sourceTarget.getDepthTextureId());
+        Matrix4f matrix4f = new Matrix4f().setOrtho(0.0F, destinationTarget.width, destinationTarget.height, 0.0F, 1000.0F, 3000.0F);
+        RenderSystem.setProjectionMatrix(matrix4f, VertexSorting.ORTHOGRAPHIC_Z);
+        if (shaderInstance.MODEL_VIEW_MATRIX != null) {
+            shaderInstance.MODEL_VIEW_MATRIX.set(new Matrix4f().translation(0.0F, 0.0F, -2000.0F));
+        }
+
+        if (shaderInstance.PROJECTION_MATRIX != null) {
+            shaderInstance.PROJECTION_MATRIX.set(matrix4f);
+        }
         shaderInstance.apply();
-        drawFullScreenBuffer();
+        drawFullScreenBuffer(destinationTarget);
         shaderInstance.clear();
 
         RenderSystem.depthFunc(GL11.GL_LEQUAL);
@@ -284,15 +279,26 @@ public class NarakaRenderUtils {
         RenderSystem.enableCull();
     }
 
-    public static void clearTargetFromTexture(RenderTarget renderTarget, int textureId) {
+    public static void clearDepthFromTexture(RenderTarget renderTarget, int textureId) {
         renderTarget.bindWrite(false);
 
         RenderSystem.disableDepthTest();
         RenderSystem.disableBlend();
         ShaderInstance shaderInstance = Objects.requireNonNull(NarakaShaders.clearHandMask());
+
+        Matrix4f matrix4f = (new Matrix4f()).setOrtho(0.0F, renderTarget.width, renderTarget.height, 0.0F, 1000.0F, 3000.0F);
+        RenderSystem.setProjectionMatrix(matrix4f, VertexSorting.ORTHOGRAPHIC_Z);
+        if (shaderInstance.MODEL_VIEW_MATRIX != null) {
+            shaderInstance.MODEL_VIEW_MATRIX.set((new Matrix4f()).translation(0.0F, 0.0F, -2000.0F));
+        }
+
+        if (shaderInstance.PROJECTION_MATRIX != null) {
+            shaderInstance.PROJECTION_MATRIX.set(matrix4f);
+        }
+
         shaderInstance.setSampler("DiffuseSampler", textureId);
         shaderInstance.apply();
-        NarakaRenderUtils.drawFullScreenBuffer();
+        NarakaRenderUtils.drawFullScreenBuffer(renderTarget);
         shaderInstance.clear();
 
         RenderSystem.enableDepthTest();

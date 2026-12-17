@@ -2,6 +2,7 @@ package com.yummy.naraka.forge.init;
 
 import com.mojang.serialization.Codec;
 import com.yummy.naraka.core.registries.RegistryReader;
+import com.yummy.naraka.util.NarakaExtraCodecs;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderOwner;
 import net.minecraft.core.MappedRegistry;
@@ -49,9 +50,7 @@ public class ForgeRegistryReader<T> implements RegistryReader<T> {
 
     @Override
     public Codec<Holder<T>> holderCodec() {
-        if (registry == null)
-            throw new IllegalStateException("Registry is null");
-        return registry.getCodec().xmap(registry::getDelegateOrThrow, Holder::value);
+        return NarakaExtraCodecs.holderCodec(this);
     }
 
     @Override

@@ -7,7 +7,8 @@ public class NarakaCommonConfig extends StaticConfiguration {
     public final ConfigValue<Float> herobrineHurtLimitReduce = define("herobrine_hurt_limit_reduce", 2.0f);
     public final ConfigValue<Integer> maxShadowHerobrineSpawn = define("max_shadow_herobrine_spawn", 3);
     public final ConfigValue<Float> fasterLiquidSwimmingSpeed = define("faster_liquid_swimming_speed", 5f);
-    public final ConfigValue<Boolean> disableHerobrineDestroyingStructure = define("disable_herobrine_destroying_structure", false);
+    public final ConfigValue<Integer> destroyingSanctuarySpeed = define("max_destroying_sanctuary_speed", 80)
+            .comment("Set this value 0 to disable destroying the Herobrine Sanctuary");
     public final ConfigValue<Boolean> despawnHerobrineWhenTargetIsDead = define("despawn_herobrine_when_target_is_dead", true);
     public final ConfigValue<Integer> narakaFireballDirectionUpdateInterval = define("naraka_fireball_direction_update_interval", 2);
     public final ConfigValue<Float> herobrinePhase3DpsLimit = define("herobrine_phase_3_dps_limit", 15f)
