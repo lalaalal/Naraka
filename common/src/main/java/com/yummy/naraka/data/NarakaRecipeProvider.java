@@ -141,6 +141,14 @@ public class NarakaRecipeProvider extends RecipeProvider {
                 .pattern("BB")
                 .unlockedBy(getHasName(Items.HEAVY_CORE), has(Items.HEAVY_CORE))
                 .save(output);
+        ShapedRecipeBuilder.shaped(items, RecipeCategory.BUILDING_BLOCKS, NarakaBlocks.PURIFIED_SOUL_LANTERN.get())
+                .define('@', NarakaItems.PURIFIED_SOUL_SHARD.get())
+                .define('L', Blocks.SOUL_LANTERN)
+                .pattern("@@@")
+                .pattern("@L@")
+                .pattern("@@@")
+                .unlockedBy(getHasName(NarakaItems.PURIFIED_SOUL_SHARD.get()), has(NarakaItems.PURIFIED_SOUL_SHARD.get()))
+                .save(output);
 
         soulInfusedMaterial(Items.REDSTONE, NarakaItems.SOUL_INFUSED_REDSTONE.get());
         soulInfusedMaterial(Items.COPPER_INGOT, NarakaItems.SOUL_INFUSED_COPPER.get());

@@ -1,6 +1,6 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/template_lantern",
   "textures": {
-    "all": "naraka:block/purified_soul_lantern"
+    "lantern": "naraka:block/purified_soul_lantern"
   }
 }

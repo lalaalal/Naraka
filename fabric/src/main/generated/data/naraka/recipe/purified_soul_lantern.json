@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "@": "naraka:purified_soul_shard",
+    "L": "minecraft:soul_lantern"
+  },
+  "pattern": [
+    "@@@",
+    "@L@",
+    "@@@"
+  ],
+  "result": {
+    "id": "naraka:purified_soul_lantern"
+  }
+}

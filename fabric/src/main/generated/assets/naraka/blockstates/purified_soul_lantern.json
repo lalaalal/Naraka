@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
+    "hanging=false": {
       "model": "naraka:block/purified_soul_lantern"
+    },
+    "hanging=true": {
+      "model": "naraka:block/purified_soul_lantern_hanging"
     }
   }
 }

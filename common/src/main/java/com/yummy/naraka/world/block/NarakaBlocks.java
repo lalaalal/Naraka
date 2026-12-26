@@ -13,10 +13,7 @@ import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
-import net.minecraft.world.level.block.BaseFireBlock;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.DropExperienceBlock;
+import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -91,16 +88,17 @@ public class NarakaBlocks {
 
     public static final HolderProxy<Block, Block> PURIFIED_SOUL_LAMP = registerSimpleBlockWithItem(
             NarakaBlockItemIds.PURIFIED_SOUL_LAMP,
-            from(Blocks.REDSTONE_LAMP)
+            from(Blocks.SEA_LANTERN)
                     .lightLevel(state -> 15)
                     .emissiveRendering(NarakaBlocks::always)
     );
 
-    public static final HolderProxy<Block, Block> PURIFIED_SOUL_LANTERN = registerSimpleBlockWithItem(
+    public static final HolderProxy<Block, Block> PURIFIED_SOUL_LANTERN = registerBlockWithItem(
             NarakaBlockItemIds.PURIFIED_SOUL_LANTERN,
-            from(Blocks.SEA_LANTERN)
-                    .lightLevel(state -> 15)
+            LanternBlock::new,
+            from(Blocks.LANTERN)
                     .emissiveRendering(NarakaBlocks::always)
+                    .mapColor(MapColor.QUARTZ)
     );
 
     public static final HolderProxy<Block, Block> PURIFIED_SOUL_METAL_BLOCK = registerSimpleBlockWithItem(

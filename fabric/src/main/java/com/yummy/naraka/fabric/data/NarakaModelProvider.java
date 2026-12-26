@@ -94,12 +94,13 @@ public class NarakaModelProvider extends FabricModelProvider {
         generator.createTrivialCube(NarakaBlocks.AMETHYST_ORE.get());
         generator.createTrivialCube(NarakaBlocks.DEEPSLATE_AMETHYST_ORE.get());
         generator.createTrivialCube(NarakaBlocks.PURIFIED_SOUL_LAMP.get());
-        generator.createTrivialCube(NarakaBlocks.PURIFIED_SOUL_LANTERN.get());
+        generator.createLantern(NarakaBlocks.PURIFIED_SOUL_LANTERN.get());
+
         generator.createAirLikeBlock(NarakaBlocks.DIAMOND_GOLEM_SPAWNER.get(), Items.STRUCTURE_VOID);
         generator.createAirLikeBlock(NarakaBlocks.NARAKA_PORTAL.get(), Items.STRUCTURE_VOID);
     }
 
-    private static void createBlockEntity(BlockModelGenerators generator, Block particle, Block block, SpecialModelRenderer.Unbaked unbaked) {
+    private static <T> void createBlockEntity(BlockModelGenerators generator, Block particle, Block block, SpecialModelRenderer.Unbaked<T> unbaked) {
         generator.createParticleOnlyBlock(block, particle);
         Item item = block.asItem();
         Identifier blockModel = BLOCK_ENTITY.create(item, TextureMapping.particle(particle), generator.modelOutput);
