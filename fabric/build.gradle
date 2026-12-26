@@ -52,6 +52,7 @@ loom {
 
 publisher {
     setLoaders(ModLoader.FABRIC)
+    setGameVersions(project.fabric_publishing_minecraft_versions.split(","))
 
     modrinthDepends {
         required "fabric-api"

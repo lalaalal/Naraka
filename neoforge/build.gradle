@@ -33,7 +33,7 @@ neoForge {
             programArguments.addAll '--username', "${System.getProperty("user.name")}"
         }
         data {
-            clientData()
+            serverData()
             gameDirectory = this.mkdir(this.file("run/data"))
             programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/main/generated/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
         }
@@ -64,6 +64,7 @@ sourceSets.main.resources {
 
 publisher {
     setLoaders(ModLoader.NEOFORGE)
+    setGameVersions(project.neoforge_publishing_minecraft_versions.split(","))
 }
 
 def loaderAttribute = Attribute.of('io.github.mcgradleconventions.loader', String)

@@ -15,7 +15,6 @@ publisher {
     setChangelog(rootProject.projectDir.toPath().resolve("change.md").toFile())
     setProjectVersion("${project.name}-${minecraft_version}-${project.version}")
     setJavaVersions(List.of(JavaVersion.VERSION_25))
-    setGameVersions("$project.minecraft_version")
     setDisplayName("${base.archivesName.get()}-${project.version}")
     setCurseEnvironment("both")
     setArtifact("build/libs/${base.archivesName.get()}-${project.version}.jar")
