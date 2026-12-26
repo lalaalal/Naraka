@@ -6,8 +6,8 @@ import com.yummy.naraka.neoforge.NarakaEventBus;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
-import net.neoforged.neoforge.client.gui.GuiLayer;
+import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
+import net.neoforged.neoforge.client.gui.HudLayer;
 
 import java.util.function.Supplier;
 
@@ -15,19 +15,19 @@ import java.util.function.Supplier;
 public final class NeoForgeHudRendererRegistry implements HudRendererRegistry.Registrar, NarakaEventBus {
     @Override
     public void registerPreLayer(Identifier id, Supplier<HudRenderer> factory) {
-        NARAKA_BUS.addListener(RegisterGuiLayersEvent.class, event -> {
+        NARAKA_BUS.addListener(RegisterHudLayersEvent.class, event -> {
             event.registerBelowAll(id, wrap(factory));
         });
     }
 
     @Override
     public void registerPostLayer(Identifier id, Supplier<HudRenderer> factory) {
-        NARAKA_BUS.addListener(RegisterGuiLayersEvent.class, event -> {
+        NARAKA_BUS.addListener(RegisterHudLayersEvent.class, event -> {
             event.registerAboveAll(id, wrap(factory));
         });
     }
 
-    private static GuiLayer wrap(Supplier<HudRenderer> factory) {
+    private static HudLayer wrap(Supplier<HudRenderer> factory) {
         HudRenderer hudRenderer = factory.get();
         return guiGraphics -> {
             DeltaTracker deltaTracker = Minecraft.getInstance().getDeltaTracker();

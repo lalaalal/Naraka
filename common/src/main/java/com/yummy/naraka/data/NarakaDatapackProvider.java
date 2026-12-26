@@ -1,7 +1,6 @@
-package com.yummy.naraka.fabric.data;
+package com.yummy.naraka.data;
 
 import com.yummy.naraka.advancements.NarakaAdvancementProvider;
-import com.yummy.naraka.data.NarakaRecipeProvider;
 import com.yummy.naraka.data.worldgen.NarakaBiomeData;
 import com.yummy.naraka.data.worldgen.NarakaDimensionTypes;
 import com.yummy.naraka.data.worldgen.NarakaStructureSets;
@@ -14,7 +13,6 @@ import com.yummy.naraka.world.item.enchantment.NarakaEnchantments;
 import com.yummy.naraka.world.item.equipment.trim.NarakaTrimMaterials;
 import com.yummy.naraka.world.item.equipment.trim.NarakaTrimPatterns;
 import com.yummy.naraka.world.item.trading.NarakaVillagerTrades;
-import net.fabricmc.fabric.api.event.registry.DynamicRegistries;
 import net.minecraft.core.Cloner;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistryAccess;
@@ -28,6 +26,7 @@ import net.minecraft.resources.RegistryDataLoader;
 
 import java.util.Collection;
 import java.util.concurrent.CompletableFuture;
+import java.util.function.Supplier;
 
 public class NarakaDatapackProvider extends RegistriesDatapackGenerator {
     private static final RegistrySetBuilder WORLD_BUILDER = new RegistrySetBuilder()
@@ -55,32 +54,30 @@ public class NarakaDatapackProvider extends RegistriesDatapackGenerator {
         this.registries = registries.thenApply(RegistrySetBuilder.PatchedRegistries::full);
     }
 
-    public static NarakaDatapackProvider forWorldLookup(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+    public static NarakaDatapackProvider forWorldLookup(PackOutput output, CompletableFuture<HolderLookup.Provider> registries, Supplier<Cloner.Factory> cloner) {
         CompletableFuture<RegistrySetBuilder.PatchedRegistries> patchedRegistries = createLookup(
                 registries,
-                WORLD_BUILDER
+                WORLD_BUILDER,
+                cloner
         );
         return new NarakaDatapackProvider(output, "world", RegistryDataLoader.WORLD_REGISTRIES, patchedRegistries);
     }
 
-    public static NarakaDatapackProvider forReloadableLookup(PackOutput output, CompletableFuture<HolderLookup.Provider> registries, CompletableFuture<HolderLookup.Provider> vanilla) {
+    public static NarakaDatapackProvider forReloadableLookup(PackOutput output, CompletableFuture<HolderLookup.Provider> registries, Supplier<Cloner.Factory> cloner) {
         CompletableFuture<RegistrySetBuilder.PatchedRegistries> patchedRegistries = createLookup(
                 registries,
-                RELOADABLE_LAYER
+                RELOADABLE_LAYER,
+                cloner
         );
         return new NarakaDatapackProvider(output, "reloadable", RegistryDataLoader.RELOADABLE_REGISTRIES, patchedRegistries);
     }
 
     public static CompletableFuture<RegistrySetBuilder.PatchedRegistries> createLookup(
-            final CompletableFuture<HolderLookup.Provider> vanilla, final RegistrySetBuilder packBuilder
+            final CompletableFuture<HolderLookup.Provider> vanilla, final RegistrySetBuilder packBuilder, Supplier<Cloner.Factory> cloner
     ) {
         return vanilla.thenApply(parent -> {
             RegistryAccess.Frozen staticRegistries = RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
-            Cloner.Factory cloner = new Cloner.Factory();
-            DynamicRegistries.getWorldRegistries().forEach(registryData -> registryData.runWithArguments(cloner::addCodec));
-            DynamicRegistries.getReloadableRegistries().forEach(registryData -> registryData.runWithArguments(cloner::addCodec));
-
-            return packBuilder.buildPatch(staticRegistries, parent, cloner);
+            return packBuilder.buildPatch(staticRegistries, parent, cloner.get());
         });
     }
 
