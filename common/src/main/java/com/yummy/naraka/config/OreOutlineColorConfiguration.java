@@ -23,13 +23,13 @@ public class OreOutlineColorConfiguration extends DynamicConfiguration<Color> {
     public OreOutlineColorConfiguration() {
         super("naraka-ore-outline-color", JsonConfigFile::new);
         addDefaultValue("default_color", DEFAULT_COLOR);
-        addDefaultValue("#minecraft:diamond_ores", Color.of(0xFF49EDD9));
+        addDefaultValue("#minecraft:diamond_ores", Color.of(0xff00ffff));
         addDefaultValue("#minecraft:redstone_ores", Color.of(0xFFFF0000));
-        addDefaultValue("#minecraft:emerald_ores", Color.of(0xFF16DD63));
-        addDefaultValue("#minecraft:gold_ores", Color.of(0xFFFEF55F));
+        addDefaultValue("#minecraft:emerald_ores", Color.of(0xFF00ff00));
+        addDefaultValue("#minecraft:gold_ores", Color.of(0xffffff00));
         addDefaultValue("#minecraft:iron_ores", Color.of(0xFFFFFFFF));
         addDefaultValue("minecraft:ancient_debris", Color.of(0xFF644740));
-        addDefaultValue("#naraka:nectarium_ores", Color.of(0xFFE494DF));
+        addDefaultValue("#naraka:nectarium_ores", Color.of(0xffff00ff));
     }
 
     @Override
