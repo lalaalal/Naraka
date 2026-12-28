@@ -121,12 +121,19 @@ public abstract class LivingEntityMixin extends Entity {
     }
 
     @Override
+    public boolean isInSwimmableLiquid() {
+        if (NarakaEntityUtils.canSwimFaster(naraka$living()))
+            return fluidInteraction.isInFluid();
+        return super.isInSwimmableLiquid();
+    }
+
+    @Override
     public void updateSwimming() {
         if (NarakaEntityUtils.canSwimFaster(naraka$living())) {
             if (isSwimming()) {
-                this.setSwimming(this.isSprinting() && this.isInLiquid() && !this.isPassenger());
+                this.setSwimming(this.isSprinting() && this.isInSwimmableLiquid() && !this.isPassenger());
             } else {
-                this.setSwimming(this.isSprinting() && this.naraka$isUnderLiquid() && !this.isPassenger() && !level().getFluidState(blockPosition()).isEmpty());
+                this.setSwimming(this.isSprinting() && this.naraka$isUnderLiquid() && !this.isPassenger());
             }
         } else {
             super.updateSwimming();
