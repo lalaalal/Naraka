@@ -23,7 +23,7 @@ public class WavingScarfRenderState {
             ModelData.of(WavingScarfTexture.PHASE_3, WavingScarfPose.HUMANOID)
     );
 
-    public boolean display = true;
+    public boolean display = false;
     public float rotationDegree;
     public float partialTick;
     public List<ModelData> modelDataList = PHASE_2_MODEL_DATA;
