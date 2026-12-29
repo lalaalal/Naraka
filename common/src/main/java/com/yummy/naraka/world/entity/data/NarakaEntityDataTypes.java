@@ -17,6 +17,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.level.Level;
 
 import java.util.List;
@@ -87,7 +88,12 @@ public class NarakaEntityDataTypes {
     }
 
     private static void tickScarfWavingData(Level level, LivingEntity livingEntity, ScarfWavingData scarfWavingData) {
-        scarfWavingData.update(livingEntity.getDeltaMovement(), livingEntity.yBodyRot - livingEntity.yBodyRotO, livingEntity.onGround());
+        scarfWavingData.update(
+                livingEntity.getDeltaMovement(),
+                livingEntity.yBodyRot - livingEntity.yBodyRotO,
+                livingEntity.onGround(),
+                livingEntity.getPose() == Pose.FALL_FLYING
+        );
     }
 
     private static void tickBeamEffects(Level level, Entity entity, List<BeamEffect> beamEffects) {

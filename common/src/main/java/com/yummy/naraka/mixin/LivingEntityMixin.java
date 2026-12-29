@@ -30,6 +30,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.Map;
 
@@ -104,6 +105,20 @@ public abstract class LivingEntityMixin extends Entity {
             ItemStack itemStack = getItemBySlot(EquipmentSlot.CHEST);
             if (itemStack.has(NarakaDataComponentTypes.HEROBRINE_SCARF.get()))
                 EntityDataHelper.setEntityData(naraka$living(), NarakaEntityDataTypes.SCARF_WAVING_DATA.get(), new ScarfWavingData());
+        }
+    }
+
+    @Inject(method = "updateFallFlyingMovement", at = @At("HEAD"), cancellable = true)
+    private void checkScarfBoost(Vec3 movement, CallbackInfoReturnable<Vec3> cir) {
+        if (NarakaEntityUtils.canBoostGlide(naraka$living())) {
+            Vec3 lookAngle = getLookAngle();
+            Vec3 boostMovement = movement.add(lookAngle.scale(0.75));
+            double maxSpeed = 5;
+            if (boostMovement.lengthSqr() > maxSpeed * maxSpeed)
+                boostMovement = boostMovement.normalize().scale(maxSpeed);
+
+            cir.cancel();
+            cir.setReturnValue(boostMovement);
         }
     }
 

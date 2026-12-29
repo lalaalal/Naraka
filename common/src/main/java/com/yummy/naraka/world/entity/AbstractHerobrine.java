@@ -207,7 +207,7 @@ public abstract class AbstractHerobrine extends SkillUsingMob implements Stigmat
         float alphaAddition = displayEye() ? 0.1f : -0.1f;
         eyeAlpha = Math.clamp(eyeAlpha + alphaAddition, 0, 1);
 
-        scarfWavingData.update(getDeltaMovement(), yBodyRot - yBodyRotO, onGround());
+        scarfWavingData.update(getDeltaMovement(), yBodyRot - yBodyRotO, onGround(), false);
     }
 
     @Override

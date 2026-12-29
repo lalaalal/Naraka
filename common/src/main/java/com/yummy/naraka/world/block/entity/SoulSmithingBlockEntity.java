@@ -157,8 +157,10 @@ public class SoulSmithingBlockEntity extends ForgingBlockEntity {
         if (equippable != null && equippable.slot() == EquipmentSlot.CHEST) {
             if (forgingItem.has(NarakaDataComponentTypes.HEROBRINE_SCARF.get())) {
                 forgingItem.remove(NarakaDataComponentTypes.HEROBRINE_SCARF.get());
+                forgingItem.remove(DataComponents.GLIDER);
             } else {
                 forgingItem.set(NarakaDataComponentTypes.HEROBRINE_SCARF.get(), Unit.INSTANCE);
+                forgingItem.set(DataComponents.GLIDER, Unit.INSTANCE);
             }
             level.playSound(null, getBlockPos(), SoundEvents.ANVIL_USE, SoundSource.BLOCKS);
             cooldownTick = COOLDOWN;

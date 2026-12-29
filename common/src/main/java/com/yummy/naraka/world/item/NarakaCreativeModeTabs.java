@@ -222,6 +222,7 @@ public class NarakaCreativeModeTabs {
 
     private static ItemStack scarfAttached(ItemStack itemStack) {
         itemStack.set(NarakaDataComponentTypes.HEROBRINE_SCARF.get(), Unit.INSTANCE);
+        itemStack.set(DataComponents.GLIDER, Unit.INSTANCE);
         return itemStack;
     }
 

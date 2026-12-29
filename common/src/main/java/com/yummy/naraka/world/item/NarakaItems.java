@@ -197,6 +197,7 @@ public class NarakaItems {
                     .rarity(Rarity.EPIC)
                     .component(NarakaDataComponentTypes.HEROBRINE_SCARF.get(), Unit.INSTANCE)
                     .component(NarakaDataComponentTypes.DYNAMIC_ITEM_LORE.get(), NarakaItemTooltip.HEROBRINE_SCARF.tooltip())
+                    .component(DataComponents.GLIDER, Unit.INSTANCE)
     );
 
     public static final HolderProxy<Item, Item> PURIFIED_SOUL_HELMET = registerPurifiedSoulArmorItem(NarakaItemIds.PURIFIED_SOUL_HELMET, NarakaArmorMaterials.PURIFIED_SOUL, ArmorType.HELMET);

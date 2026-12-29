@@ -31,7 +31,7 @@ public class ScarfWavingData {
         }
     }
 
-    private void updateScarfRotation(Vec3 movement, boolean onGround) {
+    private void updateScarfRotation(Vec3 movement, boolean onGround, boolean flying) {
         float targetRotation = (float) movement.horizontalDistance() * 100 * 10;
         if (scarfRotationDegree < targetRotation)
             scarfRotationDegree += 1;
@@ -40,11 +40,13 @@ public class ScarfWavingData {
         if (!onGround)
             scarfRotationDegree = scarfRotationDegree - (float) movement.y * 30;
         scarfRotationDegree = Math.clamp(scarfRotationDegree, 5, MAX_SCARF_ROTATION_DEGREE);
+        if (flying)
+            scarfRotationDegree = -10;
     }
 
-    public void update(Vec3 deltaMovement, float rotationSpeed, boolean onGround) {
+    public void update(Vec3 deltaMovement, float rotationSpeed, boolean onGround, boolean flying) {
         prevScarfRotationDegree = scarfRotationDegree;
-        updateScarfRotation(deltaMovement, onGround);
+        updateScarfRotation(deltaMovement, onGround, flying);
         float multiplier = 1 + Mth.lerp(scarfRotationDegree / MAX_SCARF_ROTATION_DEGREE, 0, 1);
 
         this.ySpeed = Mth.lerp(0.5f, this.ySpeed, Math.clamp((float) deltaMovement.y * 2f, -1, 1) * 0.04f);

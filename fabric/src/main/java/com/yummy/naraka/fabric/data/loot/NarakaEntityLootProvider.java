@@ -43,7 +43,7 @@ public class NarakaEntityLootProvider extends FabricEntityLootSubProvider {
                                 .add(LootItem.lootTableItem(NarakaItems.NARAKA_PICKAXE.get()))
                                 .when(AllOfCondition.allOf(
                                         LootItemKilledByPlayerCondition.killedByPlayer(),
-                                        LootItemRandomChanceCondition.randomChance(0.05f)
+                                        LootItemRandomChanceWithEnchantedBonusCondition.randomChanceAndLootingBoost(enchantments, 0.05f, 0.075f)
                                 ))
                         ).withPool(LootPool.lootPool()
                                 .setRolls(ContextIntProviders.exactly(1))

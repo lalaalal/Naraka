@@ -1,5 +1,6 @@
 package com.yummy.naraka.util;
 
+import com.yummy.naraka.core.component.NarakaDataComponentTypes;
 import com.yummy.naraka.network.NetworkManager;
 import com.yummy.naraka.network.packet.SyncPlayerMovementPacket;
 import com.yummy.naraka.world.item.reinforcement.NarakaReinforcementEffects;
@@ -124,5 +125,10 @@ public class NarakaEntityUtils {
 
     public static boolean canApplyEfficientMiningInWater(LivingEntity livingEntity) {
         return canApplyReinforcementEffect(livingEntity, NarakaReinforcementEffects.EFFICIENT_MINING_IN_WATER);
+    }
+
+    public static boolean canBoostGlide(LivingEntity livingEntity) {
+        ItemStack itemStack = livingEntity.getItemBySlot(EquipmentSlot.CHEST);
+        return itemStack.has(NarakaDataComponentTypes.HEROBRINE_SCARF.get()) && livingEntity.zza > 0;
     }
 }
