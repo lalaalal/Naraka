@@ -37,6 +37,7 @@ public class UniformLayoutRegistry implements AutoCloseable {
     public UniformLayoutRegistry() {
         add(new ChromaticAberrationUniformLayout());
         add(new GlitchUniformLayout());
+        add(new RadialBlurUniformLayout());
         add(RyoikiTenkaiUniformLayout.green());
         add(RyoikiTenkaiUniformLayout.gray());
 

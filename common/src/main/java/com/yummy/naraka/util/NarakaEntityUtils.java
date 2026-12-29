@@ -129,6 +129,6 @@ public class NarakaEntityUtils {
 
     public static boolean canBoostGlide(LivingEntity livingEntity) {
         ItemStack itemStack = livingEntity.getItemBySlot(EquipmentSlot.CHEST);
-        return itemStack.has(NarakaDataComponentTypes.HEROBRINE_SCARF.get()) && livingEntity.zza > 0;
+        return livingEntity.isFallFlying() && itemStack.has(NarakaDataComponentTypes.HEROBRINE_SCARF.get()) && livingEntity.zza > 0;
     }
 }

@@ -25,6 +25,8 @@ public final class EntityDataType<T, E extends Entity> {
     private final MapCodec<EntityData<T, E>> mapCodec;
     private final StreamCodec<? super RegistryFriendlyByteBuf, EntityData<T, E>> streamCodec;
     private final boolean synchronize;
+    private final boolean required;
+    private final boolean noSave;
     private final ClientTicker<T, E> clientTicker;
     private final ServerTicker<T, E> serverTicker;
     private final Class<E> entityType;
@@ -41,7 +43,18 @@ public final class EntityDataType<T, E extends Entity> {
         return builder(codec, LivingEntity.class);
     }
 
-    private EntityDataType(Identifier id, Codec<T> codec, StreamCodec<? super RegistryFriendlyByteBuf, T> streamCodec, boolean synchronize, Class<E> entityType, Function<EntityDataType<T, E>, EntityData<T, E>> defaultInstance, ClientTicker<T, E> clientTicker, ServerTicker<T, E> serverTicker) {
+    private EntityDataType(
+            Identifier id,
+            Codec<T> codec,
+            StreamCodec<? super RegistryFriendlyByteBuf, T> streamCodec,
+            boolean synchronize,
+            boolean required,
+            boolean noSave,
+            Class<E> entityType,
+            Function<EntityDataType<T, E>, EntityData<T, E>> defaultInstance,
+            ClientTicker<T, E> clientTicker,
+            ServerTicker<T, E> serverTicker
+    ) {
         this.id = id;
         this.defaultInstance = () -> defaultInstance.apply(this);
         this.entityType = entityType;
@@ -52,6 +65,8 @@ public final class EntityDataType<T, E extends Entity> {
         this.streamCodec = streamCodec
                 .map(value -> new EntityData<>(this, value), EntityData::value);
         this.synchronize = synchronize;
+        this.required = required;
+        this.noSave = noSave;
         this.clientTicker = clientTicker;
         this.serverTicker = serverTicker;
     }
@@ -82,6 +97,14 @@ public final class EntityDataType<T, E extends Entity> {
 
     public boolean shouldSynchronize() {
         return synchronize;
+    }
+
+    public boolean required() {
+        return required;
+    }
+
+    public boolean noSave() {
+        return noSave;
     }
 
     public void tick(Entity entity) {
@@ -133,6 +156,8 @@ public final class EntityDataType<T, E extends Entity> {
         private Function<EntityDataType<T, E>, EntityData<T, E>> defaultInstance;
         private ClientTicker<T, E> clientTicker;
         private ServerTicker<T, E> serverTicker;
+        private boolean required;
+        private boolean noSave;
 
         private Builder(Codec<T> codec, Class<E> entityType) {
             this.id = NarakaMod.identifier("empty");
@@ -140,6 +165,8 @@ public final class EntityDataType<T, E extends Entity> {
             this.entityType = entityType;
             this.clientTicker = ClientTicker.empty();
             this.serverTicker = ServerTicker.empty();
+            this.required = false;
+            this.noSave = false;
         }
 
         public Builder<T, E> id(Identifier id) {
@@ -172,13 +199,23 @@ public final class EntityDataType<T, E extends Entity> {
             return this;
         }
 
+        public Builder<T, E> required() {
+            this.required = true;
+            return this;
+        }
+
+        public Builder<T, E> noSave() {
+            this.noSave = true;
+            return this;
+        }
+
         public EntityDataType<T, E> build() {
             if (defaultInstance == null)
                 throw new IllegalStateException("Default value must be set");
             boolean synchronize = (streamCodec != null);
             if (!synchronize)
                 streamCodec = ByteBufCodecs.fromCodecWithRegistries(codec);
-            return new EntityDataType<>(id, codec, streamCodec, synchronize, entityType, defaultInstance, clientTicker, serverTicker);
+            return new EntityDataType<>(id, codec, streamCodec, synchronize, required, noSave, entityType, defaultInstance, clientTicker, serverTicker);
         }
     }
 }

@@ -37,7 +37,8 @@ public class NarakaConfigScreen {
                         .build())
                 .addEntry(ConfigHelper.entry(NarakaConfig.COMMON.enableStigma, entryBuilder::startBooleanToggle).build())
                 .addEntry(ConfigHelper.entry(NarakaConfig.COMMON.stigmaStunDuration, entryBuilder::startIntField).build())
-                .addEntry(ConfigHelper.entry(NarakaConfig.COMMON.lockHealthRatio, entryBuilder::startFloatField).build());
+                .addEntry(ConfigHelper.entry(NarakaConfig.COMMON.lockHealthRatio, entryBuilder::startFloatField).build())
+                .addEntry(ConfigHelper.entry(NarakaConfig.COMMON.maxGlidingBoostSpeed, entryBuilder::startFloatField).build());
     }
 
     private static void createClientCategory(ConfigBuilder builder) {
@@ -51,6 +52,7 @@ public class NarakaConfigScreen {
                 .addEntry(ConfigHelper.entry(NarakaConfig.CLIENT.cameraShakingStrength, entryBuilder::startFloatField).build())
                 .addEntry(ConfigHelper.entry(NarakaConfig.CLIENT.chromaticAberrationMultiplier, entryBuilder::startFloatField).build())
                 .addEntry(ConfigHelper.entry(NarakaConfig.CLIENT.bloomMultiplier, entryBuilder::startFloatField).build())
+                .addEntry(ConfigHelper.entry(NarakaConfig.CLIENT.radialBlurMultiplier, entryBuilder::startFloatField).build())
                 .addEntry(createOreColor(entryBuilder));
     }
 

@@ -24,6 +24,10 @@ public class CompositeEasing implements EasingFunction {
 
     private final List<Entry> entries;
 
+    public static CompositeEasing single(Holder<EasingFunction> easing, boolean reversed) {
+        return builder().append(1, easing, reversed).build();
+    }
+
     public static Builder builder() {
         return new Builder();
     }

@@ -10,6 +10,7 @@ import com.yummy.naraka.util.NarakaEntityUtils;
 import com.yummy.naraka.world.NarakaDimensions;
 import com.yummy.naraka.world.entity.ScarfWavingData;
 import com.yummy.naraka.world.entity.data.EntityDataHelper;
+import com.yummy.naraka.world.entity.data.GlidingBoost;
 import com.yummy.naraka.world.entity.data.LockedHealthHelper;
 import com.yummy.naraka.world.entity.data.NarakaEntityDataTypes;
 import net.minecraft.core.BlockPos;
@@ -112,11 +113,11 @@ public abstract class LivingEntityMixin extends Entity {
     private void checkScarfBoost(Vec3 movement, CallbackInfoReturnable<Vec3> cir) {
         if (NarakaEntityUtils.canBoostGlide(naraka$living())) {
             Vec3 lookAngle = getLookAngle();
-            Vec3 boostMovement = movement.add(lookAngle.scale(0.75));
-            double maxSpeed = 5;
+            float boost = GlidingBoost.get(naraka$living()).value();
+            Vec3 boostMovement = movement.add(lookAngle.scale(boost));
+            double maxSpeed = NarakaConfig.COMMON.maxGlidingBoostSpeed.getValue();
             if (boostMovement.lengthSqr() > maxSpeed * maxSpeed)
                 boostMovement = boostMovement.normalize().scale(maxSpeed);
-
             cir.cancel();
             cir.setReturnValue(boostMovement);
         }

@@ -1,5 +1,6 @@
 package com.yummy.naraka.mixin;
 
+import com.yummy.naraka.core.registries.NarakaRegistries;
 import com.yummy.naraka.event.EntityEvents;
 import com.yummy.naraka.network.NetworkManager;
 import com.yummy.naraka.network.packet.SyncEntityDataPacket;
@@ -8,6 +9,7 @@ import com.yummy.naraka.world.entity.data.EntityDataExtension;
 import com.yummy.naraka.world.entity.data.EntityDataType;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -28,9 +30,21 @@ public abstract class EntityMixin implements EntityDataExtension {
     @Unique
     private final Map<EntityDataType<?, ?>, EntityData<?, ?>> naraka$entityData = new HashMap<>();
 
+    @Inject(method = "<init>", at = @At("RETURN"))
+    public void initializeRequiredEntityData(EntityType<?> type, Level level, CallbackInfo ci) {
+        NarakaRegistries.ENTITY_DATA_TYPE.stream()
+                .filter(EntityDataType::required)
+                .filter(entityDataType -> entityDataType.isValidTarget(naraka$self()))
+                .forEach(entityDataType -> naraka$setEntityData(entityDataType.getDefault()));
+    }
+
     @Inject(method = "saveWithoutId", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;addAdditionalSaveData(Lnet/minecraft/world/level/storage/ValueOutput;)V"))
     public void saveEntityData(ValueOutput output, CallbackInfo ci) {
-        output.store("EntityData", EntityData.CODEC.listOf(), naraka$getEntityDataList());
+        List<EntityData<?, ?>> entityDataList = naraka$entityData.values()
+                .stream()
+                .filter(entityData -> !entityData.type().noSave())
+                .toList();
+        output.store("EntityData", EntityData.CODEC.listOf(), entityDataList);
     }
 
     @Inject(method = "load", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;readAdditionalSaveData(Lnet/minecraft/world/level/storage/ValueInput;)V"))

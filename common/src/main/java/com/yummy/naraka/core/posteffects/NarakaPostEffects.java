@@ -9,4 +9,5 @@ public class NarakaPostEffects {
     public static final Identifier RYOIKI_GREEN = NarakaMod.identifier("ryoiki_green");
     public static final Identifier CHROMATIC_ABERRATION = NarakaMod.identifier("chromatic_aberration");
     public static final Identifier GLITCH = NarakaMod.identifier("glitch");
+    public static final Identifier RADIAL_BLUR = NarakaMod.identifier("radial_blur");
 }

@@ -49,17 +49,20 @@ public class NarakaEntityDataTypes {
             "scarf_waving_data", EntityDataType.living(MapCodec.unitCodec(ScarfWavingData::new))
                     .defaultValue(ScarfWavingData::new)
                     .clientTicker(NarakaEntityDataTypes::tickScarfWavingData)
+                    .noSave()
     );
     public static final HolderProxy<EntityDataType<?, ?>, EntityDataType<List<BeamEffect>, Entity>> BEAM_EFFECTS = register(
             "beam_effects", EntityDataType.common(BeamEffect.CODEC.listOf())
                     .networkSynchronized(BeamEffect.STREAM_CODEC.apply(ByteBufCodecs.list()))
                     .defaultValue(List::of)
                     .clientTicker(NarakaEntityDataTypes::tickBeamEffects)
+                    .noSave()
     );
     public static final HolderProxy<EntityDataType<?, ?>, EntityDataType<Boolean, Entity>> KEEP_UNFROZEN = register(
             "keep_unfrozen", EntityDataType.common(Codec.BOOL)
                     .networkSynchronized(ByteBufCodecs.BOOL)
                     .defaultValue(false)
+                    .noSave()
     );
     public static final HolderProxy<EntityDataType<?, ?>, EntityDataType<Integer, LivingEntity>> STUN_TICK = register(
             "stun_tick", EntityDataType.living(Codec.INT)
@@ -67,6 +70,7 @@ public class NarakaEntityDataTypes {
                     .defaultValue(0)
                     .clientTicker(NarakaEntityDataTypes::clientTickStun)
                     .serverTicker(NarakaEntityDataTypes::serverTickStun)
+                    .noSave()
     );
     public static final HolderProxy<EntityDataType<?, ?>, EntityDataType<MotionData, MotionEntity>> MOTION_DATA = register(
             "motion_data", EntityDataType.builder(MotionData.CODEC, MotionEntity.class)
@@ -77,6 +81,13 @@ public class NarakaEntityDataTypes {
             "active_equipment_set_group", EntityDataType.living(EquipmentSetGroup.CODEC)
                     .networkSynchronized(EquipmentSetGroup.STREAM_CODEC)
                     .defaultValue(EquipmentSetGroup.EMPTY)
+    );
+    public static final HolderProxy<EntityDataType<?, ?>, EntityDataType<GlidingBoost, LivingEntity>> GLIDING_BOOST = register(
+            "gliding_boost", EntityDataType.living(GlidingBoost.CODEC)
+                    .clientTicker(NarakaEntityDataTypes::updateGlidingBoostTick)
+                    .defaultValue(GlidingBoost.ZERO)
+                    .required()
+                    .noSave()
     );
 
     private static void tickPurifiedSoulFire(ServerLevel level, LivingEntity livingEntity, int purifiedSoulFireTick) {
@@ -101,6 +112,11 @@ public class NarakaEntityDataTypes {
                 .filter(beamEffect -> beamEffect.isFinished(entity.tickCount))
                 .toList();
         BeamEffectsHelper.remove(entity, finished);
+    }
+
+    private static void updateGlidingBoostTick(Level level, LivingEntity livingEntity, GlidingBoost glidingBoost) {
+        GlidingBoost updated = glidingBoost.update(livingEntity);
+        EntityDataHelper.setEntityData(livingEntity, GLIDING_BOOST.get(), updated);
     }
 
     private static void clientTickStun(Level level, LivingEntity livingEntity, int stunTick) {

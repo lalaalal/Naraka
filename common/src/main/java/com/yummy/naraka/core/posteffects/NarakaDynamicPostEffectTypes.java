@@ -43,6 +43,14 @@ public class NarakaDynamicPostEffectTypes {
             () -> GlitchConfig.DEFAULT
     );
 
+    public static final HolderProxy<DynamicPostEffectType<?>, DynamicPostEffectType<RadialBlurConfig>> RADIAL_BLUR = register(
+            NarakaPostEffects.RADIAL_BLUR,
+            RadialBlurConfig.MAP_CODEC,
+            RadialBlurConfig.STREAM_CODEC,
+            RadialBlurConfig.class,
+            () -> RadialBlurConfig.START_FROM_ZERO
+    );
+
     private static <T extends PostEffectConfig> HolderProxy<DynamicPostEffectType<?>, DynamicPostEffectType<T>> register(Identifier id, MapCodec<T> codec, StreamCodec<? super RegistryFriendlyByteBuf, T> streamCodec, Class<T> type, Supplier<T> defaultConfig) {
         return RegistryProxy.register(NarakaRegistries.Keys.DYNAMIC_POST_EFFECT_TYPE, id, () -> new DynamicPostEffectType<>(id, codec, streamCodec, type, defaultConfig));
     }
