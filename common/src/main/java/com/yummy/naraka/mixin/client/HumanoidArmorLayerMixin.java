@@ -2,9 +2,8 @@ package com.yummy.naraka.mixin.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.yummy.naraka.client.NarakaRenderTypes;
-import com.yummy.naraka.client.layer.HerobrineScarfLayer;
 import com.yummy.naraka.client.renderer.entity.state.HerobrineScarfRenderState;
-import com.yummy.naraka.client.renderer.entity.state.WavingScarfPose;
+import com.yummy.naraka.client.renderer.entity.state.ScarfMesh;
 import com.yummy.naraka.client.renderer.entity.state.WavingScarfRenderState;
 import com.yummy.naraka.client.renderer.entity.state.WavingScarfTexture;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -12,7 +11,6 @@ import net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer;
 import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
-import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -27,19 +25,13 @@ public abstract class HumanoidArmorLayerMixin<S extends HumanoidRenderState> {
             WavingScarfRenderState wavingScarfRenderState = herobrineScarfRenderState.naraka$getScarfRenderState();
             if (!wavingScarfRenderState.display)
                 return;
-            for (WavingScarfRenderState.ModelData modelData : wavingScarfRenderState.modelDataList) {
-                poseStack.pushPose();
-                WavingScarfPose scarfPose = modelData.pose();
-                WavingScarfTexture textureInfo = modelData.textureInfo();
-                RenderType outsideRenderType = naraka$getOutsideRenderType(textureInfo);
-                RenderType insideRenderType = naraka$getInsideRenderType(textureInfo);
-                float scale = scarfPose.scale();
-                Vec3 translation = scarfPose.translation();
-                poseStack.scale(-scale, -scale, scale);
-                poseStack.translate(translation);
-
-                HerobrineScarfLayer.submitScarf(poseStack, insideRenderType, outsideRenderType, submitNodeCollector, lightCoords, -1, wavingScarfRenderState, modelData);
-                poseStack.popPose();
+            for (ScarfMesh scarfMesh : wavingScarfRenderState.scarfMeshList) {
+                scarfMesh.submit(
+                        poseStack, submitNodeCollector,
+                        this::naraka$getOutsideRenderType,
+                        this::naraka$getInsideRenderType,
+                        lightCoords, -1
+                );
             }
         }
     }

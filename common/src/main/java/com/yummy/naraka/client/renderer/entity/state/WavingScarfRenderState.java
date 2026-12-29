@@ -24,25 +24,19 @@ public class WavingScarfRenderState {
     );
 
     public boolean display = false;
-    public float rotationDegree;
-    public float partialTick;
-    public List<ModelData> modelDataList = PHASE_2_MODEL_DATA;
-    public ScarfWavingData waveData = new ScarfWavingData();
+    public List<ScarfMesh> scarfMeshList = List.of();
 
     public void extract(AbstractHerobrine herobrine, ModelType type, float partialTick) {
-        this.modelDataList = type.modelData;
-        this.waveData = herobrine.getScarfWavingData();
-        this.rotationDegree = this.waveData.getScarfRotationDegree(partialTick);
-        this.partialTick = partialTick;
+        this.display = herobrine.shouldRenderScarf();
+        this.scarfMeshList = ScarfMesh.fromModelData(type.modelData, herobrine.getScarfWavingData(), partialTick);
     }
 
     public void extract(LivingEntity livingEntity, float partialTick) {
-        this.modelDataList = HUMANOID;
         ItemStack itemStack = livingEntity.getItemBySlot(EquipmentSlot.CHEST);
+        ScarfWavingData wavingData = EntityDataHelper.getRawEntityData(livingEntity, NarakaEntityDataTypes.SCARF_WAVING_DATA.get());
+
         this.display = itemStack.has(NarakaDataComponentTypes.HEROBRINE_SCARF.get());
-        this.waveData = EntityDataHelper.getRawEntityData(livingEntity, NarakaEntityDataTypes.SCARF_WAVING_DATA.get());
-        this.rotationDegree = this.waveData.getScarfRotationDegree(partialTick);
-        this.partialTick = partialTick;
+        this.scarfMeshList = ScarfMesh.fromModelData(HUMANOID, wavingData, partialTick);
     }
 
     public record ModelData(WavingScarfTexture textureInfo, WavingScarfPose pose) {

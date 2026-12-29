@@ -7,7 +7,7 @@ import java.util.LinkedList;
 import java.util.List;
 
 public class ScarfWavingData {
-    private static final float MAX_SCARF_ROTATION_DEGREE = 70;
+    private static final float MAX_SCARF_ROTATION_DEGREE = 60;
     private static final int PARTITION_NUMBER = 32;
 
     private final List<Float> verticalPositions;
@@ -32,24 +32,22 @@ public class ScarfWavingData {
     }
 
     private void updateScarfRotation(Vec3 movement, boolean onGround) {
-        Vec3 projection = movement.multiply(1, 0, 1);
-        float targetRotation = (float) projection.length() * 100 * 10;
+        float targetRotation = (float) movement.horizontalDistance() * 100 * 10;
         if (scarfRotationDegree < targetRotation)
             scarfRotationDegree += 1;
         if (scarfRotationDegree > targetRotation)
             scarfRotationDegree -= 1;
         if (!onGround)
             scarfRotationDegree = scarfRotationDegree - (float) movement.y * 30;
-        scarfRotationDegree = Math.clamp(scarfRotationDegree, 0, MAX_SCARF_ROTATION_DEGREE);
+        scarfRotationDegree = Math.clamp(scarfRotationDegree, 5, MAX_SCARF_ROTATION_DEGREE);
     }
-
 
     public void update(Vec3 deltaMovement, float rotationSpeed, boolean onGround) {
         prevScarfRotationDegree = scarfRotationDegree;
         updateScarfRotation(deltaMovement, onGround);
         float multiplier = 1 + Mth.lerp(scarfRotationDegree / MAX_SCARF_ROTATION_DEGREE, 0, 1);
 
-        this.ySpeed = Mth.lerp(0.5f, this.ySpeed, Math.clamp((float) deltaMovement.y * 2f, -1, 1) * 0.1f);
+        this.ySpeed = Mth.lerp(0.5f, this.ySpeed, Math.clamp((float) deltaMovement.y * 2f, -1, 1) * 0.04f);
         verticalDegree = Mth.wrapDegrees(verticalDegree + 9 * multiplier);
         float verticalAngle = (float) Math.toRadians(verticalDegree);
 
@@ -63,7 +61,7 @@ public class ScarfWavingData {
 
         float prevShift = verticalShifts.getFirst();
         rotationSpeed = Math.clamp(rotationSpeed, -30, 30);
-        float shift = Mth.lerp(0.2f, prevShift, (rotationSpeed / 180) * 0.075f);
+        float shift = Mth.lerp(0.2f, prevShift, (rotationSpeed / 180) * 0.1f);
         verticalShifts.removeLast();
         verticalShifts.addFirst(shift);
     }
