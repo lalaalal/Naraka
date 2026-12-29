@@ -1,5 +1,6 @@
 package com.yummy.naraka.mixin.client;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.yummy.naraka.mixin.LivingEntityMixin;
 import com.yummy.naraka.util.NarakaEntityUtils;
@@ -23,6 +24,13 @@ public abstract class LocalPlayerMixin extends LivingEntityMixin {
     public boolean isUnderLiquid(boolean original) {
         if (NarakaEntityUtils.canSwimFaster(naraka$living()))
             return original || naraka$isUnderLiquid();
+        return original;
+    }
+
+    @ModifyExpressionValue(method = "canStartSprinting", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;isFallFlying()Z"))
+    private boolean allowFlySprintingWithGlidingBoost(boolean original) {
+        if (NarakaEntityUtils.canBoostGlide(naraka$living()))
+            return false;
         return original;
     }
 }

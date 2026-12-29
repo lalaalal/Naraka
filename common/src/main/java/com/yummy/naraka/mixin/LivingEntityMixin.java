@@ -13,6 +13,7 @@ import com.yummy.naraka.world.entity.data.EntityDataHelper;
 import com.yummy.naraka.world.entity.data.GlidingBoost;
 import com.yummy.naraka.world.entity.data.LockedHealthHelper;
 import com.yummy.naraka.world.entity.data.NarakaEntityDataTypes;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.world.entity.Entity;
@@ -116,6 +117,8 @@ public abstract class LivingEntityMixin extends Entity {
             float boost = GlidingBoost.get(naraka$living()).value();
             Vec3 boostMovement = movement.add(lookAngle.scale(boost));
             double maxSpeed = NarakaConfig.COMMON.maxGlidingBoostSpeed.getValue();
+            if (naraka$living() instanceof LocalPlayer player && player.input.keyPresses.sprint())
+                maxSpeed *= 1.5f;
             if (boostMovement.lengthSqr() > maxSpeed * maxSpeed)
                 boostMovement = boostMovement.normalize().scale(maxSpeed);
             cir.cancel();
