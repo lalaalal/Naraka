@@ -195,7 +195,7 @@ public abstract class AbstractHerobrine extends SkillUsingMob implements Stigmat
     @Override
     protected void registerGoals() {
         targetSelector.addGoal(1, new HurtByTargetGoal(this, Herobrine.class));
-        targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, false, (target, level) -> selectTarget(target)));
+        targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, false, (target, _) -> selectTarget(target)));
 
         goalSelector.addGoal(2, new LookAtTargetGoal(this));
     }
@@ -207,7 +207,7 @@ public abstract class AbstractHerobrine extends SkillUsingMob implements Stigmat
         float alphaAddition = displayEye() ? 0.1f : -0.1f;
         eyeAlpha = Math.clamp(eyeAlpha + alphaAddition, 0, 1);
 
-        scarfWavingData.update(getDeltaMovement(), yBodyRot - yBodyRotO, onGround(), false);
+        scarfWavingData.update(getDeltaMovement(), yBodyRot, onGround(), false);
     }
 
     @Override

@@ -14,6 +14,7 @@ public class ScarfWavingData {
     private final List<Float> verticalShifts;
     private final List<Float> horizontalPositions;
 
+    private float prevYBodyRot;
     private float verticalDegree;
     private float ySpeed;
 
@@ -44,7 +45,10 @@ public class ScarfWavingData {
             scarfRotationDegree = -10;
     }
 
-    public void update(Vec3 deltaMovement, float rotationSpeed, boolean onGround, boolean flying) {
+    public void update(Vec3 deltaMovement, float yBodyRot, boolean onGround, boolean flying) {
+        float rotationSpeed = yBodyRot - prevYBodyRot;
+        prevYBodyRot = yBodyRot;
+
         prevScarfRotationDegree = scarfRotationDegree;
         updateScarfRotation(deltaMovement, onGround, flying);
         float multiplier = 1 + Mth.lerp(scarfRotationDegree / MAX_SCARF_ROTATION_DEGREE, 0, 1);

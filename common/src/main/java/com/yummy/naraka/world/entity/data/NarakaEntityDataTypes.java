@@ -104,7 +104,7 @@ public class NarakaEntityDataTypes {
     private static void tickScarfWavingData(Level level, LivingEntity livingEntity, ScarfWavingData scarfWavingData) {
         scarfWavingData.update(
                 livingEntity.getDeltaMovement(),
-                livingEntity.yBodyRot - livingEntity.yBodyRotO,
+                livingEntity.yBodyRot,
                 livingEntity.onGround(),
                 livingEntity.getPose() == Pose.FALL_FLYING || livingEntity.getPose() == Pose.SWIMMING
         );
