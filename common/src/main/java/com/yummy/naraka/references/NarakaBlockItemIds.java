@@ -20,6 +20,7 @@ public class NarakaBlockItemIds {
 
     public static final BlockItemId PURIFIED_SOUL_LAMP = create("purified_soul_lamp");
     public static final BlockItemId PURIFIED_SOUL_LANTERN = create("purified_soul_lantern");
+    public static final BlockItemId PURIFIED_SOUL_CHAIN = create("purified_soul_chain");
     public static final BlockItemId PURIFIED_SOUL_METAL_BLOCK = create("purified_soul_metal_block");
     public static final BlockItemId SOUL_SMITHING_BLOCK = create("soul_smithing_block");
     public static final BlockItemId IMITATION_GOLD_BLOCK = create("imitation_gold_block");

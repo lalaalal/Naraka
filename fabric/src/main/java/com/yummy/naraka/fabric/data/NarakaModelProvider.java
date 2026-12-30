@@ -95,9 +95,16 @@ public class NarakaModelProvider extends FabricModelProvider {
         generator.createTrivialCube(NarakaBlocks.DEEPSLATE_AMETHYST_ORE.get());
         generator.createTrivialCube(NarakaBlocks.PURIFIED_SOUL_LAMP.get());
         generator.createLantern(NarakaBlocks.PURIFIED_SOUL_LANTERN.get());
+        createChain(generator, NarakaBlocks.PURIFIED_SOUL_CHAIN.get());
 
         generator.createAirLikeBlock(NarakaBlocks.DIAMOND_GOLEM_SPAWNER.get(), Items.STRUCTURE_VOID);
         generator.createAirLikeBlock(NarakaBlocks.NARAKA_PORTAL.get(), Items.STRUCTURE_VOID);
+    }
+
+    private static void createChain(BlockModelGenerators generator, Block block) {
+        MultiVariant model = BlockModelGenerators.plainVariant(TexturedModel.CHAIN.create(block, generator.modelOutput));
+        generator.createAxisAlignedPillarBlockCustomModel(block, model);
+        generator.registerSimpleFlatItemModel(block.asItem());
     }
 
     private static <T> void createBlockEntity(BlockModelGenerators generator, Block particle, Block block, SpecialModelRenderer.Unbaked<T> unbaked) {

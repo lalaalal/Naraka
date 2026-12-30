@@ -106,7 +106,10 @@ public class NarakaCreativeModeTabs {
         output.accept(NarakaBlocks.SOUL_SMITHING_BLOCK.get());
         output.accept(NarakaBlocks.SOUL_STABILIZER.get());
         output.accept(NarakaBlocks.PURIFIED_SOUL_LAMP.get());
+        output.accept(NarakaBlocks.PURIFIED_SOUL_CHAIN.get());
         output.accept(NarakaBlocks.PURIFIED_SOUL_LANTERN.get());
+        output.accept(NarakaItems.SKILL_CONTROLLER.get());
+        output.accept(NarakaItems.ANIMATION_CONTROLLER.get());
     }
 
     private static void createSoulMaterialsTab(CreativeModeTab.ItemDisplayParameters parameters, CreativeModeTab.Output output) {
@@ -155,8 +158,6 @@ public class NarakaCreativeModeTabs {
         addBlessedEquipments(SoulType.GOD_BLOOD, output, registries);
 
         output.accept(NarakaItems.STIGMA_ROD.get());
-        output.accept(NarakaItems.SKILL_CONTROLLER.get());
-        output.accept(NarakaItems.ANIMATION_CONTROLLER.get());
         output.accept(NarakaItems.NARAKA_FIREBALL_STAFF.get());
     }
 

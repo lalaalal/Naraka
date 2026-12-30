@@ -52,6 +52,7 @@ public class NarakaBlockLootProvider extends FabricBlockLootSubProvider {
 
         dropWhenSilkTouch(NarakaBlocks.SOUL_STABILIZER.get());
         dropSelf(NarakaBlocks.SOUL_SMITHING_BLOCK.get());
+        dropSelf(NarakaBlocks.PURIFIED_SOUL_CHAIN.get());
     }
 
     protected void dropOre(Block oreBlock, Item item) {

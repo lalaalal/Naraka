@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "naraka:block/purified_soul_chain",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "naraka:block/purified_soul_chain"
+    },
+    "axis=z": {
+      "model": "naraka:block/purified_soul_chain",
+      "x": 90
+    }
+  }
+}

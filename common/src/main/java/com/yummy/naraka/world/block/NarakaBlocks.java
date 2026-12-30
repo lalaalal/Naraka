@@ -101,6 +101,12 @@ public class NarakaBlocks {
                     .mapColor(MapColor.QUARTZ)
     );
 
+    public static final HolderProxy<Block, Block> PURIFIED_SOUL_CHAIN = registerBlockWithItem(
+            NarakaBlockItemIds.PURIFIED_SOUL_CHAIN,
+            ChainBlock::new,
+            from(Blocks.IRON_CHAIN)
+    );
+
     public static final HolderProxy<Block, Block> PURIFIED_SOUL_METAL_BLOCK = registerSimpleBlockWithItem(
             NarakaBlockItemIds.PURIFIED_SOUL_METAL_BLOCK,
             from(Blocks.IRON_BLOCK)

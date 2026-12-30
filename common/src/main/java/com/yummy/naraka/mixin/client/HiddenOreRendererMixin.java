@@ -25,7 +25,7 @@ public abstract class HiddenOreRendererMixin {
                         .subtract(levelRenderState.cameraRenderState.pos);
 
                 poseStack.pushPose();
-                poseStack.scale(0.98f, 0.98f, 0.98f);
+                poseStack.scale(1.01f, 1.01f, 1.01f);
                 poseStack.translate(position);
                 renderState.blockModel.submit(poseStack, submitNodeCollector, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, renderState.color);
                 poseStack.popPose();
