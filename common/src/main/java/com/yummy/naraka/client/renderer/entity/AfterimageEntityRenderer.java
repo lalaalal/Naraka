@@ -62,7 +62,7 @@ public abstract class AfterimageEntityRenderer<T extends LivingEntity & Afterima
         this.setupRotations(renderState, poseStack, afterimageRenderState.bodyRot, renderState.scale);
         poseStack.scale(-1, -1, 1);
 
-        RenderType renderType = RenderTypes.entityTranslucent(getAfterimageTexture(renderState), true);
+        RenderType renderType = RenderTypes.entityTranslucentCull(getAfterimageTexture(renderState));
         Color color = afterimageRenderState.color;
         int light = (int) (color.alpha01() * 5);
         int packedLight = LightCoordsUtil.pack(light, light);

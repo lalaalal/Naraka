@@ -90,13 +90,18 @@ public class ShinyEffectRenderer extends EntityRenderer<ShinyEffect, ShinyEffect
         return (pose, vertexConsumer) -> NarakaRenderUtils.renderRhombus(pose, vertexConsumer, width, height, LightCoordsUtil.FULL_BRIGHT, alpha, color);
     }
 
+    private RenderType getRenderType(ShinyEffectRenderState renderState) {
+        if (renderState.ryoikiMask)
+            return NarakaRenderTypes.ryoikiMask();
+        return NarakaRenderTypes.emissive();
+    }
+
     @Override
     public void submit(ShinyEffectRenderState renderState, PoseStack poseStack, SubmitNodeCollector nodeCollector, CameraRenderState cameraRenderState) {
         poseStack.pushPose();
         poseStack.rotate(Axis.ZP.rotationDegrees(renderState.rotation));
-        submitShiny(renderState.ageInTicks, renderState.lifetime, renderState.scale, renderState.isVertical, renderState.color, poseStack, nodeCollector, cameraRenderState, NarakaRenderTypes.emissive());
-        if (renderState.ryoikiMask)
-            submitShiny(renderState.ageInTicks, renderState.lifetime, renderState.scale, renderState.isVertical, renderState.color, poseStack, nodeCollector, cameraRenderState, NarakaRenderTypes.ryoikiMask());
+        RenderType renderType = getRenderType(renderState);
+        submitShiny(renderState.ageInTicks, renderState.lifetime, renderState.scale, renderState.isVertical, renderState.color, poseStack, nodeCollector, cameraRenderState, renderType);
         poseStack.popPose();
         super.submit(renderState, poseStack, nodeCollector, cameraRenderState);
     }
