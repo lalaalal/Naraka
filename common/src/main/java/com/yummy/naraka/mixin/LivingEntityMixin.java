@@ -72,6 +72,8 @@ public abstract class LivingEntityMixin extends Entity {
             return NarakaConfig.COMMON.narakaDimensionInLiquidSpeedMultiplier.getValue() * getSpeed();
         if (NarakaEntityUtils.canSwimFaster(naraka$living())) {
             float speedModifier = NarakaConfig.COMMON.fasterLiquidSwimmingSpeed.getValue();
+            if (NarakaEntityUtils.canBoostGlide(naraka$living()))
+                speedModifier *= 3;
             return scale * speedModifier;
         }
         return scale;

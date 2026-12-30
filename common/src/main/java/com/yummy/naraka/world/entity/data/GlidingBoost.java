@@ -5,6 +5,9 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.yummy.naraka.client.renderer.uniform.UniformLayoutRegistry;
 import com.yummy.naraka.core.posteffects.RadialBlurConfig;
 import com.yummy.naraka.util.NarakaEntityUtils;
+import io.netty.buffer.ByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.entity.LivingEntity;
 
 public record GlidingBoost(float value, float delta, boolean wasSprinting) {
@@ -14,6 +17,15 @@ public record GlidingBoost(float value, float delta, boolean wasSprinting) {
                     Codec.FLOAT.fieldOf("delta").forGetter(GlidingBoost::delta),
                     Codec.BOOL.fieldOf("was_sprinting").forGetter(GlidingBoost::wasSprinting)
             ).apply(instance, GlidingBoost::new)
+    );
+    public static final StreamCodec<ByteBuf, GlidingBoost> STREAM_CODEC = StreamCodec.composite(
+            ByteBufCodecs.FLOAT,
+            GlidingBoost::value,
+            ByteBufCodecs.FLOAT,
+            GlidingBoost::delta,
+            ByteBufCodecs.BOOL,
+            GlidingBoost::wasSprinting,
+            GlidingBoost::new
     );
 
     public static final float MIN_BOOST = 0f;
@@ -33,17 +45,15 @@ public record GlidingBoost(float value, float delta, boolean wasSprinting) {
     }
 
     public GlidingBoost update(LivingEntity livingEntity) {
+        if (!livingEntity.level().isClientSide())
+            return this;
         if (NarakaEntityUtils.canBoostGlide(livingEntity))
             return increase(livingEntity);
         return decrease(livingEntity);
     }
 
-    public GlidingBoost increase(LivingEntity livingEntity) {
-        return increase(livingEntity, DEFAULT_INTERVAL);
-    }
-
-    public GlidingBoost increase(LivingEntity livingEntity, float interval) {
-        float increased = Math.min(MAX_BOOST, value + interval);
+    private GlidingBoost increase(LivingEntity livingEntity) {
+        float increased = Math.min(MAX_BOOST, value + DEFAULT_INTERVAL);
         if (value == 0) {
             UniformLayoutRegistry.getInstance().prepare(livingEntity.tickCount, RadialBlurConfig.START_FROM_ZERO);
         } else if (this.decreased()) {
@@ -53,12 +63,8 @@ public record GlidingBoost(float value, float delta, boolean wasSprinting) {
         return new GlidingBoost(increased, increased - value, isSprinting);
     }
 
-    public GlidingBoost decrease(LivingEntity livingEntity) {
-        return decrease(livingEntity, DEFAULT_INTERVAL);
-    }
-
-    public GlidingBoost decrease(LivingEntity livingEntity, float interval) {
-        float decreased = Math.max(MIN_BOOST, value - interval);
+    private GlidingBoost decrease(LivingEntity livingEntity) {
+        float decreased = Math.max(MIN_BOOST, value - DEFAULT_INTERVAL);
         if (this.increased() || this.value == MAX_BOOST)
             UniformLayoutRegistry.getInstance().prepare(livingEntity.tickCount, RadialBlurConfig.stop(decreased * RadialBlurConfig.DEFAULT_DURATION));
         return new GlidingBoost(decreased, decreased - value, false);

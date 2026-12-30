@@ -25,6 +25,7 @@ public final class EntityDataType<T, E extends Entity> {
     private final MapCodec<EntityData<T, E>> mapCodec;
     private final StreamCodec<? super RegistryFriendlyByteBuf, EntityData<T, E>> streamCodec;
     private final boolean synchronize;
+    private final boolean allowServerboundSynchronize;
     private final boolean required;
     private final boolean noSave;
     private final ClientTicker<T, E> clientTicker;
@@ -48,6 +49,7 @@ public final class EntityDataType<T, E extends Entity> {
             Codec<T> codec,
             StreamCodec<? super RegistryFriendlyByteBuf, T> streamCodec,
             boolean synchronize,
+            boolean allowServerboundSynchronize,
             boolean required,
             boolean noSave,
             Class<E> entityType,
@@ -65,6 +67,7 @@ public final class EntityDataType<T, E extends Entity> {
         this.streamCodec = streamCodec
                 .map(value -> new EntityData<>(this, value), EntityData::value);
         this.synchronize = synchronize;
+        this.allowServerboundSynchronize = allowServerboundSynchronize;
         this.required = required;
         this.noSave = noSave;
         this.clientTicker = clientTicker;
@@ -97,6 +100,10 @@ public final class EntityDataType<T, E extends Entity> {
 
     public boolean shouldSynchronize() {
         return synchronize;
+    }
+
+    public boolean allowServerboundSynchronize() {
+        return synchronize && allowServerboundSynchronize;
     }
 
     public boolean required() {
@@ -156,6 +163,7 @@ public final class EntityDataType<T, E extends Entity> {
         private Function<EntityDataType<T, E>, EntityData<T, E>> defaultInstance;
         private ClientTicker<T, E> clientTicker;
         private ServerTicker<T, E> serverTicker;
+        private boolean allowServerboundSynchronize;
         private boolean required;
         private boolean noSave;
 
@@ -199,6 +207,11 @@ public final class EntityDataType<T, E extends Entity> {
             return this;
         }
 
+        public Builder<T, E> allowServerboundSynchronize() {
+            this.allowServerboundSynchronize = true;
+            return this;
+        }
+
         public Builder<T, E> required() {
             this.required = true;
             return this;
@@ -215,7 +228,8 @@ public final class EntityDataType<T, E extends Entity> {
             boolean synchronize = (streamCodec != null);
             if (!synchronize)
                 streamCodec = ByteBufCodecs.fromCodecWithRegistries(codec);
-            return new EntityDataType<>(id, codec, streamCodec, synchronize, required, noSave, entityType, defaultInstance, clientTicker, serverTicker);
+            allowServerboundSynchronize &= synchronize;
+            return new EntityDataType<>(id, codec, streamCodec, synchronize, allowServerboundSynchronize, required, noSave, entityType, defaultInstance, clientTicker, serverTicker);
         }
     }
 }

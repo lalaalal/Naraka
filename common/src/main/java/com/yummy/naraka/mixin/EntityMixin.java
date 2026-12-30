@@ -84,13 +84,19 @@ public abstract class EntityMixin implements EntityDataExtension {
         E entity = entityDataType.getCastedTarget(naraka$self())
                 .orElseThrow(() -> new IllegalArgumentException(naraka$self() + " is not a valid entity for " + entityDataType));
         T originalValue = naraka$getRawEntityData(entityDataType);
-        naraka$entityData.put(entityDataType, entityData);
+        if (!naraka$hasEntityData(entityDataType) || !originalValue.equals(entityData.value())) {
+            naraka$entityData.put(entityDataType, entityData);
 
-        EntityEvents.ENTITY_DATA_CHANGE.invoker(entityDataType)
-                .onChange(entity, originalValue, entityData.value());
+            EntityEvents.ENTITY_DATA_CHANGE.invoker(entityDataType)
+                    .onChange(entity, originalValue, entityData.value());
 
-        if (sync && level() instanceof ServerLevel serverLevel)
-            naraka$syncEntityData(serverLevel, List.of(entityData));
+            if (sync && level() instanceof ServerLevel serverLevel) {
+                naraka$syncEntityData(serverLevel, List.of(entityData));
+            }
+            if (sync && entityDataType.allowServerboundSynchronize()) {
+                naraka$syncServerboundEntityData(List.of(entityData));
+            }
+        }
     }
 
     @Override
@@ -122,6 +128,17 @@ public abstract class EntityMixin implements EntityDataExtension {
             return;
         SyncEntityDataPacket packet = SyncEntityDataPacket.sync(naraka$self(), SyncEntityDataPacket.Action.LOAD, synchronizeData);
         NetworkManager.clientbound().send(level.players(), packet);
+    }
+
+    @Unique
+    private void naraka$syncServerboundEntityData(List<EntityData<?, ?>> dataList) {
+        List<EntityData<?, ?>> synchronizeData = dataList.stream()
+                .filter(entityData -> entityData.type().allowServerboundSynchronize())
+                .toList();
+        if (synchronizeData.isEmpty())
+            return;
+        SyncEntityDataPacket packet = SyncEntityDataPacket.sync(naraka$self(), SyncEntityDataPacket.Action.LOAD, synchronizeData);
+        NetworkManager.serverbound().send(packet);
     }
 
     @Unique

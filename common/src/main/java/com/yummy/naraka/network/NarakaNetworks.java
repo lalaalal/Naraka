@@ -19,6 +19,7 @@ public class NarakaNetworks {
         NetworkManager.clientbound().define(SoundControlPacket.TYPE, SoundControlPacket.CODEC);
         NetworkManager.clientbound().define(PostEffectConfigPacket.TYPE, PostEffectConfigPacket.CODEC);
 
+        NetworkManager.serverbound().define(SyncEntityDataPacket.TYPE, SyncEntityDataPacket.CODEC);
         NetworkManager.serverbound().define(SkillRequestPacket.TYPE, SkillRequestPacket.CODEC);
 
         initializeServer();
@@ -38,6 +39,7 @@ public class NarakaNetworks {
     }
 
     public static void initializeServer() {
+        NetworkManager.serverbound().register(SyncEntityDataPacket.TYPE, SyncEntityDataPacket.CODEC, SyncEntityDataPacket::handle);
         NetworkManager.serverbound().register(SkillRequestPacket.TYPE, SkillRequestPacket.CODEC, SkillRequestPacket::handle);
     }
 }

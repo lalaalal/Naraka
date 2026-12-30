@@ -18,6 +18,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Pose;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
 import java.util.List;
@@ -84,9 +85,11 @@ public class NarakaEntityDataTypes {
     );
     public static final HolderProxy<EntityDataType<?, ?>, EntityDataType<GlidingBoost, LivingEntity>> GLIDING_BOOST = register(
             "gliding_boost", EntityDataType.living(GlidingBoost.CODEC)
-                    .clientTicker(NarakaEntityDataTypes::updateGlidingBoostTick)
+                    .networkSynchronized(GlidingBoost.STREAM_CODEC)
+                    .allowServerboundSynchronize()
+                    .serverTicker(NarakaEntityDataTypes::serverTickGlidingBoost)
+                    .clientTicker(NarakaEntityDataTypes::clientTickGlidingBoost)
                     .defaultValue(GlidingBoost.ZERO)
-                    .required()
                     .noSave()
     );
 
@@ -103,7 +106,7 @@ public class NarakaEntityDataTypes {
                 livingEntity.getDeltaMovement(),
                 livingEntity.yBodyRot - livingEntity.yBodyRotO,
                 livingEntity.onGround(),
-                livingEntity.getPose() == Pose.FALL_FLYING
+                livingEntity.getPose() == Pose.FALL_FLYING || livingEntity.getPose() == Pose.SWIMMING
         );
     }
 
@@ -114,9 +117,17 @@ public class NarakaEntityDataTypes {
         BeamEffectsHelper.remove(entity, finished);
     }
 
-    private static void updateGlidingBoostTick(Level level, LivingEntity livingEntity, GlidingBoost glidingBoost) {
+    private static void clientTickGlidingBoost(Level level, LivingEntity livingEntity, GlidingBoost glidingBoost) {
         GlidingBoost updated = glidingBoost.update(livingEntity);
         EntityDataHelper.setEntityData(livingEntity, GLIDING_BOOST.get(), updated);
+    }
+
+    private static void serverTickGlidingBoost(Level level, LivingEntity livingEntity, GlidingBoost glidingBoost) {
+        if (glidingBoost.value() > 0 && livingEntity instanceof Player player) {
+            player.causeFoodExhaustion(0.2f);
+            if (player.isSprinting())
+                player.causeFoodExhaustion(0.1f);
+        }
     }
 
     private static void clientTickStun(Level level, LivingEntity livingEntity, int stunTick) {

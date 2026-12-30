@@ -22,7 +22,6 @@ public abstract class ServerPlayerGameModeMixin {
     @Final
     protected ServerPlayer player;
 
-    @SuppressWarnings("ConstantValue")
     @Inject(method = "setGameModeForPlayer", at = @At("RETURN"))
     public void updateReinforcementEffects(CallbackInfo ci) {
         if (player.connection != null)
