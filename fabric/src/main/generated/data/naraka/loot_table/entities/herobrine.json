@@ -30,14 +30,27 @@
             "type": "minecraft:killed_by_player"
           },
           {
+            "type": "minecraft:entity_properties",
+            "entity": "attacking_player",
+            "predicate": {
+              "minecraft:equipment": {
+                "mainhand": {
+                  "components": {
+                    "naraka:blessed": true
+                  }
+                }
+              }
+            }
+          },
+          {
             "type": "minecraft:random_chance_with_enchanted_bonus",
             "enchanted_chance": {
               "type": "minecraft:linear",
-              "base": 0.125,
+              "base": 0.22500001,
               "per_level_above_first": 0.075
             },
             "enchantment": "minecraft:looting",
-            "unenchanted_chance": 0.05
+            "unenchanted_chance": 0.15
           }
         ]
       },

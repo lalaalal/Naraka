@@ -59,6 +59,7 @@ public class NarakaItems {
             properties -> properties.fireResistant()
                     .tool(NarakaToolMaterials.LONGINUS, NarakaBlockTags.MINABLE_WITH_NARAKA_PICKAXE, calculateAttackDamageModifier(), -2.8f, 5)
                     .component(DataComponents.UNBREAKABLE, Unit.INSTANCE)
+                    .component(NarakaDataComponentTypes.BLESSED.get(), true)
                     .component(NarakaDataComponentTypes.DYNAMIC_ITEM_LORE.get(), NarakaItemTooltip.NARAKA_PICKAXE.tooltip())
                     .rarity(Rarity.EPIC)
     );
@@ -156,6 +157,7 @@ public class NarakaItems {
                     properties.fireResistant()
                             .rarity(Rarity.RARE)
                             .delayedHolderComponent(DataComponents.DAMAGE_TYPE, NarakaDamageTypes.SPEAR)
+                            .component(NarakaDataComponentTypes.BLESSED.get(), true)
                             .component(DataComponents.TOOL, TridentItem.createToolProperties())
                             .component(NarakaDataComponentTypes.DYNAMIC_ITEM_LORE.get(), NarakaItemTooltip.MIGHTY_HOLY_SPEAR.tooltip()),
                     NarakaEntityTypes.THROWN_MIGHTY_HOLY_SPEAR
@@ -167,6 +169,7 @@ public class NarakaItems {
                     .fireResistant()
                     .rarity(Rarity.EPIC)
                     .component(DataComponents.UNBREAKABLE, Unit.INSTANCE)
+                    .component(NarakaDataComponentTypes.BLESSED.get(), true)
                     .component(NarakaDataComponentTypes.DYNAMIC_ITEM_LORE.get(), NarakaItemTooltip.SPEAR_OF_LONGINUS.tooltip())
                     .delayedHolderComponent(DataComponents.DAMAGE_TYPE, NarakaDamageTypes.SPEAR_OF_LONGINUS)
                     .component(DataComponents.TOOL, TridentItem.createToolProperties())
