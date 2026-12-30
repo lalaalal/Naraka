@@ -77,7 +77,6 @@ public class PickaxeSlashSkill<T extends AbstractHerobrine> extends TargetSkill<
             runAt(5, () -> teleportToTarget(target, 12));
             runAfter(10, this::stopMoving);
         }
-        runBetween(0, 10, () -> rotateTowardTarget(target));
         run(pickaxeSlashSpawnTimes.contains(tickCount), () -> createPickaxeSlash(level, target));
     }
 
@@ -105,7 +104,6 @@ public class PickaxeSlashSkill<T extends AbstractHerobrine> extends TargetSkill<
     }
 
     private void createPickaxeSlash(ServerLevel level, LivingEntity target) {
-        rotateTowardTarget(target);
         level.playSound(null, mob, SoundEvents.LUNGE_1.value(), SoundSource.HOSTILE, 1.8f, 1.1f);
         level.playSound(null, mob, SoundEvents.LUNGE_1.value(), SoundSource.HOSTILE, 1.7f, 0.95f);
         level.playSound(null, mob, SoundEvents.WITCH_THROW, SoundSource.HOSTILE, 2, 2);

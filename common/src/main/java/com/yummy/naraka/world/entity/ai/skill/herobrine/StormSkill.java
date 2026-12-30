@@ -75,9 +75,7 @@ public class StormSkill extends ComboSkill<Herobrine> {
 
     @Override
     protected void tickWithTarget(ServerLevel level, LivingEntity target) {
-        runBefore(30, () -> lookTarget(target));
-        runBefore(30, () -> rotateTowardTarget(target));
-        runAfter(60, () -> lookTarget(target));
+        lookTarget(target);
     }
 
     @Override

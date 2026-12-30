@@ -51,8 +51,8 @@ public class StrikeDownSkill extends ComboSkill<Herobrine> {
 
     @Override
     protected void tickWithTarget(ServerLevel level, LivingEntity target) {
-        runBefore(15, () -> rotateTowardTarget(target));
-        runBefore(15, () -> lookTarget(target));
+        lookTarget(target);
+        runBetween(10, 20, () -> rotateTowardTarget(target));
         runBetween(19, 27, () -> moveToTarget(target, true, this::modifyMovement));
         runBetween(19, 25, () -> NarakaSkillUtils.sendTraceParticles(level, mob, NarakaFlameParticleOption.DIAMOND));
         runAt(21, () -> hurtEntities(level, AbstractHerobrine::isNotHerobrine, 5));
@@ -60,7 +60,6 @@ public class StrikeDownSkill extends ComboSkill<Herobrine> {
         runAt(20, () -> shadowSpawner.spawn(level, shadowPosition, mob.getYRot()).useSkill(SimpleComboAttackSkill.FINAL_COMBO_ATTACK_3));
 
         runAt(38, () -> mob.setDeltaMovement(0, 0.4, 0));
-        runAfter(40, () -> lookTarget(target));
         runBetween(40, 48, () -> reduceSpeed(0.5));
         runAt(50, this::stopMoving);
         onGround(level);

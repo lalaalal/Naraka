@@ -47,7 +47,9 @@ public abstract class TargetSkill<T extends SkillUsingMob> extends Skill<T> {
     }
 
     protected final void rotateTowardTarget(LivingEntity target) {
-        mob.lookAt(target, 180, 0);
+        mob.lookAt(target, 180, 60);
+        mob.setYBodyRot(mob.getYRot());
+        mob.setYHeadRot(mob.getYRot());
     }
 
     protected final void moveToTarget(LivingEntity target, boolean stopOnGround, double speed) {

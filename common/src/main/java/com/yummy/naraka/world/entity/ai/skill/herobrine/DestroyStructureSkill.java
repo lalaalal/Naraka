@@ -92,6 +92,14 @@ public class DestroyStructureSkill extends AttackSkill<Herobrine> {
         run(between(FLOOR_DESTROY_START_TICK, FLOOR_DESTROY_END_TICK) && canDestroyStructure(), () -> destroyFloor(level));
     }
 
+    @Override
+    protected void tickWithTarget(ServerLevel level, LivingEntity target) {
+        runAt(120, () -> {
+            rotateTowardTarget(target);
+        });
+        runAfter(220, () -> lookTarget(target));
+    }
+
     private boolean checkTarget(LivingEntity target) {
         return targetInLookAngle(target, -Mth.HALF_PI, Mth.HALF_PI) && AbstractHerobrine.isNotHerobrine(target);
     }

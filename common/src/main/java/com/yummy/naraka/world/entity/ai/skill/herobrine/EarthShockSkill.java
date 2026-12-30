@@ -69,12 +69,10 @@ public class EarthShockSkill extends AttackSkill<Herobrine> {
 
     @Override
     protected void tickWithTarget(ServerLevel level, LivingEntity target) {
-        runBefore(40, () -> rotateTowardTarget(target));
         runBefore(40, () -> lookTarget(target));
         runBetween(40, 90, () -> moveToTarget(target, false, applyAcceleration()));
-        runBetween(60, 90, () -> rotateTowardTarget(target));
         runBetween(60, 90, () -> lookTarget(target));
-        runAfter(200, () -> rotateTowardTarget(target));
+        runAt(130, () -> rotateTowardTarget(target));
         runAfter(200, () -> lookTarget(target));
     }
 
