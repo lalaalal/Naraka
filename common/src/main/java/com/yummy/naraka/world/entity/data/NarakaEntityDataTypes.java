@@ -3,6 +3,7 @@ package com.yummy.naraka.world.entity.data;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.yummy.naraka.NarakaMod;
+import com.yummy.naraka.config.NarakaConfig;
 import com.yummy.naraka.core.registries.HolderProxy;
 import com.yummy.naraka.core.registries.NarakaRegistries;
 import com.yummy.naraka.core.registries.RegistryProxy;
@@ -124,9 +125,10 @@ public class NarakaEntityDataTypes {
 
     private static void serverTickGlidingBoost(Level level, LivingEntity livingEntity, GlidingBoost glidingBoost) {
         if (glidingBoost.value() > 0 && livingEntity instanceof Player player) {
-            player.causeFoodExhaustion(0.2f);
+            float exhaustion = NarakaConfig.COMMON.glidingBoostExhaustion.getValue();
             if (player.isSprinting())
-                player.causeFoodExhaustion(0.1f);
+                exhaustion *= 1.5f;
+            player.causeFoodExhaustion(exhaustion);
         }
     }
 

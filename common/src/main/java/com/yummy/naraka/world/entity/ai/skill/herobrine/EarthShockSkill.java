@@ -72,6 +72,7 @@ public class EarthShockSkill extends AttackSkill<Herobrine> {
         runBefore(40, () -> lookTarget(target));
         runBetween(40, 90, () -> moveToTarget(target, false, applyAcceleration()));
         runBetween(60, 90, () -> lookTarget(target));
+        runBetween(60, 90, () -> rotateTowardTarget(target));
         runAt(130, () -> rotateTowardTarget(target));
         runAfter(200, () -> lookTarget(target));
     }

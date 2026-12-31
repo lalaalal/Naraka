@@ -10,6 +10,7 @@ public class NarakaCommonConfig extends StaticConfiguration {
     public final ConfigValue<Integer> destroyingSanctuarySpeed = define("max_destroying_sanctuary_speed", 80)
             .comment("Set this value 0 to disable destroying the Herobrine Sanctuary");
     public final ConfigValue<Float> maxGlidingBoostSpeed = define("max_gliding_boost_speed", 2f);
+    public final ConfigValue<Float> glidingBoostExhaustion = define("gliding_boost_exhaustion", 0.2f);
 
     public final ConfigValue<Boolean> despawnHerobrineWhenTargetIsDead = define("despawn_herobrine_when_target_is_dead", true);
     public final ConfigValue<Integer> narakaFireballDirectionUpdateInterval = define("naraka_fireball_direction_update_interval", 2);

@@ -36,7 +36,6 @@ public class SpinUpSkill extends ComboSkill<Herobrine> {
     protected void tickWithTarget(ServerLevel level, LivingEntity target) {
         if (tickCount > 27) {
             lookTarget(target);
-            rotateTowardTarget(target);
         }
         runAt(20, () -> spinUp(target));
         runBetween(20, 25, () -> NarakaSkillUtils.sendTraceParticles(level, mob, NarakaFlameParticleOption.DIAMOND));

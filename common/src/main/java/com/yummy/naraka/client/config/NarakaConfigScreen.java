@@ -37,8 +37,7 @@ public class NarakaConfigScreen {
                         .build())
                 .addEntry(ConfigHelper.entry(NarakaConfig.COMMON.enableStigma, entryBuilder::startBooleanToggle).build())
                 .addEntry(ConfigHelper.entry(NarakaConfig.COMMON.stigmaStunDuration, entryBuilder::startIntField).build())
-                .addEntry(ConfigHelper.entry(NarakaConfig.COMMON.lockHealthRatio, entryBuilder::startFloatField).build())
-                .addEntry(ConfigHelper.entry(NarakaConfig.COMMON.maxGlidingBoostSpeed, entryBuilder::startFloatField).build());
+                .addEntry(ConfigHelper.entry(NarakaConfig.COMMON.lockHealthRatio, entryBuilder::startFloatField).build());
     }
 
     private static void createClientCategory(ConfigBuilder builder) {
