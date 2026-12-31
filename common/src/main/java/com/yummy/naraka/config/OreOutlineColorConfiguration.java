@@ -23,13 +23,16 @@ public class OreOutlineColorConfiguration extends DynamicConfiguration<Color> {
     public OreOutlineColorConfiguration() {
         super("naraka-ore-outline-color", JsonConfigFile::new);
         addDefaultValue("default_color", DEFAULT_COLOR);
-        addDefaultValue("#minecraft:diamond_ores", Color.of(0xff00ffff));
-        addDefaultValue("#minecraft:redstone_ores", Color.of(0xFFFF0000));
-        addDefaultValue("#minecraft:emerald_ores", Color.of(0xFF00ff00));
+        addDefaultValue("#minecraft:redstone_ores", Color.of(0xffff0000));
+        addDefaultValue("#minecraft:copper_ores", Color.of(0xffff8000));
         addDefaultValue("#minecraft:gold_ores", Color.of(0xffffff00));
-        addDefaultValue("#minecraft:iron_ores", Color.of(0xFFFFFFFF));
-        addDefaultValue("minecraft:ancient_debris", Color.of(0xFF644740));
+        addDefaultValue("#minecraft:emerald_ores", Color.of(0xff00ff00));
+        addDefaultValue("#minecraft:diamond_ores", Color.of(0xff00ffff));
+        addDefaultValue("#minecraft:lapis_ores", Color.of(0xff0000ff));
+        addDefaultValue("#naraka:amethyst_ores", Color.of(0xff8000ff));
         addDefaultValue("#naraka:nectarium_ores", Color.of(0xffff00ff));
+        addDefaultValue("#minecraft:iron_ores", Color.of(0xffffffff));
+        addDefaultValue("minecraft:ancient_debris", Color.of(0xff644740));
     }
 
     @Override
