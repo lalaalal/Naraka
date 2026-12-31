@@ -21,16 +21,16 @@ public class NarakaDynamicPostEffectTypes {
 
     public static final HolderProxy<DynamicPostEffectType<?>, DynamicPostEffectType<RyoikiTenkaiConfig>> RYOIKI_GREEN = register(
             NarakaPostEffects.RYOIKI_GREEN,
-            RyoikiTenkaiConfig.MAP_CODEC,
-            RyoikiTenkaiConfig.STREAM_CODEC,
+            RyoikiTenkaiConfig.GREEN_MAP_CODEC,
+            RyoikiTenkaiConfig.GREEN_STREAM_CODEC,
             RyoikiTenkaiConfig.class,
             () -> RyoikiTenkaiConfig.green(50, 10)
     );
 
     public static final HolderProxy<DynamicPostEffectType<?>, DynamicPostEffectType<RyoikiTenkaiConfig>> RYOIKI_GRAY = register(
             NarakaPostEffects.RYOIKI_GRAY,
-            RyoikiTenkaiConfig.MAP_CODEC,
-            RyoikiTenkaiConfig.STREAM_CODEC,
+            RyoikiTenkaiConfig.GRAY_MAP_CODEC,
+            RyoikiTenkaiConfig.GRAY_STREAM_CODEC,
             RyoikiTenkaiConfig.class,
             () -> RyoikiTenkaiConfig.gray(50, 10)
     );
