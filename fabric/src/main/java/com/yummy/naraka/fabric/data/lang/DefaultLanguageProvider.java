@@ -70,12 +70,19 @@ public class DefaultLanguageProvider extends NarakaLanguageProviders {
 
         add(LanguageKey.CONFIG_CATEGORY_CLIENT, "Naraka Client Config");
         addConfig(NarakaConfig.CLIENT.playHerobrineBossMusic, "Play Herobrine Boss Music", "히로빈 음악 재생");
-        addConfig(NarakaConfig.CLIENT.enableOreSeeThrough, "Enable Ore See Through", "광물 투시 활성화");
+        addConfig(NarakaConfig.CLIENT.useVanillaCape, "Use Vanilla Cape", "바닐라 망토 사용");
+        addConfig(NarakaConfig.CLIENT.enableOreSeeThrough,
+                List.of("Enable Ore See Through", "광물 투시 활성화"),
+                List.of(
+                        List.of("Uses vanilla capes instead of Herobrine's cape.", "히로빈의 망토 대신 바닐라 망토를 사용합니다.")
+                )
+        );
         addConfig(NarakaConfig.CLIENT.oreSeeThroughRange, "Ore See Through Range", "광물 투시 거리");
         addConfig(NarakaConfig.CLIENT.cameraShakingSpeed, "Camera Shaking Speed", "카메라 흔들림 속도");
         addConfig(NarakaConfig.CLIENT.cameraShakingStrength, "Camera Shaking Strength", "카메라 흔들림 강도");
         addConfig(NarakaConfig.CLIENT.chromaticAberrationMultiplier, "Chromatic Aberration Intensity", "색수차 효과 강도");
         addConfig(NarakaConfig.CLIENT.bloomMultiplier, "Bloom Intensity", "빛번짐 효과 강도");
+        addConfig(NarakaConfig.CLIENT.radialBlurMultiplier, "Radial Blur Intensity", "방사형 흐림 효과 강도");
         add(LanguageKey.CONFIG_ORE_COLOR, "Ore Outline Color", "광물 외곽선 색");
         add(LanguageKey.CONFIG_ORE_COLOR_WRONG, "Wrong Format!", "잘못된 형식입니다!");
 
