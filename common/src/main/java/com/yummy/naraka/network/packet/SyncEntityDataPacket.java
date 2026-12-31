@@ -18,31 +18,46 @@ import net.minecraft.world.entity.Entity;
 import java.util.List;
 import java.util.UUID;
 
-public record SyncEntityDataPacket(UUID uuid, Action action,
+public record SyncEntityDataPacket(Type<SyncEntityDataPacket> type, UUID uuid, Action action,
                                    List<EntityData<?, ?>> entityData) implements CustomPacketPayload {
-    public static final Type<SyncEntityDataPacket> TYPE = new Type<>(NarakaMod.identifier("sync_entity_data"));
+    public static final Type<SyncEntityDataPacket> CLIENTBOUND_TYPE = new Type<>(NarakaMod.identifier("sync_entity_data.clientbound"));
+    public static final Type<SyncEntityDataPacket> SERVERBOUND_TYPE = new Type<>(NarakaMod.identifier("sync_entity_data.serverbound"));
 
-    public static final StreamCodec<RegistryFriendlyByteBuf, SyncEntityDataPacket> CODEC = StreamCodec.composite(
-            UUIDUtil.STREAM_CODEC,
-            SyncEntityDataPacket::uuid,
-            Action.STREAM_CODEC,
-            SyncEntityDataPacket::action,
-            EntityData.STREAM_CODEC.apply(ByteBufCodecs.list()),
-            SyncEntityDataPacket::entityData,
-            SyncEntityDataPacket::new
-    );
+    public static final StreamCodec<RegistryFriendlyByteBuf, SyncEntityDataPacket> CLIENTBOUND_CODEC = createCodec(CLIENTBOUND_TYPE);
+    public static final StreamCodec<RegistryFriendlyByteBuf, SyncEntityDataPacket> SERVERBOUND_CODEC = createCodec(SERVERBOUND_TYPE);
 
-    public static SyncEntityDataPacket sync(Entity entity, Action action, List<EntityData<?, ?>> entityData) {
-        return new SyncEntityDataPacket(entity.getUUID(), action, entityData);
+    private static StreamCodec<RegistryFriendlyByteBuf, SyncEntityDataPacket> createCodec(Type<SyncEntityDataPacket> type) {
+        return StreamCodec.composite(
+                UUIDUtil.STREAM_CODEC,
+                SyncEntityDataPacket::uuid,
+                Action.STREAM_CODEC,
+                SyncEntityDataPacket::action,
+                EntityData.STREAM_CODEC.apply(ByteBufCodecs.list()),
+                SyncEntityDataPacket::entityData,
+                ((uuid, action, entityData) -> new SyncEntityDataPacket(type, uuid, action, entityData))
+        );
     }
 
-    public static SyncEntityDataPacket sync(Entity entity, Action action, EntityData<?, ?> entityData) {
-        return sync(entity, action, List.of(entityData));
+    public static SyncEntityDataPacket clientbound(Entity entity, Action action, List<EntityData<?, ?>> entityData) {
+        return new SyncEntityDataPacket(CLIENTBOUND_TYPE, entity.getUUID(), action, entityData);
+    }
+
+    public static SyncEntityDataPacket clientbound(Entity entity, Action action, EntityData<?, ?> entityData) {
+        return clientbound(entity, action, List.of(entityData));
+    }
+
+
+    public static SyncEntityDataPacket serverbound(Entity entity, Action action, List<EntityData<?, ?>> entityData) {
+        return new SyncEntityDataPacket(SERVERBOUND_TYPE, entity.getUUID(), action, entityData);
+    }
+
+    public static SyncEntityDataPacket serverbound(Entity entity, Action action, EntityData<?, ?> entityData) {
+        return serverbound(entity, action, List.of(entityData));
     }
 
     @Override
-    public Type<? extends CustomPacketPayload> type() {
-        return TYPE;
+    public Type<SyncEntityDataPacket> type() {
+        return type;
     }
 
     public void handle(NetworkManager.Context context) {

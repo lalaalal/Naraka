@@ -1,5 +1,6 @@
 package com.yummy.naraka.core.registries;
 
+import com.yummy.naraka.Platform;
 import com.yummy.naraka.service.NarakaServices;
 import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.core.Registry;
@@ -76,7 +77,9 @@ public interface RegistryProxy<T> {
         Registry<T> registry = (Registry<T>) BuiltInRegistries.REGISTRY.getValue(getRegistryKey().identifier());
         if (registry != null)
             return registry;
-        return (Registry<T>) BuiltInClientRegistries.REGISTRY.getValue(getRegistryKey().identifier());
+        if (Platform.getInstance().getSide() == Platform.Side.CLIENT)
+            return (Registry<T>) BuiltInClientRegistries.REGISTRY.getValue(getRegistryKey().identifier());
+        return null;
     }
 
     default Registry<T> getRegistryOrThrow() {

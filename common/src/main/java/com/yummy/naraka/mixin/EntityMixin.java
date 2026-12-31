@@ -108,7 +108,7 @@ public abstract class EntityMixin implements EntityDataExtension {
     @Override
     public void naraka$removeEntityData(EntityDataType<?, ?> entityDataType) {
         if (entityDataType.shouldSynchronize() && level() instanceof ServerLevel serverLevel) {
-            SyncEntityDataPacket packet = SyncEntityDataPacket.sync(naraka$self(), SyncEntityDataPacket.Action.REMOVE_GIVEN, naraka$getEntityData(entityDataType));
+            SyncEntityDataPacket packet = SyncEntityDataPacket.clientbound(naraka$self(), SyncEntityDataPacket.Action.REMOVE_GIVEN, naraka$getEntityData(entityDataType));
             NetworkManager.clientbound().send(serverLevel.players(), packet);
         }
         naraka$entityData.remove(entityDataType);
@@ -126,7 +126,7 @@ public abstract class EntityMixin implements EntityDataExtension {
                 .toList();
         if (synchronizeData.isEmpty())
             return;
-        SyncEntityDataPacket packet = SyncEntityDataPacket.sync(naraka$self(), SyncEntityDataPacket.Action.LOAD, synchronizeData);
+        SyncEntityDataPacket packet = SyncEntityDataPacket.clientbound(naraka$self(), SyncEntityDataPacket.Action.LOAD, synchronizeData);
         NetworkManager.clientbound().send(level.players(), packet);
     }
 
@@ -137,7 +137,7 @@ public abstract class EntityMixin implements EntityDataExtension {
                 .toList();
         if (synchronizeData.isEmpty())
             return;
-        SyncEntityDataPacket packet = SyncEntityDataPacket.sync(naraka$self(), SyncEntityDataPacket.Action.LOAD, synchronizeData);
+        SyncEntityDataPacket packet = SyncEntityDataPacket.serverbound(naraka$self(), SyncEntityDataPacket.Action.LOAD, synchronizeData);
         NetworkManager.serverbound().send(packet);
     }
 

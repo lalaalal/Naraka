@@ -8,7 +8,7 @@ import com.yummy.naraka.network.packet.*;
 
 public class NarakaNetworks {
     public static void initialize() {
-        NetworkManager.clientbound().define(SyncEntityDataPacket.TYPE, SyncEntityDataPacket.CODEC);
+        NetworkManager.clientbound().define(SyncEntityDataPacket.CLIENTBOUND_TYPE, SyncEntityDataPacket.CLIENTBOUND_CODEC);
         NetworkManager.clientbound().define(SyncAnimationPacket.TYPE, SyncAnimationPacket.CODEC);
         NetworkManager.clientbound().define(SyncAfterimagePacket.TYPE, SyncAfterimagePacket.CODEC);
         NetworkManager.clientbound().define(SyncPlayerMovementPacket.TYPE, SyncPlayerMovementPacket.CODEC);
@@ -19,14 +19,14 @@ public class NarakaNetworks {
         NetworkManager.clientbound().define(SoundControlPacket.TYPE, SoundControlPacket.CODEC);
         NetworkManager.clientbound().define(PostEffectConfigPacket.TYPE, PostEffectConfigPacket.CODEC);
 
-        NetworkManager.serverbound().define(SyncEntityDataPacket.TYPE, SyncEntityDataPacket.CODEC);
+        NetworkManager.serverbound().define(SyncEntityDataPacket.SERVERBOUND_TYPE, SyncEntityDataPacket.SERVERBOUND_CODEC);
         NetworkManager.serverbound().define(SkillRequestPacket.TYPE, SkillRequestPacket.CODEC);
 
         initializeServer();
     }
 
     public static void initializeClient() {
-        NetworkManager.clientbound().register(SyncEntityDataPacket.TYPE, SyncEntityDataPacket.CODEC, SyncEntityDataPacket::handle);
+        NetworkManager.clientbound().register(SyncEntityDataPacket.CLIENTBOUND_TYPE, SyncEntityDataPacket.CLIENTBOUND_CODEC, SyncEntityDataPacket::handle);
         NetworkManager.clientbound().register(SyncAnimationPacket.TYPE, SyncAnimationPacket.CODEC, SyncAnimationPacket::handle);
         NetworkManager.clientbound().register(SyncAfterimagePacket.TYPE, SyncAfterimagePacket.CODEC, SyncAfterimagePacket::handle);
         NetworkManager.clientbound().register(SyncPlayerMovementPacket.TYPE, SyncPlayerMovementPacket.CODEC, SyncPlayerMovementPacket::handle);
@@ -39,7 +39,7 @@ public class NarakaNetworks {
     }
 
     public static void initializeServer() {
-        NetworkManager.serverbound().register(SyncEntityDataPacket.TYPE, SyncEntityDataPacket.CODEC, SyncEntityDataPacket::handle);
+        NetworkManager.serverbound().register(SyncEntityDataPacket.SERVERBOUND_TYPE, SyncEntityDataPacket.SERVERBOUND_CODEC, SyncEntityDataPacket::handle);
         NetworkManager.serverbound().register(SkillRequestPacket.TYPE, SkillRequestPacket.CODEC, SkillRequestPacket::handle);
     }
 }
