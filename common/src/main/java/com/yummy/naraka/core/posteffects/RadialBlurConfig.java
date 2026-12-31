@@ -49,6 +49,7 @@ public record RadialBlurConfig(Optional<Float> startIntensity, Optional<Float> s
     public static final CompositeEasing EASE_OUT = CompositeEasing.single(NarakaEasingFunctions.EASE_OUT, false);
     public static final CompositeEasing LINEAR = CompositeEasing.single(NarakaEasingFunctions.LINEAR, false);
 
+    public static final RadialBlurConfig ZERO = new RadialBlurConfig(Optional.of(0f), Optional.of(0f), 0, 0, 0, LINEAR, 0);
     public static final RadialBlurConfig START_FROM_ZERO = new RadialBlurConfig(Optional.of(0f), Optional.of(0f), 1, 0.15f, 20, EASE_OUT, 12);
     public static final RadialBlurConfig START_NORMAL = start(DEFAULT_DURATION);
     public static final RadialBlurConfig START_SPRINT = new RadialBlurConfig(Optional.empty(), Optional.empty(), 1.25f, 0.3f, 20, EASE_OUT, 12);

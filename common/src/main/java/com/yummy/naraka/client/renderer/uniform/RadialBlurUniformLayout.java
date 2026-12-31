@@ -17,7 +17,7 @@ public class RadialBlurUniformLayout extends UniformLayout<RadialBlurConfig> {
             .putInt()
             .get();
 
-    private RadialBlurConfig config = RadialBlurConfig.START_FROM_ZERO;
+    private RadialBlurConfig config = RadialBlurConfig.ZERO;
 
     private float startIntensity;
     private float startZoom;
@@ -31,8 +31,8 @@ public class RadialBlurUniformLayout extends UniformLayout<RadialBlurConfig> {
     @Override
     protected void prepare(RadialBlurConfig config) {
         this.config = config;
-        this.startIntensity = config.startIntensity().orElse(intensity);
-        this.startZoom = config.startZoom().orElse(zoom - 1);
+        this.startIntensity = Math.max(config.startIntensity().orElse(intensity), 0);
+        this.startZoom = Math.max(config.startZoom().orElse(zoom - 1), 0);
     }
 
     @Override
