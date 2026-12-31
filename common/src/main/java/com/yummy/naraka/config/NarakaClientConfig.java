@@ -11,6 +11,9 @@ public class NarakaClientConfig extends StaticConfiguration {
     public final ConfigValue<Integer> oreSeeThroughRange = define("ore_see_through_range", 20);
     public final ConfigValue<Integer> herobrineSkyCloudSpeed = define("herobrine_sky_cloud_speed", 700);
 
+    public final ConfigValue<Boolean> useVanillaCape = define("use_vanilla_cape", false)
+            .comment("Uses vanilla cape instead of herobrine cape");
+
     public final ConfigValue<Float> cameraShakingSpeed = define("camera_shaking_speed", 4f);
     public final ConfigValue<Float> cameraShakingStrength = define("camera_shaking_strength", 0.025f);
 
