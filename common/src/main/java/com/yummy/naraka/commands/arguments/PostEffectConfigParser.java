@@ -7,8 +7,8 @@ import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
 import com.mojang.brigadier.suggestion.Suggestions;
 import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 import com.mojang.serialization.MapLike;
+import com.yummy.naraka.core.posteffects.DynamicPostEffectConfig;
 import com.yummy.naraka.core.posteffects.DynamicPostEffectType;
-import com.yummy.naraka.core.posteffects.PostEffectConfig;
 import com.yummy.naraka.core.registries.NarakaRegistries;
 import com.yummy.naraka.data.lang.LanguageKey;
 import net.minecraft.commands.ParseContext;
@@ -86,7 +86,7 @@ public class PostEffectConfigParser {
         suggestions = SuggestionContext.Provider.suggestNothing();
     }
 
-    public PostEffectConfig parse(StringReader reader) throws CommandSyntaxException {
+    public DynamicPostEffectConfig parse(StringReader reader) throws CommandSyntaxException {
         DynamicPostEffectType<?> type = readType(reader);
         if (!reader.canRead())
             return type.defaultConfig();

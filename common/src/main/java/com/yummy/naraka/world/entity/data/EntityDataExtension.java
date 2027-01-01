@@ -28,12 +28,20 @@ public interface EntityDataExtension {
 
     void naraka$loadEntityData(List<EntityData<?, ?>> dataList);
 
-    void naraka$removeEntityData(EntityDataType<?, ?> entityDataType);
-
-    default void naraka$removeEntityData(List<EntityData<?, ?>> entityDataList) {
-        for (EntityData<?, ?> entityData : entityDataList)
-            naraka$removeEntityData(entityData.type());
+    default void naraka$removeEntityData(EntityDataType<?, ?> entityDataType) {
+        naraka$removeEntityData(entityDataType, true);
     }
 
-    void naraka$syncEntityData(ServerLevel level);
+    void naraka$removeEntityData(EntityDataType<?, ?> entityDataType, boolean sync);
+
+    default void naraka$removeEntityData(List<EntityData<?, ?>> entityDataList, boolean sync) {
+        for (EntityData<?, ?> entityData : entityDataList)
+            naraka$removeEntityData(entityData.type(), sync);
+    }
+
+    default void naraka$syncEntityData(ServerLevel level) {
+        naraka$syncEntityData(level, naraka$getEntityDataList());
+    }
+
+    void naraka$syncEntityData(ServerLevel level, List<EntityData<?, ?>> entityDataList);
 }

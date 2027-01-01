@@ -10,7 +10,7 @@ import net.minecraft.network.codec.StreamCodec;
 import java.util.function.BiFunction;
 
 public record RyoikiTenkaiConfig(DynamicPostEffectType<?> type, float restoreStartTime,
-                                 float restoreDuration) implements PostEffectConfig {
+                                 float restoreDuration) implements DynamicPostEffectConfig {
     public static final MapCodec<RyoikiTenkaiConfig> GRAY_MAP_CODEC = createMapCodec(RyoikiTenkaiConfig::gray);
     public static final MapCodec<RyoikiTenkaiConfig> GREEN_MAP_CODEC = createMapCodec(RyoikiTenkaiConfig::green);
 
@@ -41,5 +41,10 @@ public record RyoikiTenkaiConfig(DynamicPostEffectType<?> type, float restoreSta
 
     public static RyoikiTenkaiConfig gray(float restoreStartTime, float restoreDuration) {
         return new RyoikiTenkaiConfig(NarakaDynamicPostEffectTypes.RYOIKI_GRAY.get(), restoreStartTime, restoreDuration);
+    }
+
+    @Override
+    public float duration() {
+        return restoreStartTime + restoreDuration;
     }
 }

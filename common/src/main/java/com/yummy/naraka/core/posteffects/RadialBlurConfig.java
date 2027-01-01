@@ -13,7 +13,7 @@ import java.util.Optional;
 
 public record RadialBlurConfig(Optional<Float> startIntensity, Optional<Float> startZoom, float endIntensity,
                                float endZoom, float duration, CompositeEasing easing,
-                               int blurSamples) implements PostEffectConfig {
+                               int blurSamples) implements DynamicPostEffectConfig {
     public static final MapCodec<RadialBlurConfig> MAP_CODEC = RecordCodecBuilder.mapCodec(
             instance -> instance.group(
                     Codec.FLOAT.optionalFieldOf("start_intensity").forGetter(RadialBlurConfig::startIntensity),

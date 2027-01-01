@@ -106,21 +106,24 @@ public abstract class EntityMixin implements EntityDataExtension {
     }
 
     @Override
-    public void naraka$removeEntityData(EntityDataType<?, ?> entityDataType) {
-        if (entityDataType.shouldSynchronize() && level() instanceof ServerLevel serverLevel) {
-            SyncEntityDataPacket packet = SyncEntityDataPacket.clientbound(naraka$self(), SyncEntityDataPacket.Action.REMOVE_GIVEN, naraka$getEntityData(entityDataType));
+    public void naraka$removeEntityData(EntityDataType<?, ?> entityDataType, boolean sync) {
+        if (sync && entityDataType.shouldSynchronize() && level() instanceof ServerLevel serverLevel) {
+            SyncEntityDataPacket packet = SyncEntityDataPacket.clientbound(
+                    naraka$self(), SyncEntityDataPacket.Action.REMOVE_GIVEN, naraka$getEntityData(entityDataType)
+            );
             NetworkManager.clientbound().send(serverLevel.players(), packet);
+        }
+        if (sync && entityDataType.allowServerboundSynchronize() && level().isClientSide()) {
+            SyncEntityDataPacket packet = SyncEntityDataPacket.serverbound(
+                    naraka$self(), SyncEntityDataPacket.Action.REMOVE_GIVEN, naraka$getEntityData(entityDataType)
+            );
+            NetworkManager.serverbound().send(packet);
         }
         naraka$entityData.remove(entityDataType);
     }
 
     @Override
-    public void naraka$syncEntityData(ServerLevel level) {
-        naraka$syncEntityData(level, naraka$getEntityDataList());
-    }
-
-    @Unique
-    private void naraka$syncEntityData(ServerLevel level, List<EntityData<?, ?>> dataList) {
+    public void naraka$syncEntityData(ServerLevel level, List<EntityData<?, ?>> dataList) {
         List<EntityData<?, ?>> synchronizeData = dataList.stream()
                 .filter(entityData -> entityData.type().shouldSynchronize())
                 .toList();

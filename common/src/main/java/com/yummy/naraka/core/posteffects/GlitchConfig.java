@@ -13,11 +13,11 @@ import net.minecraft.util.ExtraCodecs;
 import org.joml.Vector2f;
 import org.joml.Vector2fc;
 
-public record GlitchConfig(int duration, float maxGlitchChance, Vector2fc minGridSize,
-                           Vector2fc maxGridSize, CompositeEasing easing) implements PostEffectConfig {
+public record GlitchConfig(float duration, float maxGlitchChance, Vector2fc minGridSize,
+                           Vector2fc maxGridSize, CompositeEasing easing) implements DynamicPostEffectConfig {
     public static final MapCodec<GlitchConfig> MAP_CODEC = RecordCodecBuilder.mapCodec(
             instance -> instance.group(
-                    Codec.INT.fieldOf("duration").forGetter(GlitchConfig::duration),
+                    Codec.FLOAT.fieldOf("duration").forGetter(GlitchConfig::duration),
                     Codec.FLOAT.fieldOf("max_glitch_chance").forGetter(GlitchConfig::maxGlitchChance),
                     ExtraCodecs.VECTOR2F.fieldOf("min_grid_size").forGetter(GlitchConfig::minGridSize),
                     ExtraCodecs.VECTOR2F.fieldOf("max_grid_size").forGetter(GlitchConfig::maxGridSize),
@@ -26,7 +26,7 @@ public record GlitchConfig(int duration, float maxGlitchChance, Vector2fc minGri
     );
 
     public static final StreamCodec<RegistryFriendlyByteBuf, GlitchConfig> STREAM_CODEC = StreamCodec.composite(
-            ByteBufCodecs.INT,
+            ByteBufCodecs.FLOAT,
             GlitchConfig::duration,
             ByteBufCodecs.FLOAT,
             GlitchConfig::maxGlitchChance,

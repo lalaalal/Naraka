@@ -4,13 +4,13 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.renderpearl.api.buffers.GpuBuffer;
 import com.mojang.renderpearl.api.commands.RenderPass;
 import com.mojang.renderpearl.api.device.GpuDevice;
+import com.yummy.naraka.core.posteffects.DynamicPostEffectConfig;
 import com.yummy.naraka.core.posteffects.DynamicPostEffectType;
-import com.yummy.naraka.core.posteffects.PostEffectConfig;
 import org.lwjgl.system.MemoryStack;
 
 import java.nio.ByteBuffer;
 
-public abstract class UniformLayout<T extends PostEffectConfig> implements AutoCloseable {
+public abstract class UniformLayout<T extends DynamicPostEffectConfig> implements AutoCloseable {
     private final DynamicPostEffectType<T> type;
     private final String uniformName;
     private final GpuBuffer buffer;
@@ -38,7 +38,7 @@ public abstract class UniformLayout<T extends PostEffectConfig> implements AutoC
 
     protected abstract void prepare(T config);
 
-    public final void prepare(long startGameTime, PostEffectConfig config) {
+    public final void prepare(long startGameTime, DynamicPostEffectConfig config) {
         if (config.type() == this.type())
             prepare(type.cast(config));
         this.startGameTime = startGameTime;

@@ -8,15 +8,13 @@ import com.yummy.naraka.client.renderer.RyoikiMaskRenderer;
 import com.yummy.naraka.client.renderer.feature.NarakaPreparedFrameExtension;
 import com.yummy.naraka.client.renderer.uniform.UniformLayoutRegistry;
 import com.yummy.naraka.client.util.IrisCompat;
-import com.yummy.naraka.core.posteffects.NarakaPostEffects;
-import com.yummy.naraka.world.entity.data.GlidingBoost;
+import com.yummy.naraka.world.entity.data.DynamicPostEffectHelper;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.client.renderer.feature.FeatureRenderDispatcher;
 import net.minecraft.client.renderer.state.GameRenderState;
-import net.minecraft.resources.Identifier;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -24,8 +22,6 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-
-import java.util.List;
 
 @Mixin(value = GameRenderer.class, priority = 1500)
 public abstract class GameRendererMixin {
@@ -43,19 +39,16 @@ public abstract class GameRendererMixin {
 
     @Shadow
     @Final
-    private List<Identifier> requestedPostEffects;
-
-    @Shadow
-    @Final
     private Minecraft minecraft;
 
     @Unique
     private final UniformLayoutRegistry naraka$uniformLayoutRegistry = new UniformLayoutRegistry();
 
-    @Inject(method = "update", at = @At("RETURN"))
-    private void updateGlidingBlurEffect(DeltaTracker deltaTracker, CallbackInfo ci) {
-        if (minecraft.player != null && GlidingBoost.get(minecraft.player).shouldUseRadialBlurEffect()) {
-            requestedPostEffects.add(NarakaPostEffects.RADIAL_BLUR);
+    @Inject(method = "extract", at = @At("RETURN"))
+    private void updateGlidingBlurEffect(DeltaTracker deltaTracker, boolean advanceGameTime, CallbackInfo ci) {
+        if (minecraft.player != null) {
+            DynamicPostEffectHelper.getIds(minecraft.player)
+                    .forEach(gameRenderState.requestedPostEffects::add);
         }
     }
 

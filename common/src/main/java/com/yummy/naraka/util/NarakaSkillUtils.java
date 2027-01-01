@@ -1,22 +1,10 @@
 package com.yummy.naraka.util;
 
-import com.yummy.naraka.NarakaMod;
-import com.yummy.naraka.core.posteffects.ChromaticAberrationConfig;
-import com.yummy.naraka.core.posteffects.GlitchConfig;
-import com.yummy.naraka.core.posteffects.NarakaPostEffects;
-import com.yummy.naraka.core.posteffects.RyoikiTenkaiConfig;
-import com.yummy.naraka.network.NetworkManager;
-import com.yummy.naraka.network.packet.PostEffectConfigPacket;
-import com.yummy.naraka.network.packet.SoundControlPacket;
-import com.yummy.naraka.service.NarakaServices;
-import com.yummy.naraka.util.interpolation.NarakaEasingFunctions;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -26,7 +14,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-import java.util.List;
 import java.util.function.BiPredicate;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
@@ -103,76 +90,5 @@ public class NarakaSkillUtils {
             if (target instanceof ServerPlayer player && NarakaEntityUtils.isDamageablePlayer(player))
                 NarakaEntityUtils.sendPlayerMovement(player, movement);
         });
-    }
-
-    public static void addPostEffect(List<ServerPlayer> players, Identifier... postEffectIds) {
-        for (ServerPlayer player : players) {
-            for (Identifier postEffectId : postEffectIds) {
-                player.addPostEffect(postEffectId);
-            }
-        }
-    }
-
-    public static void removePostEffect(List<ServerPlayer> players, Identifier... postEffectIds) {
-        for (ServerPlayer player : players) {
-            for (Identifier postEffectId : postEffectIds) {
-                player.removePostEffect(postEffectId);
-            }
-        }
-    }
-
-    public static void sendRyoikiTenkai(ServerPlayer player, RyoikiTenkaiConfig config) {
-        Identifier postEffectId = config.type().id();
-        player.addPostEffect(postEffectId);
-        NetworkManager.clientbound().send(player, new PostEffectConfigPacket(config));
-        registerPostEffectRemoveJob(player, postEffectId, config.restoreStartTime() + config.restoreDuration());
-
-        player.addPostEffect(NarakaPostEffects.CHROMATIC_ABERRATION);
-        NetworkManager.clientbound().send(player, new PostEffectConfigPacket(ChromaticAberrationConfig.DISTORTION_ONLY));
-        registerPostEffectRemoveJob(player, NarakaPostEffects.CHROMATIC_ABERRATION, 50);
-
-        player.sendPostEffects();
-    }
-
-    public static void sendHurtChromaticAberration(ServerPlayer player) {
-        sendHurtChromaticAberration(player, ChromaticAberrationConfig.DEFAULT);
-    }
-
-    public static void sendHurtChromaticAberration(ServerPlayer player, ChromaticAberrationConfig config) {
-        player.addPostEffect(NarakaPostEffects.CHROMATIC_ABERRATION);
-        NetworkManager.clientbound().send(player, new PostEffectConfigPacket(config));
-        NetworkManager.clientbound().send(player, new SoundControlPacket(SoundSource.MASTER, 0.1f, 10, NarakaEasingFunctions.EASE_OUT));
-        NarakaServices.SERVER_JOB_MANAGER.register(
-                NarakaMod.identifier(player.getPlainTextName() + ".volume.master.increase"),
-                JobManager.createSimple(
-                        10,
-                        _ -> NetworkManager.clientbound()
-                                .send(player, SoundControlPacket.increase(SoundSource.MASTER, 20, NarakaEasingFunctions.LINEAR))
-                )
-        );
-        registerPostEffectRemoveJob(player, NarakaPostEffects.CHROMATIC_ABERRATION, config.duration());
-        player.sendPostEffects();
-    }
-
-    public static void sendGlitch(ServerPlayer player, GlitchConfig config) {
-        player.addPostEffect(NarakaPostEffects.GLITCH);
-        NetworkManager.clientbound().send(player, new PostEffectConfigPacket(config));
-
-        registerPostEffectRemoveJob(player, NarakaPostEffects.GLITCH, config.duration());
-    }
-
-    public static void registerPostEffectRemoveJob(ServerPlayer player, Identifier id, float duration) {
-        NarakaServices.SERVER_JOB_MANAGER.register(
-                NarakaMod.identifier(player.getPlainTextName() + ".post_effect." + id.getPath() + ".remove"),
-                JobManager.createSimple(
-                        Mth.ceil(duration),
-                        _ -> player.removePostEffect(id)
-                )
-        );
-    }
-
-    public static void registerPostEffectRemoveJobs(List<ServerPlayer> players, Identifier id, float duration) {
-        for (ServerPlayer player : players)
-            registerPostEffectRemoveJob(player, id, duration);
     }
 }

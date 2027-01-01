@@ -12,7 +12,7 @@ import java.util.function.Supplier;
 
 public class NarakaDynamicPostEffectTypes {
     public static final HolderProxy<DynamicPostEffectType<?>, DynamicPostEffectType<ChromaticAberrationConfig>> CHROMATIC_ABERRATION = register(
-            NarakaPostEffects.CHROMATIC_ABERRATION,
+            NarakaDynamicPostEffects.CHROMATIC_ABERRATION,
             ChromaticAberrationConfig.MAP_CODEC,
             ChromaticAberrationConfig.STREAM_CODEC,
             ChromaticAberrationConfig.class,
@@ -20,7 +20,7 @@ public class NarakaDynamicPostEffectTypes {
     );
 
     public static final HolderProxy<DynamicPostEffectType<?>, DynamicPostEffectType<RyoikiTenkaiConfig>> RYOIKI_GREEN = register(
-            NarakaPostEffects.RYOIKI_GREEN,
+            NarakaDynamicPostEffects.RYOIKI_GREEN,
             RyoikiTenkaiConfig.GREEN_MAP_CODEC,
             RyoikiTenkaiConfig.GREEN_STREAM_CODEC,
             RyoikiTenkaiConfig.class,
@@ -28,7 +28,7 @@ public class NarakaDynamicPostEffectTypes {
     );
 
     public static final HolderProxy<DynamicPostEffectType<?>, DynamicPostEffectType<RyoikiTenkaiConfig>> RYOIKI_GRAY = register(
-            NarakaPostEffects.RYOIKI_GRAY,
+            NarakaDynamicPostEffects.RYOIKI_GRAY,
             RyoikiTenkaiConfig.GRAY_MAP_CODEC,
             RyoikiTenkaiConfig.GRAY_STREAM_CODEC,
             RyoikiTenkaiConfig.class,
@@ -36,7 +36,7 @@ public class NarakaDynamicPostEffectTypes {
     );
 
     public static final HolderProxy<DynamicPostEffectType<?>, DynamicPostEffectType<GlitchConfig>> GLITCH = register(
-            NarakaPostEffects.GLITCH,
+            NarakaDynamicPostEffects.GLITCH,
             GlitchConfig.MAP_CODEC,
             GlitchConfig.STREAM_CODEC,
             GlitchConfig.class,
@@ -44,14 +44,14 @@ public class NarakaDynamicPostEffectTypes {
     );
 
     public static final HolderProxy<DynamicPostEffectType<?>, DynamicPostEffectType<RadialBlurConfig>> RADIAL_BLUR = register(
-            NarakaPostEffects.RADIAL_BLUR,
+            NarakaDynamicPostEffects.RADIAL_BLUR,
             RadialBlurConfig.MAP_CODEC,
             RadialBlurConfig.STREAM_CODEC,
             RadialBlurConfig.class,
             () -> RadialBlurConfig.START_FROM_ZERO
     );
 
-    private static <T extends PostEffectConfig> HolderProxy<DynamicPostEffectType<?>, DynamicPostEffectType<T>> register(Identifier id, MapCodec<T> codec, StreamCodec<? super RegistryFriendlyByteBuf, T> streamCodec, Class<T> type, Supplier<T> defaultConfig) {
+    private static <T extends DynamicPostEffectConfig> HolderProxy<DynamicPostEffectType<?>, DynamicPostEffectType<T>> register(Identifier id, MapCodec<T> codec, StreamCodec<? super RegistryFriendlyByteBuf, T> streamCodec, Class<T> type, Supplier<T> defaultConfig) {
         return RegistryProxy.register(NarakaRegistries.Keys.DYNAMIC_POST_EFFECT_TYPE, id, () -> new DynamicPostEffectType<>(id, codec, streamCodec, type, defaultConfig));
     }
 

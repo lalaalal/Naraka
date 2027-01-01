@@ -25,6 +25,7 @@ import com.yummy.naraka.world.entity.ai.goal.MoveToTargetGoal;
 import com.yummy.naraka.world.entity.ai.skill.Skill;
 import com.yummy.naraka.world.entity.ai.skill.herobrine.*;
 import com.yummy.naraka.world.entity.animation.HerobrineAnimationIdentifiers;
+import com.yummy.naraka.world.entity.data.DynamicPostEffectHelper;
 import com.yummy.naraka.world.entity.data.LockedHealthHelper;
 import com.yummy.naraka.world.entity.data.Stigma;
 import com.yummy.naraka.world.entity.data.StigmaHelper;
@@ -527,7 +528,7 @@ public class Herobrine extends AbstractHerobrine {
     }
 
     private void sendStopPacket(ServerPlayer serverPlayer) {
-        NarakaSkillUtils.sendGlitch(serverPlayer, GlitchConfig.DEFAULT);
+        DynamicPostEffectHelper.add(serverPlayer, GlitchConfig.DEFAULT);
         level().playSound(null, this, SoundEvents.SCULK_SHRIEKER_SHRIEK, SoundSource.HOSTILE);
 
         CustomPacketPayload packet = new NarakaClientboundEventPacket(
@@ -716,7 +717,7 @@ public class Herobrine extends AbstractHerobrine {
     }
 
     protected void teleportTargetToNarakaDimension(ServerLevel level, Entity target) {
-        if (isDeadOrDying() && isFinalModel()) {
+        if (isDeadOrDying() && isFinalModel() && level.getServer() != null) {
             ServerLevel narakaDimension = level.getServer().getLevel(NarakaDimensions.NARAKA);
             if (narakaDimension != null) {
                 BlockPos blockPos = NarakaPortalBlock.createRandomNarakaSpawnPosition(random);
@@ -752,7 +753,7 @@ public class Herobrine extends AbstractHerobrine {
         setFinalModel(true);
         setDisplayPickaxe(true);
         entityData.set(DISPLAY_SCARF, true);
-        if (level() instanceof ServerLevel level) {
+        if (level() instanceof ServerLevel level && level.getServer() != null) {
             spawnOriginHerobrine(level.getServer());
             bossEvent.getPlayers().forEach(this::sendStopPacket);
             bossEvent.removeAllPlayers();

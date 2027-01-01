@@ -1,11 +1,10 @@
 package com.yummy.naraka.world.entity.ai.skill.herobrine;
 
 import com.yummy.naraka.config.NarakaConfig;
-import com.yummy.naraka.core.posteffects.NarakaPostEffects;
+import com.yummy.naraka.core.posteffects.ChromaticAberrationConfig;
 import com.yummy.naraka.core.posteffects.RyoikiTenkaiConfig;
 import com.yummy.naraka.sounds.NarakaSoundEvents;
 import com.yummy.naraka.util.NarakaEntityUtils;
-import com.yummy.naraka.util.NarakaSkillUtils;
 import com.yummy.naraka.util.NarakaUtils;
 import com.yummy.naraka.world.damagesource.NarakaDamageSources;
 import com.yummy.naraka.world.entity.AbstractHerobrine;
@@ -13,13 +12,11 @@ import com.yummy.naraka.world.entity.AreaEffect;
 import com.yummy.naraka.world.entity.Herobrine;
 import com.yummy.naraka.world.entity.ShinyEffect;
 import com.yummy.naraka.world.entity.ai.skill.AttackSkill;
-import com.yummy.naraka.world.entity.data.EntityDataHelper;
-import com.yummy.naraka.world.entity.data.NarakaEntityDataTypes;
-import com.yummy.naraka.world.entity.data.StigmaHelper;
-import com.yummy.naraka.world.entity.data.StunHelper;
+import com.yummy.naraka.world.entity.data.*;
 import com.yummy.naraka.world.item.SoulType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.ServerTickRateManager;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -74,9 +71,12 @@ public class RyoikiTenkaiSkill extends AttackSkill<Herobrine> {
         shinyEffect.setPos(mob.getEyePosition().add(0, 1.5, 0));
         level.addFreshEntity(shinyEffect);
 
-        tickRateManager = level.getServer().tickRateManager();
-        isFrozenBefore = tickRateManager.isFrozen();
-        tickRateManager.setFrozen(true);
+        MinecraftServer server = level.getServer();
+        if (server != null) {
+            tickRateManager = server.tickRateManager();
+            isFrozenBefore = tickRateManager.isFrozen();
+            tickRateManager.setFrozen(true);
+        }
         EntityDataHelper.setEntityData(mob, NarakaEntityDataTypes.KEEP_UNFROZEN.get(), true);
     }
 
@@ -107,7 +107,8 @@ public class RyoikiTenkaiSkill extends AttackSkill<Herobrine> {
     private void sendEffectToPlayers(ServerLevel level) {
         for (ServerPlayer player : mob.players()) {
             boolean hasStigma = StigmaHelper.hasStigma(player);
-            NarakaSkillUtils.sendRyoikiTenkai(player, createRyoikiConfig(hasStigma));
+            DynamicPostEffectHelper.add(player, createRyoikiConfig(hasStigma));
+            DynamicPostEffectHelper.add(player, ChromaticAberrationConfig.DISTORTION_ONLY);
             float pitch = hasStigma ? 0.001f : 2f;
             level.playSound(null, player, NarakaSoundEvents.RYOIKI_TENKAI.value(), SoundSource.HOSTILE, 2, pitch);
         }
@@ -182,6 +183,5 @@ public class RyoikiTenkaiSkill extends AttackSkill<Herobrine> {
         if (tickRateManager != null)
             tickRateManager.setFrozen(isFrozenBefore);
         EntityDataHelper.removeEntityData(mob, NarakaEntityDataTypes.KEEP_UNFROZEN.get());
-        NarakaSkillUtils.removePostEffect(mob.players(), NarakaPostEffects.RYOIKI_GRAY, NarakaPostEffects.RYOIKI_GREEN);
     }
 }

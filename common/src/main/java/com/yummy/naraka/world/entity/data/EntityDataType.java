@@ -12,6 +12,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Util;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import org.jspecify.annotations.Nullable;
 
@@ -42,6 +43,10 @@ public final class EntityDataType<T, E extends Entity> {
 
     public static <T> Builder<T, LivingEntity> living(Codec<T> codec) {
         return builder(codec, LivingEntity.class);
+    }
+
+    public static <T> Builder<T, Player> player(Codec<T> codec) {
+        return builder(codec, Player.class);
     }
 
     private EntityDataType(
@@ -141,7 +146,7 @@ public final class EntityDataType<T, E extends Entity> {
             };
         }
 
-        void tick(Level level, E livingEntity, T data);
+        void tick(Level level, E entity, T data);
     }
 
     public interface ServerTicker<T, E extends Entity> {
@@ -150,7 +155,7 @@ public final class EntityDataType<T, E extends Entity> {
             };
         }
 
-        void tick(ServerLevel level, E livingEntity, T data);
+        void tick(ServerLevel level, E entity, T data);
     }
 
     public static class Builder<T, E extends Entity> {
@@ -183,8 +188,7 @@ public final class EntityDataType<T, E extends Entity> {
         }
 
         public Builder<T, E> defaultValue(Supplier<T> defaultValue) {
-            this.defaultInstance = type -> new EntityData<>(type, defaultValue.get());
-            return this;
+            return defaultValue(defaultValue.get());
         }
 
         public Builder<T, E> defaultValue(T defaultValue) {

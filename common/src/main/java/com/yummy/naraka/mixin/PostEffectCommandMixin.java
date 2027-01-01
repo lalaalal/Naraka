@@ -1,6 +1,5 @@
 package com.yummy.naraka.mixin;
 
-import com.yummy.naraka.commands.DynamicPostEffectCommand;
 import com.yummy.naraka.core.posteffects.DynamicPostEffectType;
 import com.yummy.naraka.network.NetworkManager;
 import com.yummy.naraka.network.packet.PostEffectConfigPacket;
@@ -21,7 +20,6 @@ public abstract class PostEffectCommandMixin {
     private static void checkDynamicPostEffect(CommandSourceStack source, Collection<ServerPlayer> players, Identifier posteffect, CallbackInfoReturnable<Integer> cir) {
         DynamicPostEffectType.fromId(posteffect).ifPresent(type -> {
             NetworkManager.clientbound().send(players, new PostEffectConfigPacket(type.defaultConfig()));
-            DynamicPostEffectCommand.registerDynamicPostEffectRemoveJob(type.id(), players, 200);
         });
     }
 }

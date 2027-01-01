@@ -8,7 +8,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 
 public record ChromaticAberrationConfig(float duration, float intensity, float distortion,
-                                        float zoom) implements PostEffectConfig {
+                                        float zoom) implements DynamicPostEffectConfig {
     public static final MapCodec<ChromaticAberrationConfig> MAP_CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
                     Codec.FLOAT.fieldOf("duration").forGetter(ChromaticAberrationConfig::duration),
                     Codec.FLOAT.fieldOf("intensity").forGetter(ChromaticAberrationConfig::intensity),

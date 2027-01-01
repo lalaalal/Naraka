@@ -73,7 +73,7 @@ public record SyncEntityDataPacket(Type<SyncEntityDataPacket> type, UUID uuid, A
     private static void removeGivenEntityData(SyncEntityDataPacket packet, NetworkManager.Context context) {
         Entity entity = context.level().getEntity(packet.uuid());
         if (entity instanceof EntityDataExtension entityDataExtension)
-            entityDataExtension.naraka$removeEntityData(packet.entityData());
+            entityDataExtension.naraka$removeEntityData(packet.entityData(), false);
     }
 
     public enum Action implements StringRepresentable {

@@ -11,7 +11,7 @@ import net.minecraft.resources.Identifier;
 import java.util.Optional;
 import java.util.function.Supplier;
 
-public class DynamicPostEffectType<T extends PostEffectConfig> {
+public class DynamicPostEffectType<T extends DynamicPostEffectConfig> {
     public static final Codec<DynamicPostEffectType<?>> CODEC = NarakaRegistries.DYNAMIC_POST_EFFECT_TYPE.byNameCodec();
     public static final StreamCodec<RegistryFriendlyByteBuf, DynamicPostEffectType<?>> STREAM_CODEC = ByteBufCodecs.registry(NarakaRegistries.Keys.DYNAMIC_POST_EFFECT_TYPE);
 
@@ -49,7 +49,7 @@ public class DynamicPostEffectType<T extends PostEffectConfig> {
         return defaultConfig.get();
     }
 
-    public T cast(PostEffectConfig config) {
+    public T cast(DynamicPostEffectConfig config) {
         if (config.type() == this && classType.isInstance(config))
             return classType.cast(config);
         throw new IllegalStateException("Type mismatch");

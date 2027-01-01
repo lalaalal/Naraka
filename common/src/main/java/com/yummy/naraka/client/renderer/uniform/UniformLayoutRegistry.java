@@ -3,8 +3,8 @@ package com.yummy.naraka.client.renderer.uniform;
 import com.mojang.renderpearl.api.commands.RenderPass;
 import com.mojang.renderpearl.api.pipeline.BindGroupLayout;
 import com.mojang.renderpearl.api.pipeline.UniformType;
+import com.yummy.naraka.core.posteffects.DynamicPostEffectConfig;
 import com.yummy.naraka.core.posteffects.DynamicPostEffectType;
-import com.yummy.naraka.core.posteffects.PostEffectConfig;
 import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.Nullable;
 
@@ -48,7 +48,7 @@ public class UniformLayoutRegistry implements AutoCloseable {
         this.uniformLayouts.put(uniformLayout.type(), uniformLayout);
     }
 
-    public void prepare(long gameTime, PostEffectConfig config) {
+    public void prepare(long gameTime, DynamicPostEffectConfig config) {
         if (uniformLayouts.containsKey(config.type())) {
             uniformLayouts.get(config.type()).prepare(gameTime, config);
         }

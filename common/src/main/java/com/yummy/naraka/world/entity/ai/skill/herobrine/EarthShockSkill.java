@@ -1,13 +1,15 @@
 package com.yummy.naraka.world.entity.ai.skill.herobrine;
 
 import com.yummy.naraka.core.particles.NarakaFlameParticleOption;
-import com.yummy.naraka.core.posteffects.NarakaPostEffects;
+import com.yummy.naraka.core.posteffects.ChromaticAberrationConfig;
+import com.yummy.naraka.core.posteffects.NarakaDynamicPostEffects;
 import com.yummy.naraka.util.NarakaEntityUtils;
 import com.yummy.naraka.util.NarakaSkillUtils;
 import com.yummy.naraka.util.NarakaUtils;
 import com.yummy.naraka.world.damagesource.NarakaDamageSources;
 import com.yummy.naraka.world.entity.*;
 import com.yummy.naraka.world.entity.ai.skill.AttackSkill;
+import com.yummy.naraka.world.entity.data.DynamicPostEffectHelper;
 import com.yummy.naraka.world.item.SoulType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
@@ -102,13 +104,12 @@ public class EarthShockSkill extends AttackSkill<Herobrine> {
 
         runAt(125, () -> spawnMassiveLightning(level));
         runAt(125, mob::shakeCamera);
-        runAt(125, () -> NarakaSkillUtils.addPostEffect(mob.players(), NarakaPostEffects.MONOCHROME));
+        runAt(125, () -> DynamicPostEffectHelper.add(mob.players(), NarakaDynamicPostEffects.MONOCHROME, 10));
         runBetween(125, 135, () -> shockwaveBlocks(level, 125, 3, -Mth.PI, Mth.PI, blockFloatingMovement(0.3f, 0.4f)));
         runAt(125, () -> hurtEntities(level, targetBetween(), 10));
 
         runBetween(125, 130, () -> spawnLightningBolts(level, 4, 10));
         runBetween(120, 130, () -> pullBlocks(level));
-        runAt(135, () -> NarakaSkillUtils.removePostEffect(mob.players(), NarakaPostEffects.MONOCHROME));
         runAt(145, () -> NarakaSkillUtils.pullLivingEntities(level, mob, this::entityToPull, 0.25));
 
         runAt(172, mob::shakeCamera);
@@ -233,11 +234,6 @@ public class EarthShockSkill extends AttackSkill<Herobrine> {
         mob.stigmatizeEntity(level, target);
         level.playSound(null, target, SoundEvents.ZOMBIE_ATTACK_IRON_DOOR, SoundSource.HOSTILE, 1, 1);
         if (target instanceof ServerPlayer serverPlayer)
-            NarakaSkillUtils.sendHurtChromaticAberration(serverPlayer);
-    }
-
-    @Override
-    public void interrupt() {
-        NarakaSkillUtils.removePostEffect(mob.players(), NarakaPostEffects.MONOCHROME);
+            DynamicPostEffectHelper.add(serverPlayer, ChromaticAberrationConfig.DEFAULT);
     }
 }

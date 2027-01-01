@@ -1,13 +1,14 @@
 package com.yummy.naraka.world.entity;
 
+import com.yummy.naraka.core.posteffects.ChromaticAberrationConfig;
 import com.yummy.naraka.util.NarakaEntityUtils;
-import com.yummy.naraka.util.NarakaSkillUtils;
 import com.yummy.naraka.world.damagesource.NarakaDamageSources;
 import com.yummy.naraka.world.entity.ai.goal.FollowOwnerGoal;
 import com.yummy.naraka.world.entity.ai.goal.MoveToTargetGoal;
 import com.yummy.naraka.world.entity.ai.skill.Skill;
 import com.yummy.naraka.world.entity.ai.skill.herobrine.*;
 import com.yummy.naraka.world.entity.animation.HerobrineAnimationIdentifiers;
+import com.yummy.naraka.world.entity.data.DynamicPostEffectHelper;
 import com.yummy.naraka.world.entity.data.Stigma;
 import com.yummy.naraka.world.entity.data.StigmaHelper;
 import net.minecraft.network.protocol.Packet;
@@ -63,7 +64,7 @@ public class ShadowHerobrine extends AbstractHerobrine implements TraceableEntit
         ShadowHerobrine shadowHerobrine = new ShadowHerobrine(spawner.level(), spawner, true, true);
         shadowHerobrine.getSkillManager().enableOnly(List.of());
         shadowHerobrine.setTarget(spawner.getTarget());
-        shadowHerobrine.goalSelector.removeAllGoals(goal -> true);
+        shadowHerobrine.goalSelector.removeAllGoals(_ -> true);
         shadowHerobrine.setNoGravity(true);
         shadowHerobrine.setDisplayPickaxe(true);
 
@@ -179,7 +180,7 @@ public class ShadowHerobrine extends AbstractHerobrine implements TraceableEntit
         float baseDamage = target.getMaxHealth() * 0.25f;
         target.hurtServer(level, NarakaDamageSources.stigmaConsume(this), baseDamage * stigma.value());
         if (stigma.value() >= 2 && target instanceof ServerPlayer serverPlayer)
-            NarakaSkillUtils.sendHurtChromaticAberration(serverPlayer);
+            DynamicPostEffectHelper.add(serverPlayer, ChromaticAberrationConfig.DEFAULT);
         if (!instant)
             getShadowController().ifPresent(controller -> controller.summonShadowHerobrine(level));
     }

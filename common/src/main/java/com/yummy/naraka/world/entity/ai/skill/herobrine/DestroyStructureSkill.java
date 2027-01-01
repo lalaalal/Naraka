@@ -2,6 +2,7 @@ package com.yummy.naraka.world.entity.ai.skill.herobrine;
 
 import com.yummy.naraka.config.NarakaConfig;
 import com.yummy.naraka.core.particles.NarakaFlameParticleOption;
+import com.yummy.naraka.core.posteffects.ChromaticAberrationConfig;
 import com.yummy.naraka.core.posteffects.GlitchConfig;
 import com.yummy.naraka.util.NarakaSkillUtils;
 import com.yummy.naraka.util.NarakaUtils;
@@ -12,6 +13,7 @@ import com.yummy.naraka.world.entity.LonginusPillar;
 import com.yummy.naraka.world.entity.ai.skill.AttackSkill;
 import com.yummy.naraka.world.entity.ai.skill.Skill;
 import com.yummy.naraka.world.entity.animation.HerobrineAnimationIdentifiers;
+import com.yummy.naraka.world.entity.data.DynamicPostEffectHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
@@ -68,9 +70,8 @@ public class DestroyStructureSkill extends AttackSkill<Herobrine> {
         runBetween(85, 100, () -> reduceSpeed(0.75));
 
         runAt(95, () -> {
-            for (ServerPlayer player : mob.players()) {
-                NarakaSkillUtils.sendHurtChromaticAberration(player);
-            }
+            for (ServerPlayer player : mob.players())
+                DynamicPostEffectHelper.add(player, ChromaticAberrationConfig.DEFAULT);
             level.addFreshEntity(new FlashExplosion(level, mob.getEyePosition(), FlashExplosion.SHOCKWAVE_SIZE_EASING, FlashExplosion.SHOCKWAVE_ALPHA_EASING));
             level.addFreshEntity(new LonginusPillar(level, mob.position()));
             level.playSound(null, mob, SoundEvents.END_PORTAL_SPAWN, SoundSource.AMBIENT, 5000, 1);
@@ -78,11 +79,7 @@ public class DestroyStructureSkill extends AttackSkill<Herobrine> {
             mob.fixTimeAndWeather(level);
         });
 
-        runAt(110, () -> {
-            for (ServerPlayer player : mob.players()) {
-                NarakaSkillUtils.sendGlitch(player, GlitchConfig.ENTER_PHASE3);
-            }
-        });
+        runAt(110, () -> DynamicPostEffectHelper.add(mob.players(), GlitchConfig.ENTER_PHASE3));
 
         runAt(160, this::startPhase3);
         runAt(240, () -> hurtEntities(level, this::checkTarget, 5));
