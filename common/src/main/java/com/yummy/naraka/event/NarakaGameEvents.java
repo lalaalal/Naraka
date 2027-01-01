@@ -3,6 +3,7 @@ package com.yummy.naraka.event;
 import com.yummy.naraka.NarakaMod;
 import com.yummy.naraka.config.NarakaConfig;
 import com.yummy.naraka.core.component.NarakaDataComponentTypes;
+import com.yummy.naraka.core.posteffects.DynamicPostEffectType;
 import com.yummy.naraka.core.registries.NarakaRegistries;
 import com.yummy.naraka.network.NetworkManager;
 import com.yummy.naraka.network.packet.NarakaClientboundEventPacket;
@@ -59,6 +60,9 @@ public final class NarakaGameEvents {
                 NarakaClientboundEventPacket.Event.STOP_HEROBRINE_SKY
         );
         NetworkManager.clientbound().send(player, payload);
+        NarakaRegistries.DYNAMIC_POST_EFFECT_TYPE.stream()
+                .map(DynamicPostEffectType::id)
+                .forEach(player::removePostEffect);
     }
 
     private static boolean useDeathCount(LivingEntity livingEntity, DamageSource source) {

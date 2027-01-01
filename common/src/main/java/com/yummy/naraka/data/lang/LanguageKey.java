@@ -42,6 +42,12 @@ public final class LanguageKey {
     public static final String LOCK_HEALTH_COMMAND_LOCK_KEY = "commands.lockhealth.lock.success";
     public static final String LOCK_HEALTH_COMMAND_REMOVE_KEY = "commands.lockhealth.remove.success";
 
+    public static final String DYNAMIC_POST_EFFECT_SUCCESS_KEY = "commands.dynamic_posteffect.success";
+    public static final String DYNAMIC_POST_EFFECT_ERROR_UNKNOWN_TYPE = "argument.dynamic_posteffect.type.unknown";
+    public static final String DYNAMIC_POST_EFFECT_ERROR_MALFORMED_CONFIG = "argument.dynamic_posteffect.config.malformed";
+    public static final String DYNAMIC_POST_EFFECT_ERROR_REPEATED_KEYS = "argument.dynamic_posteffect.config.reapeted";
+
+
     public static final String DISABLE_SKILL_USE_KEY = "skill_controller.disable_skill_use";
 
     public static final String CHALLENGERS_BLESSING = Util.makeDescriptionId("effect", NarakaMod.identifier("challengers_blessing"));

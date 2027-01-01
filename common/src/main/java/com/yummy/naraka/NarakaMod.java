@@ -3,6 +3,7 @@ package com.yummy.naraka;
 import com.yummy.naraka.advancements.criterion.NarakaCriteriaTriggers;
 import com.yummy.naraka.client.init.NarakaClientInitializer;
 import com.yummy.naraka.commands.NarakaCommands;
+import com.yummy.naraka.commands.arguments.NarakaSerializableArgumentTypes;
 import com.yummy.naraka.config.NarakaConfig;
 import com.yummy.naraka.core.component.NarakaDataComponentPredicates;
 import com.yummy.naraka.core.component.NarakaDataComponentTypes;
@@ -59,6 +60,7 @@ public final class NarakaMod {
 
         NarakaRegistries.initialize();
 
+        NarakaSerializableArgumentTypes.initialize();
         NarakaEasingFunctions.initialize();
         NarakaDynamicPostEffectTypes.initialize();
 

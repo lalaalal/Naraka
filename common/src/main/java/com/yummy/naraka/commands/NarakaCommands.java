@@ -15,6 +15,7 @@ public class NarakaCommands {
     public static void initialize() {
         CommandRegistry.register(StigmaCommand::register);
         CommandRegistry.register(LockHealthCommand::register);
+        CommandRegistry.register(DynamicPostEffectCommand::register);
     }
 
     public static LivingEntity getLivingEntity(Entity entity) throws CommandSyntaxException {
