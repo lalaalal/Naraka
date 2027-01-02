@@ -12,6 +12,7 @@ import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.util.LightCoordsUtil;
 
@@ -47,7 +48,7 @@ public class ShinyEffectRenderer extends EntityRenderer<ShinyEffect, ShinyEffect
     }
 
     public static void submitShiny(float tick, int lifetime, float scale, boolean isVertical, int color, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState cameraRenderState) {
-        submitShiny(tick, lifetime, scale, isVertical, color, poseStack, submitNodeCollector, cameraRenderState, NarakaRenderTypes.emissive());
+        submitShiny(tick, lifetime, scale, isVertical, color, poseStack, submitNodeCollector, cameraRenderState, RenderTypes.lightning());
     }
 
     public static void submitShiny(float tick, int lifetime, float scale, boolean isVertical, int color, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState cameraRenderState, RenderType renderType) {
@@ -55,7 +56,7 @@ public class ShinyEffectRenderer extends EntityRenderer<ShinyEffect, ShinyEffect
     }
 
     public static void submitShiny(float tick, int lifetime, float scale, float yRot, boolean isVertical, int color, PoseStack poseStack, SubmitNodeCollector submitNodeCollector) {
-        submitShiny(tick, lifetime, scale, yRot, isVertical, color, poseStack, submitNodeCollector, NarakaRenderTypes.emissive());
+        submitShiny(tick, lifetime, scale, yRot, isVertical, color, poseStack, submitNodeCollector, RenderTypes.lightning());
     }
 
     public static void submitShiny(float tick, int lifetime, float scale, float yRot, boolean isVertical, int color, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, RenderType renderType) {
@@ -93,7 +94,7 @@ public class ShinyEffectRenderer extends EntityRenderer<ShinyEffect, ShinyEffect
     private RenderType getRenderType(ShinyEffectRenderState renderState) {
         if (renderState.ryoikiMask)
             return NarakaRenderTypes.ryoikiMask();
-        return NarakaRenderTypes.emissive();
+        return RenderTypes.lightning();
     }
 
     @Override

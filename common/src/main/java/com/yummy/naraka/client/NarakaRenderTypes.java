@@ -3,20 +3,21 @@ package com.yummy.naraka.client;
 import net.minecraft.client.renderer.blockentity.AbstractEndPortalRenderer;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.resources.Identifier;
 
 import java.util.function.Function;
 
 public final class NarakaRenderTypes {
-    private static final Function<Identifier, RenderType> LONGINUS_CUTOUT = RenderTypeGroup.LONGINUS.memoize(texture -> RenderType.create(
-            "longinus_cutout",
-            RenderSetup.nonOitBuilder(NarakaRenderPipelines.LONGINUS_CUTOUT)
-                    .withTexture("Sampler0", AbstractEndPortalRenderer.END_SKY_LOCATION)
-                    .withTexture("Sampler1", NarakaTextures.LONGINUS)
-                    .withTexture("Sampler2", texture)
-                    .createRenderSetup()
-    ));
+    private static final Function<Identifier, RenderType> LONGINUS_CUTOUT = RenderTypeGroup.LONGINUS.memoize(
+            texture -> RenderType.create(
+                    "longinus_cutout",
+                    RenderSetup.nonOitBuilder(NarakaRenderPipelines.LONGINUS_CUTOUT)
+                            .withTexture("Sampler0", AbstractEndPortalRenderer.END_SKY_LOCATION)
+                            .withTexture("Sampler1", NarakaTextures.LONGINUS)
+                            .withTexture("Sampler2", texture)
+                            .createRenderSetup()
+            )
+    );
 
     private static final RenderType LONGINUS = RenderTypeGroup.LONGINUS.register(
             RenderType.create(
@@ -58,10 +59,6 @@ public final class NarakaRenderTypes {
 
     public static RenderType bloomMask() {
         return BLOOM_MASK;
-    }
-
-    public static RenderType emissive() {
-        return RenderTypes.lightning();
     }
 
     public static void initialize() {
