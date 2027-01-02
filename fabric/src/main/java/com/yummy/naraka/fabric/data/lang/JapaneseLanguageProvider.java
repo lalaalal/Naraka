@@ -70,6 +70,7 @@ public class JapaneseLanguageProvider extends NarakaLanguageProviders {
 
         add(LanguageKey.CONFIG_CATEGORY_CLIENT, "Naraka Client Config");
         addConfig(NarakaConfig.CLIENT.playHerobrineBossMusic, "へロブラインボスのBGMを再生");
+        addConfig(NarakaConfig.CLIENT.displayGlidingBoostTip, "滑空ブーストのヒントを表示");
         addConfig(NarakaConfig.CLIENT.useVanillaCape, "バニラのマントを使用");
         addConfig(NarakaConfig.CLIENT.enableOreSeeThrough, "鉱石の透過を有効化");
         addConfig(NarakaConfig.CLIENT.oreSeeThroughRange, "鉱石の透過の範囲");
@@ -78,6 +79,8 @@ public class JapaneseLanguageProvider extends NarakaLanguageProviders {
         addConfig(NarakaConfig.CLIENT.chromaticAberrationMultiplier, "色収差の強度");
         addConfig(NarakaConfig.CLIENT.bloomMultiplier, "ブルームの強度");
         addConfig(NarakaConfig.CLIENT.radialBlurMultiplier, "放射状ブラーの強度");
+        addConfig(NarakaConfig.CLIENT.glitchMultiplier, "グリッチの強度");
+        add(LanguageKey.CONFIG_POSTEFFECT, "ポストエフェクト設定");
         add(LanguageKey.CONFIG_ORE_COLOR, "鉱石の輪郭の色");
         add(LanguageKey.CONFIG_ORE_COLOR_WRONG, "不正な形式です！");
 
@@ -95,6 +98,9 @@ public class JapaneseLanguageProvider extends NarakaLanguageProviders {
         add(NarakaJadeProviderComponents.ENTITY_DATA.translationKey, "スティグマ");
 
         add(LanguageKey.DISABLE_SKILL_USE_KEY, "スキル使用を無効化");
+
+        add(LanguageKey.GLIDING_BOOST_TIP, "%sキーでブースト");
+        add(LanguageKey.GLIDING_BOOST_ACCELERATION_TIP, "%sキーで加速");
 
         add(SoulType.REDSTONE.translationKey(), "レッドストーン");
         add(SoulType.COPPER.translationKey(), "銅");

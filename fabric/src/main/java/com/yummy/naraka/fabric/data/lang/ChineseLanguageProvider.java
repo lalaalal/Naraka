@@ -70,6 +70,7 @@ public class ChineseLanguageProvider extends NarakaLanguageProviders {
 
         add(LanguageKey.CONFIG_CATEGORY_CLIENT, "Naraka Client Config");
         addConfig(NarakaConfig.CLIENT.playHerobrineBossMusic, "播放 Herobrine Boss 音乐");
+        addConfig(NarakaConfig.CLIENT.displayGlidingBoostTip, "显示滑翔助推提示");
         addConfig(NarakaConfig.CLIENT.useVanillaCape, "使用原版披风");
         addConfig(NarakaConfig.CLIENT.enableOreSeeThrough, "启用矿物透视");
         addConfig(NarakaConfig.CLIENT.oreSeeThroughRange, "矿物透视范围");
@@ -78,6 +79,8 @@ public class ChineseLanguageProvider extends NarakaLanguageProviders {
         addConfig(NarakaConfig.CLIENT.chromaticAberrationMultiplier, "色差效果强度");
         addConfig(NarakaConfig.CLIENT.bloomMultiplier, "泛光效果强度");
         addConfig(NarakaConfig.CLIENT.radialBlurMultiplier, "径向模糊效果强度");
+        addConfig(NarakaConfig.CLIENT.glitchMultiplier, "故障效果强度");
+        add(LanguageKey.CONFIG_POSTEFFECT, "后处理效果设置");
         add(LanguageKey.CONFIG_ORE_COLOR, "矿物轮廓颜色");
         add(LanguageKey.CONFIG_ORE_COLOR_WRONG, "格式错误！");
 
@@ -95,6 +98,9 @@ public class ChineseLanguageProvider extends NarakaLanguageProviders {
         add(NarakaJadeProviderComponents.ENTITY_DATA.translationKey, "耻辱印记");
 
         add(LanguageKey.DISABLE_SKILL_USE_KEY, "禁用技能使用");
+
+        add(LanguageKey.GLIDING_BOOST_TIP, "按 %s 键使用助推");
+        add(LanguageKey.GLIDING_BOOST_ACCELERATION_TIP, "按 %s 键加速");
 
         add(SoulType.REDSTONE.translationKey(), "红石");
         add(SoulType.COPPER.translationKey(), "铜");

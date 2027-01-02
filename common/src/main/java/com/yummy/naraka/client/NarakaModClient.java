@@ -7,6 +7,7 @@ import com.yummy.naraka.client.core.ClientRegistryProxy;
 import com.yummy.naraka.client.event.NarakaClientEvents;
 import com.yummy.naraka.client.gui.components.HealthSlotOverlayExtension;
 import com.yummy.naraka.client.gui.hud.DeathCountHud;
+import com.yummy.naraka.client.gui.hud.GlidingBoostTipHud;
 import com.yummy.naraka.client.gui.hud.LockedHealthHud;
 import com.yummy.naraka.client.gui.hud.StigmaHud;
 import com.yummy.naraka.client.init.*;
@@ -80,6 +81,7 @@ public final class NarakaModClient {
         HudRendererRegistry.registerPostLayer(NarakaMod.identifier("hud", "death_count"), DeathCountHud::new);
         HudRendererRegistry.registerPostLayer(NarakaMod.identifier("hud", "stigma"), StigmaHud::new);
         HudRendererRegistry.registerPostLayer(NarakaMod.identifier("hud", "locked_health"), LockedHealthHud::new);
+        HudRendererRegistry.registerPostLayer(NarakaMod.identifier("hud", "gliding_boost_tip"), GlidingBoostTipHud::new);
     }
 
     private static void registerKeyMappings() {

@@ -52,6 +52,7 @@ public class NarakaConfigScreen {
         postEffectConfigurations.add(ConfigHelper.entry(NarakaConfig.CLIENT.glitchMultiplier, entryBuilder::startFloatField).build());
 
         client.addEntry(ConfigHelper.entry(NarakaConfig.CLIENT.playHerobrineBossMusic, entryBuilder::startBooleanToggle).build())
+                .addEntry(ConfigHelper.entry(NarakaConfig.CLIENT.displayGlidingBoostTip, entryBuilder::startBooleanToggle).build())
                 .addEntry(ConfigHelper.entry(NarakaConfig.CLIENT.useVanillaCape, entryBuilder::startBooleanToggle).build())
                 .addEntry(ConfigHelper.entry(NarakaConfig.CLIENT.enableOreSeeThrough, entryBuilder::startBooleanToggle).build())
                 .addEntry(ConfigHelper.entry(NarakaConfig.CLIENT.oreSeeThroughRange, entryBuilder::startIntField).build())

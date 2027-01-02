@@ -68,6 +68,9 @@ public final class LanguageKey {
 
     public static final String HIDDEN_TOOLTIP = "item.tooltip.hidden";
 
+    public static final String GLIDING_BOOST_TIP = "hud.gliding_boost";
+    public static final String GLIDING_BOOST_ACCELERATION_TIP = "hud.gliding_boost.acceleration";
+
     public static String reinforcementEffect(Holder<ReinforcementEffect> reinforcementEffect) {
         Optional<ResourceKey<ReinforcementEffect>> key = reinforcementEffect.unwrapKey();
         if (key.isEmpty())

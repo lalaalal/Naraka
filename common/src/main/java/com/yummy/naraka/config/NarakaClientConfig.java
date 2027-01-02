@@ -8,6 +8,7 @@ public class NarakaClientConfig extends StaticConfiguration {
     public final ConfigValue<Float> radialBlurMultiplier = define("radial_blur_intensity", 1f);
     public final ConfigValue<Float> glitchMultiplier = define("glitch_intensity", 1f);
 
+    public final ConfigValue<Boolean> displayGlidingBoostTip = define("display_gliding_boost_tip", true);
     public final ConfigValue<Boolean> enableOreSeeThrough = define("enable_ore_see_through", true);
     public final ConfigValue<Integer> oreSeeThroughRange = define("ore_see_through_range", 20);
     public final ConfigValue<Integer> herobrineSkyCloudSpeed = define("herobrine_sky_cloud_speed", 700);

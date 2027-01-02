@@ -70,6 +70,7 @@ public class DefaultLanguageProvider extends NarakaLanguageProviders {
 
         add(LanguageKey.CONFIG_CATEGORY_CLIENT, "Naraka Client Config");
         addConfig(NarakaConfig.CLIENT.playHerobrineBossMusic, "Play Herobrine Boss Music", "히로빈 음악 재생");
+        addConfig(NarakaConfig.CLIENT.displayGlidingBoostTip, "Display Gliding Boost Tip", "활공 부스트 팁 표시");
         addConfig(NarakaConfig.CLIENT.useVanillaCape, "Use Vanilla Cape", "바닐라 망토 사용");
         addConfig(NarakaConfig.CLIENT.enableOreSeeThrough,
                 List.of("Enable Ore See Through", "광물 투시 활성화"),
@@ -102,6 +103,9 @@ public class DefaultLanguageProvider extends NarakaLanguageProviders {
         add(NarakaJadeProviderComponents.ENTITY_DATA.translationKey, "Stigma", "낙인");
 
         add(LanguageKey.DISABLE_SKILL_USE_KEY, "Disable skill using", "스킬 사용 중지");
+
+        add(LanguageKey.GLIDING_BOOST_TIP, "Press %s to boost", "%s키를 눌러 부스트 사용");
+        add(LanguageKey.GLIDING_BOOST_ACCELERATION_TIP, "Press %s to accelerate", "%s키를 눌러 가속");
 
         add(SoulType.REDSTONE.translationKey(), "Redstone", "레드스톤");
         add(SoulType.COPPER.translationKey(), "Copper", "구리");
