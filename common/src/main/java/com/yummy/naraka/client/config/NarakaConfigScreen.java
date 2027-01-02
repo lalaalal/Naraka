@@ -8,6 +8,7 @@ import me.shedaniel.clothconfig2.api.ConfigBuilder;
 import me.shedaniel.clothconfig2.api.ConfigCategory;
 import me.shedaniel.clothconfig2.api.ConfigEntryBuilder;
 import me.shedaniel.clothconfig2.gui.entries.StringListListEntry;
+import me.shedaniel.clothconfig2.impl.builders.SubCategoryBuilder;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
@@ -44,15 +45,19 @@ public class NarakaConfigScreen {
         ConfigEntryBuilder entryBuilder = builder.entryBuilder();
         ConfigCategory client = builder.getOrCreateCategory(Component.translatable(LanguageKey.CONFIG_CATEGORY_CLIENT));
 
+        SubCategoryBuilder postEffectConfigurations = entryBuilder.startSubCategory(Component.literal("Post Effect Configurations"));
+        postEffectConfigurations.add(ConfigHelper.entry(NarakaConfig.CLIENT.chromaticAberrationMultiplier, entryBuilder::startFloatField).build());
+        postEffectConfigurations.add(ConfigHelper.entry(NarakaConfig.CLIENT.bloomMultiplier, entryBuilder::startFloatField).build());
+        postEffectConfigurations.add(ConfigHelper.entry(NarakaConfig.CLIENT.radialBlurMultiplier, entryBuilder::startFloatField).build());
+        postEffectConfigurations.add(ConfigHelper.entry(NarakaConfig.CLIENT.glitchMultiplier, entryBuilder::startFloatField).build());
+
         client.addEntry(ConfigHelper.entry(NarakaConfig.CLIENT.playHerobrineBossMusic, entryBuilder::startBooleanToggle).build())
                 .addEntry(ConfigHelper.entry(NarakaConfig.CLIENT.useVanillaCape, entryBuilder::startBooleanToggle).build())
                 .addEntry(ConfigHelper.entry(NarakaConfig.CLIENT.enableOreSeeThrough, entryBuilder::startBooleanToggle).build())
                 .addEntry(ConfigHelper.entry(NarakaConfig.CLIENT.oreSeeThroughRange, entryBuilder::startIntField).build())
                 .addEntry(ConfigHelper.entry(NarakaConfig.CLIENT.cameraShakingSpeed, entryBuilder::startFloatField).build())
                 .addEntry(ConfigHelper.entry(NarakaConfig.CLIENT.cameraShakingStrength, entryBuilder::startFloatField).build())
-                .addEntry(ConfigHelper.entry(NarakaConfig.CLIENT.chromaticAberrationMultiplier, entryBuilder::startFloatField).build())
-                .addEntry(ConfigHelper.entry(NarakaConfig.CLIENT.bloomMultiplier, entryBuilder::startFloatField).build())
-                .addEntry(ConfigHelper.entry(NarakaConfig.CLIENT.radialBlurMultiplier, entryBuilder::startFloatField).build())
+                .addEntry(postEffectConfigurations.build())
                 .addEntry(createOreColor(entryBuilder));
     }
 

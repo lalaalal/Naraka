@@ -62,6 +62,7 @@ public final class LanguageKey {
     public static final String CONFIG_TITLE = "config.naraka.title";
     public static final String CONFIG_CATEGORY_CLIENT = "config.naraka.category.client";
     public static final String CONFIG_CATEGORY_COMMON = "config.naraka.category.common";
+    public static final String CONFIG_POSTEFFECT = "config.naraka.posteffect";
     public static final String CONFIG_ORE_COLOR = "config.naraka.ore_color";
     public static final String CONFIG_ORE_COLOR_WRONG = "config.naraka.ore_color.error";
 

@@ -83,6 +83,8 @@ public class DefaultLanguageProvider extends NarakaLanguageProviders {
         addConfig(NarakaConfig.CLIENT.chromaticAberrationMultiplier, "Chromatic Aberration Intensity", "색수차 효과 강도");
         addConfig(NarakaConfig.CLIENT.bloomMultiplier, "Bloom Intensity", "빛번짐 효과 강도");
         addConfig(NarakaConfig.CLIENT.radialBlurMultiplier, "Radial Blur Intensity", "방사형 흐림 효과 강도");
+        addConfig(NarakaConfig.CLIENT.glitchMultiplier, "Glitch Intensity", "글리치 효과 강도");
+        add(LanguageKey.CONFIG_POSTEFFECT, "Post Effect Configurations", "포스트 이펙트 설정");
         add(LanguageKey.CONFIG_ORE_COLOR, "Ore Outline Color", "광물 외곽선 색");
         add(LanguageKey.CONFIG_ORE_COLOR_WRONG, "Wrong Format!", "잘못된 형식입니다!");
 

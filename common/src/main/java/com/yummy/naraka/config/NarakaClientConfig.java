@@ -6,6 +6,7 @@ public class NarakaClientConfig extends StaticConfiguration {
     public final ConfigValue<Float> chromaticAberrationMultiplier = define("chromatic_aberration_intensity", 1f);
     public final ConfigValue<Float> bloomMultiplier = define("bloom_intensity", 3f);
     public final ConfigValue<Float> radialBlurMultiplier = define("radial_blur_intensity", 1f);
+    public final ConfigValue<Float> glitchMultiplier = define("glitch_intensity", 1f);
 
     public final ConfigValue<Boolean> enableOreSeeThrough = define("enable_ore_see_through", true);
     public final ConfigValue<Integer> oreSeeThroughRange = define("ore_see_through_range", 20);

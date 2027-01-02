@@ -2,6 +2,7 @@ package com.yummy.naraka.client.renderer.uniform;
 
 import com.mojang.blaze3d.buffers.Std140Builder;
 import com.mojang.blaze3d.buffers.Std140SizeCalculator;
+import com.yummy.naraka.config.NarakaConfig;
 import com.yummy.naraka.core.posteffects.GlitchConfig;
 import com.yummy.naraka.core.posteffects.NarakaDynamicPostEffectTypes;
 import com.yummy.naraka.util.interpolation.Interpolation;
@@ -32,7 +33,7 @@ public class GlitchUniformLayout extends UniformLayout<GlitchConfig> {
     @Override
     protected void update(float tick) {
         float delta = Math.clamp(tick / config.duration(), 0, 1);
-        intensity = Interpolation.interpolate(delta, 0, 1, config.easing());
+        intensity = Interpolation.interpolate(delta, 0, 1, config.easing()) * NarakaConfig.CLIENT.glitchMultiplier.getValue();
     }
 
     @Override
