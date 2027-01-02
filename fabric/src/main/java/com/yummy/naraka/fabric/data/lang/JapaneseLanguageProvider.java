@@ -9,6 +9,10 @@ import com.yummy.naraka.world.block.NarakaBlocks;
 import com.yummy.naraka.world.damagesource.NarakaDamageTypes;
 import com.yummy.naraka.world.effect.NarakaMobEffects;
 import com.yummy.naraka.world.entity.NarakaEntityTypes;
+import com.yummy.naraka.world.entity.ai.skill.herobrine.*;
+import com.yummy.naraka.world.entity.ai.skill.origin_herobrine.ChargingSkill;
+import com.yummy.naraka.world.entity.ai.skill.origin_herobrine.SwordSwingSkill;
+import com.yummy.naraka.world.entity.animation.HerobrineAnimationIdentifiers;
 import com.yummy.naraka.world.item.NarakaItems;
 import com.yummy.naraka.world.item.NarakaJukeboxSongs;
 import com.yummy.naraka.world.item.SoulType;
@@ -66,15 +70,18 @@ public class JapaneseLanguageProvider extends NarakaLanguageProviders {
 
         add(LanguageKey.CONFIG_CATEGORY_CLIENT, "Naraka Client Config");
         addConfig(NarakaConfig.CLIENT.playHerobrineBossMusic, "へロブラインボスのBGMを再生");
+        addConfig(NarakaConfig.CLIENT.useVanillaCape, "バニラのマントを使用");
         addConfig(NarakaConfig.CLIENT.enableOreSeeThrough, "鉱石の透過を有効化");
         addConfig(NarakaConfig.CLIENT.oreSeeThroughRange, "鉱石の透過の範囲");
         addConfig(NarakaConfig.CLIENT.cameraShakingSpeed, "カメラの揺れ速度");
         addConfig(NarakaConfig.CLIENT.cameraShakingStrength, "カメラの揺れ強度");
         addConfig(NarakaConfig.CLIENT.chromaticAberrationMultiplier, "色収差の強度");
         addConfig(NarakaConfig.CLIENT.bloomMultiplier, "ブルームの強度");
+        addConfig(NarakaConfig.CLIENT.radialBlurMultiplier, "放射状ブラーの強度");
         add(LanguageKey.CONFIG_ORE_COLOR, "鉱石の輪郭の色");
         add(LanguageKey.CONFIG_ORE_COLOR_WRONG, "不正な形式です！");
 
+        add(NarakaJadeProviderComponents.SOUL_CRAFTING_BLOCK.translationKey, "魂の細工台");
         add(LanguageKey.JADE_SOUL_STABILIZER_KEY, "%d");
         add(NarakaJadeProviderComponents.SOUL_STABILIZER.translationKey, "ソウルスタビライザー");
         add(LanguageKey.JADE_STIGMA_KEY, ": %d");
@@ -87,6 +94,8 @@ public class JapaneseLanguageProvider extends NarakaLanguageProviders {
         add(NarakaJadeProviderComponents.NECTARIUM_CORE.translationKey, "ネクタリウムコア");
         add(NarakaJadeProviderComponents.ENTITY_DATA.translationKey, "スティグマ");
 
+        add(LanguageKey.DISABLE_SKILL_USE_KEY, "スキル使用を無効化");
+
         add(SoulType.REDSTONE.translationKey(), "レッドストーン");
         add(SoulType.COPPER.translationKey(), "銅");
         add(SoulType.GOLD.translationKey(), "金");
@@ -96,6 +105,8 @@ public class JapaneseLanguageProvider extends NarakaLanguageProviders {
         add(SoulType.AMETHYST.translationKey(), "アメジスト");
         add(SoulType.NECTARIUM.translationKey(), "ネクタリウム");
         add(SoulType.GOD_BLOOD.translationKey(), "神の血");
+
+        add(LanguageKey.CHALLENGERS_BLESSING, "挑戦者の祝福");
 
         addReinforcementEffect(NarakaReinforcementEffects.INCREASE_ATTACK_DAMAGE, "攻撃力上昇");
         addReinforcementEffect(NarakaReinforcementEffects.INCREASE_ARMOR, "防御力上昇");
@@ -202,6 +213,11 @@ public class JapaneseLanguageProvider extends NarakaLanguageProviders {
                 List.of("食べないで、それをあなたの魂に捧げなさい...")
         );
 
+        addJukeboxSound(NarakaJukeboxSongs.HEROBRINE_PHASE_1, "ヘロブラインフェーズ1");
+        addJukeboxSound(NarakaJukeboxSongs.HEROBRINE_PHASE_2, "ヘロブラインフェーズ2");
+        addJukeboxSound(NarakaJukeboxSongs.HEROBRINE_PHASE_3, "ヘロブラインフェーズ3");
+        addJukeboxSound(NarakaJukeboxSongs.HEROBRINE_PHASE_4, "ヘロブラインフェーズ4");
+
         addEffectItem(Items.POTION, NarakaPotions.CHALLENGER, "挑戦者のポーション");
         addEffectItem(Items.SPLASH_POTION, NarakaPotions.CHALLENGER, "挑戦者のスプラッシュポーション");
         addEffectItem(Items.LINGERING_POTION, NarakaPotions.CHALLENGER, "挑戦者の残留ポーション");
@@ -210,11 +226,6 @@ public class JapaneseLanguageProvider extends NarakaLanguageProviders {
         addEffectItem(Items.SPLASH_POTION, NarakaPotions.BLESS, "祝福のスプラッシュポーション");
         addEffectItem(Items.LINGERING_POTION, NarakaPotions.BLESS, "祝福の残留ポーション");
         addEffectItem(Items.TIPPED_ARROW, NarakaPotions.BLESS, "祝福の矢");
-
-        addJukeboxSound(NarakaJukeboxSongs.HEROBRINE_PHASE_1, "ヘロブラインフェーズ1");
-        addJukeboxSound(NarakaJukeboxSongs.HEROBRINE_PHASE_2, "ヘロブラインフェーズ2");
-        addJukeboxSound(NarakaJukeboxSongs.HEROBRINE_PHASE_3, "ヘロブラインフェーズ3");
-        addJukeboxSound(NarakaJukeboxSongs.HEROBRINE_PHASE_4, "ヘロブラインフェーズ4");
 
         addItem(NarakaItems.STIGMA_ROD, "スティグマの棒");
         addItem(NarakaItems.NARAKA_FIREBALL_STAFF, "奈落の火球の杖");
@@ -259,14 +270,14 @@ public class JapaneseLanguageProvider extends NarakaLanguageProviders {
         addItem(NarakaItems.HEROBRINE_PHASE_2_DISC, "ヘロブラインフェーズ2のレコード");
         addItem(NarakaItems.HEROBRINE_PHASE_3_DISC, "ヘロブラインフェーズ3のレコード");
         addItem(NarakaItems.HEROBRINE_PHASE_4_DISC, "ヘロブラインフェーズ4のレコード");
+        addItem(NarakaItems.HEROBRINE_SPAWN_EGG, "ヘロブラインのスポーンエッグ");
+        addItem(NarakaItems.DIAMOND_GOLEM_SPAWN_EGG, "ダイヤモンドゴーレムのスポーンエッグ");
         addItem(NarakaItems.SKILL_CONTROLLER, "スキルコントローラー");
         addItem(NarakaItems.ANIMATION_CONTROLLER, "アニメーションコントローラー");
         addItem(NarakaItems.HEROBRINE_SCARF, "ヘロブラインのスカーフ");
         addItem(NarakaItems.NARAKA_PICKAXE, "奈落の大鎌");
 
         addItem(NarakaItems.LOCKED_HEALTH, "ロックヘルス");
-        addItem(NarakaItems.HEROBRINE_SPAWN_EGG, "ヘロブラインのスポーンエッグ");
-        addItem(NarakaItems.DIAMOND_GOLEM_SPAWN_EGG, "ダイヤモンドゴーレムのスポーンエッグ");
 
         addBlock(NarakaBlocks.AMETHYST_ORE, "アメジスト鉱石");
         addBlock(NarakaBlocks.DEEPSLATE_AMETHYST_ORE, "深層アメジスト鉱石");
@@ -288,6 +299,7 @@ public class JapaneseLanguageProvider extends NarakaLanguageProviders {
 
         addBlock(NarakaBlocks.HEROBRINE_TOTEM, "ヘロブライントーテム");
         addBlock(NarakaBlocks.PURIFIED_SOUL_LANTERN, "純粋な魂のランタン");
+        addBlock(NarakaBlocks.PURIFIED_SOUL_CHAIN, "純粋な魂の鎖");
         addBlock(NarakaBlocks.PURIFIED_SOUL_LAMP, "純粋な魂のレッドストーンランプ");
         addBlock(NarakaBlocks.PURIFIED_SOUL_FIRE_BLOCK, "純粋な魂の炎");
         addBlock(NarakaBlocks.PURIFIED_SOUL_METAL_BLOCK, "純粋な魂の合金ブロック");
@@ -442,6 +454,8 @@ public class JapaneseLanguageProvider extends NarakaLanguageProviders {
         addDamageType(NarakaDamageTypes.NARAKA_FIREBALL, "%1$sは%2$sが放った奈落の火球に吹き飛ばされた");
         addDamageType(NarakaDamageTypes.PURIFIED_SOUL_FIRE, "%1$sは純粋な魂の炎に焼き尽くされた");
         addDamageType(NarakaDamageTypes.SOUL_ATTACK, "%2$sが%1$sを超越した");
+        addDamageType(NarakaDamageTypes.EARTH_SHOCK, "%1$sは%2$sのアースショック攻撃によって粉々に砕かれた");
+        addDamageType(NarakaDamageTypes.PARRYING, "%1$sは%2$sに自身の攻撃をそのまま返された");
 
         add(LanguageKey.mobEffect(NarakaMobEffects.CHALLENGERS_BLESSING_AMETHYST), "挑戦者の祝福");
         add(LanguageKey.mobEffect(NarakaMobEffects.CHALLENGERS_BLESSING_COPPER), "挑戦者の祝福");
@@ -452,6 +466,84 @@ public class JapaneseLanguageProvider extends NarakaLanguageProviders {
         add(LanguageKey.mobEffect(NarakaMobEffects.CHALLENGERS_BLESSING_NECTARIUM), "挑戦者の祝福");
         add(LanguageKey.mobEffect(NarakaMobEffects.CHALLENGERS_BLESSING_REDSTONE), "挑戦者の祝福");
         add(LanguageKey.mobEffect(NarakaMobEffects.GOD_BLESS), "神々の祝福");
+
+        add(LanguageKey.animation(HerobrineAnimationIdentifiers.COMBO_ATTACK_1), "P1 コンボ攻撃 1");
+        add(LanguageKey.animation(HerobrineAnimationIdentifiers.COMBO_ATTACK_2), "P1 コンボ攻撃 2");
+        add(LanguageKey.animation(HerobrineAnimationIdentifiers.COMBO_ATTACK_3), "P1 コンボ攻撃 3");
+        add(LanguageKey.animation(HerobrineAnimationIdentifiers.COMBO_ATTACK_4), "P1 コンボ攻撃 4");
+        add(LanguageKey.animation(HerobrineAnimationIdentifiers.COMBO_ATTACK_5), "P1 コンボ攻撃 5");
+        add(LanguageKey.animation(HerobrineAnimationIdentifiers.IDLE), "P1 待機");
+        add(LanguageKey.animation(HerobrineAnimationIdentifiers.WALKING), "P1 歩行");
+        add(LanguageKey.animation(HerobrineAnimationIdentifiers.PHASE_3_IDLE), "P3 待機");
+        add(LanguageKey.animation(HerobrineAnimationIdentifiers.ENTER_PHASE_2), "P1 フェーズ2移行");
+        add(LanguageKey.animation(HerobrineAnimationIdentifiers.PREPARE_PHASE_3), "P2 フェーズ3準備");
+        add(LanguageKey.animation(HerobrineAnimationIdentifiers.ENTER_PHASE_3), "P3 フェーズ3移行");
+        add(LanguageKey.animation(HerobrineAnimationIdentifiers.STAGGERING), "P1 よろめき");
+        add(LanguageKey.animation(HerobrineAnimationIdentifiers.STAGGERING_PHASE_2), "P1 よろめきフェーズ2移行");
+        add(LanguageKey.animation(HerobrineAnimationIdentifiers.BLOCKING), "P1 ガード");
+        add(LanguageKey.animation(HerobrineAnimationIdentifiers.RUSH), "P1 突進");
+        add(LanguageKey.animation(HerobrineAnimationIdentifiers.RUSH_SUCCEED), "P1 突進成功");
+        add(LanguageKey.animation(HerobrineAnimationIdentifiers.RUSH_FAILED), "P1 突進失敗");
+        add(LanguageKey.animation(HerobrineAnimationIdentifiers.STIGMATIZE_ENTITIES), "P2 ギミック");
+        add(LanguageKey.animation(HerobrineAnimationIdentifiers.STIGMATIZE_ENTITIES_START), "P2 ギミック開始");
+        add(LanguageKey.animation(HerobrineAnimationIdentifiers.STIGMATIZE_ENTITIES_END), "P2 ギミック終了");
+        add(LanguageKey.animation(HerobrineAnimationIdentifiers.THROW_NARAKA_FIREBALL), "P1 奈落の火球投擲");
+
+        add(LanguageKey.animation(HerobrineAnimationIdentifiers.FINAL_COMBO_ATTACK_1), "P3 コンボ攻撃 1");
+        add(LanguageKey.animation(HerobrineAnimationIdentifiers.FINAL_COMBO_ATTACK_2), "P3 コンボ攻撃 2");
+        add(LanguageKey.animation(HerobrineAnimationIdentifiers.FINAL_COMBO_ATTACK_3), "P3 コンボ攻撃 3");
+        add(LanguageKey.animation(HerobrineAnimationIdentifiers.FINAL_COMBO_ATTACK_1_RETURN), "P3 コンボ攻撃 1 戻り");
+        add(LanguageKey.animation(HerobrineAnimationIdentifiers.FINAL_COMBO_ATTACK_2_RETURN), "P3 コンボ攻撃 2 戻り");
+        add(LanguageKey.animation(HerobrineAnimationIdentifiers.CHZZK), "Chzzk");
+        add(LanguageKey.animation(HerobrineAnimationIdentifiers.HIDDEN_CHZZK), "隠し Chzzk");
+        add(LanguageKey.animation(HerobrineAnimationIdentifiers.CARPET_BOMBING), "P3 絨毯爆撃");
+        add(LanguageKey.animation(HerobrineAnimationIdentifiers.STAR_SHOOTING_1), "P3 スターシューティング 1");
+        add(LanguageKey.animation(HerobrineAnimationIdentifiers.STAR_SHOOTING_2), "P3 スターシューティング 2");
+        add(LanguageKey.animation(HerobrineAnimationIdentifiers.STAR_SHOOTING_3), "P3 スターシューティング 3");
+        add(LanguageKey.animation(HerobrineAnimationIdentifiers.EXPLOSION), "P3 爆発");
+        add(LanguageKey.animation(HerobrineAnimationIdentifiers.DYING), "死亡");
+        add(LanguageKey.animation(HerobrineAnimationIdentifiers.PARRYING), "P3 パリィ");
+        add(LanguageKey.animation(HerobrineAnimationIdentifiers.PARRYING_SUCCEED), "P3 パリィ成功");
+        add(LanguageKey.animation(HerobrineAnimationIdentifiers.PARRYING_FAILED), "P3 パリィ失敗");
+        add(LanguageKey.animation(HerobrineAnimationIdentifiers.RYOIKI_TENKAI), "P3 領域展開");
+        add(LanguageKey.animation(HerobrineAnimationIdentifiers.PICKAXE_SLASH_TRIPLE), "P3 大鎌三連斬撃");
+        add(LanguageKey.animation(HerobrineAnimationIdentifiers.PICKAXE_SLASH_SINGLE), "P3 大鎌単発斬撃");
+        add(LanguageKey.animation(HerobrineAnimationIdentifiers.STORM), "P3 嵐");
+        add(LanguageKey.animation(HerobrineAnimationIdentifiers.EARTH_SHOCK), "P3 アースショック");
+
+        add(LanguageKey.animation(HerobrineAnimationIdentifiers.CHARGING), "チャージ");
+        add(LanguageKey.animation(HerobrineAnimationIdentifiers.SWORD_ATTACK), "剣攻撃");
+        add(LanguageKey.animation(HerobrineAnimationIdentifiers.SWORD_ATTACK_SPIN), "回転剣攻撃");
+
+        add(LanguageKey.skill(RushSkill.LOCATION), "P1 突進");
+        add(LanguageKey.skill(DashSkill.LOCATION), "P1 ダッシュ");
+        add(LanguageKey.skill(DashAroundSkill.LOCATION), "P1 周囲ダッシュ");
+        add(LanguageKey.skill(PunchSkill.LOCATION), "P1 コンボ攻撃 1");
+        add(LanguageKey.skill(UppercutSkill.LOCATION), "P1 コンボ攻撃 2");
+        add(LanguageKey.skill(SpinningSkill.LOCATION), "P1 コンボ攻撃 3");
+        add(LanguageKey.skill(SuperHitSkill.LOCATION), "P1 コンボ攻撃 4");
+        add(LanguageKey.skill(LandingSkill.LOCATION), "P1 コンボ攻撃 5");
+        add(LanguageKey.skill(ThrowFireballSkill.LOCATION), "P1 火球投擲");
+        add(LanguageKey.skill(StigmatizeEntitiesSkill.LOCATION), "P2 ギミック");
+        add(LanguageKey.skill(WalkAroundTargetSkill.LOCATION), "P1 周囲歩行");
+        add(LanguageKey.skill(FlickerSkill.LOCATION), "P1 フリッカー");
+        add(LanguageKey.skill(StormSkill.LOCATION), "P3 #1 レッドストーン [嵐]");
+        add(LanguageKey.skill(StarShootingSkill.IDENTIFIER), "P3 #2 銅 [スターシューティング]");
+        add(LanguageKey.skill(ExplosionSkill.LOCATION), "P3 #3 金 [爆発]");
+        add(LanguageKey.skill(RyoikiTenkaiSkill.IDENTIFIER), "P3 #4 エメラルド [領域展開]");
+        add(LanguageKey.skill(SplitAttackSkill.LOCATION), "P3 #5 ダイヤモンド [コンボ攻撃 1]");
+        add(LanguageKey.skill(SpinUpSkill.LOCATION), "P3 #5 ダイヤモンド [コンボ攻撃 2]");
+        add(LanguageKey.skill(StrikeDownSkill.LOCATION), "P3 #5 ダイヤモンド [コンボ攻撃 3]");
+        add(LanguageKey.skill(PickaxeSlashSkill.SINGLE), "P3 #6 ラピスラズリ [大鎌単発斬撃]");
+        add(LanguageKey.skill(PickaxeSlashSkill.TRIPLE), "P3 #6 ラピスラズリ [大鎌三連斬撃]");
+        add(LanguageKey.skill(EarthShockSkill.LOCATION), "P3 #7 アメジスト [アースショック]");
+        add(LanguageKey.skill(ParryingSkill.LOCATION), "P3 #8 ネクタリウム [パリィ]");
+        add(LanguageKey.skill(DestroyStructureSkill.LOCATION), "P3 構造物破壊（フェーズ3移行）");
+        add(LanguageKey.skill(SummonShadowSkill.LOCATION), "P1 影召喚");
+        add(LanguageKey.skill(SpawnPickaxeSkill.LOCATION), "P3 大鎌ストライク");
+        add(LanguageKey.skill(BlockingSkill.LOCATION), "P1 ガード");
+        add(LanguageKey.skill(ChargingSkill.IDENTIFIER), "チャージ");
+        add(LanguageKey.skill(SwordSwingSkill.IDENTIFIER), "剣振り");
 
         add(LanguageKey.STIGMA_GET.successKey(), "%sのスティグマは%dです");
         add(LanguageKey.STIGMA_GET.failedKey(), "スティグマの取得に失敗しました");
@@ -488,5 +580,9 @@ public class JapaneseLanguageProvider extends NarakaLanguageProviders {
         add(LanguageKey.DYNAMIC_POST_EFFECT_REMOVE.failedKey(), "ポストエフェクトの解除に失敗しました");
         add(LanguageKey.DYNAMIC_POST_EFFECT_LIST.successKey(), "%sに適用中のポストエフェクト: %s");
         add(LanguageKey.DYNAMIC_POST_EFFECT_LIST.key("empty"), "%sに適用中のポストエフェクトはありません");
+
+        add(LanguageKey.DYNAMIC_POST_EFFECT_ERROR_UNKNOWN_TYPE, "不明な動的ポストエフェクトタイプ: %s");
+        add(LanguageKey.DYNAMIC_POST_EFFECT_ERROR_MALFORMED_CONFIG, "不正なポストエフェクト設定: %s");
+        add(LanguageKey.DYNAMIC_POST_EFFECT_ERROR_REPEATED_KEYS, "重複した設定キー: %s");
     }
 }
