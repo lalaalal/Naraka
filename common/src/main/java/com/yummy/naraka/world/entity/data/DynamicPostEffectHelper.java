@@ -12,6 +12,7 @@ import net.minecraft.world.level.Level;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Stream;
 
 public class DynamicPostEffectHelper {
@@ -40,9 +41,10 @@ public class DynamicPostEffectHelper {
                 .map(DynamicPostEffect::id);
     }
 
-    public static void add(ServerPlayer player, DynamicPostEffectConfig config) {
-        add(player, config.id(), Mth.ceil(config.duration()));
+    public static boolean add(ServerPlayer player, DynamicPostEffectConfig config) {
+        boolean result = add(player, config.id(), Mth.ceil(config.duration()));
         NetworkManager.clientbound().send(player, new PostEffectConfigPacket(config));
+        return result;
     }
 
     public static void add(Collection<ServerPlayer> players, DynamicPostEffectConfig config) {
@@ -50,17 +52,18 @@ public class DynamicPostEffectHelper {
             add(player, config);
     }
 
-    public static void add(Player player, Identifier id, int duration) {
+    public static boolean add(Player player, Identifier id, int duration) {
         List<DynamicPostEffect> current = new ArrayList<>(get(player));
-        current.stream().filter(effect -> effect.id().equals(id))
-                .findAny()
-                .ifPresentOrElse(
-                        effect -> effect.updateRemainingTick(duration),
-                        () -> {
-                            current.add(new DynamicPostEffect(id, duration));
-                            set(player, current);
-                        }
-                );
+        Optional<DynamicPostEffect> optional = current.stream().filter(effect -> effect.id().equals(id))
+                .findAny();
+        if (optional.isPresent()) {
+            optional.get().updateRemainingTick(duration);
+            return false;
+        } else {
+            current.add(new DynamicPostEffect(id, duration));
+            set(player, current);
+            return true;
+        }
     }
 
     public static void add(List<? extends Player> players, Identifier id, int duration) {
@@ -68,10 +71,12 @@ public class DynamicPostEffectHelper {
             add(player, id, duration);
     }
 
-    public static void remove(ServerPlayer player, Identifier id) {
-        List<DynamicPostEffect> updated = get(player).stream()
+    public static boolean remove(ServerPlayer player, Identifier id) {
+        List<DynamicPostEffect> current = get(player);
+        List<DynamicPostEffect> updated = current.stream()
                 .filter(effect -> !effect.id().equals(id))
                 .toList();
         set(player, updated);
+        return updated.size() < current.size();
     }
 }

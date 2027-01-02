@@ -561,7 +561,7 @@ public class DefaultLanguageProvider extends NarakaLanguageProviders {
         add(LanguageKey.LOCK_HEALTH_COMMAND_LOCK_KEY, "Locked %2$s health %1$d", "%2$s의 체력을 %1$d 잠궜습니다");
         add(LanguageKey.LOCK_HEALTH_COMMAND_REMOVE_KEY, "Removed %1$s locked healths", "%1$s의 잠긴 체력을 해제했습니다");
 
-        add(LanguageKey.DYNAMIC_POST_EFFECT_SUCCESS_KEY, "Added Dynamic Post Effect %s to %d players");
+        add(LanguageKey.DYNAMIC_POST_EFFECT_SUCCESS_ADD_KEY, "Added Dynamic Post Effect %s to %d players");
         add(LanguageKey.DYNAMIC_POST_EFFECT_ERROR_UNKNOWN_TYPE, "Unknown Dynamic Post Effect Type : %s");
         add(LanguageKey.DYNAMIC_POST_EFFECT_ERROR_MALFORMED_CONFIG, "Malformed Post Effect config : %s");
         add(LanguageKey.DYNAMIC_POST_EFFECT_ERROR_REPEATED_KEYS, "Repeated config key : %s");

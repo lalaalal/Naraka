@@ -42,7 +42,10 @@ public final class LanguageKey {
     public static final String LOCK_HEALTH_COMMAND_LOCK_KEY = "commands.lockhealth.lock.success";
     public static final String LOCK_HEALTH_COMMAND_REMOVE_KEY = "commands.lockhealth.remove.success";
 
-    public static final String DYNAMIC_POST_EFFECT_SUCCESS_KEY = "commands.dynamic_posteffect.success";
+    public static final String DYNAMIC_POST_EFFECT_SUCCESS_ADD_KEY = "commands.dynamic_posteffect.add.success";
+    public static final String DYNAMIC_POST_EFFECT_SUCCESS_CLEAR_KEY = "commands.dynamic_posteffect.clear.success";
+    public static final String DYNAMIC_POST_EFFECT_SUCCESS_LIST_KEY = "commands.dynamic_posteffect.list.success";
+    public static final String DYNAMIC_POST_EFFECT_SUCCESS_REMOVE_KEY = "commands.dynamic_posteffect.remove.success";
     public static final String DYNAMIC_POST_EFFECT_ERROR_UNKNOWN_TYPE = "argument.dynamic_posteffect.type.unknown";
     public static final String DYNAMIC_POST_EFFECT_ERROR_MALFORMED_CONFIG = "argument.dynamic_posteffect.config.malformed";
     public static final String DYNAMIC_POST_EFFECT_ERROR_REPEATED_KEYS = "argument.dynamic_posteffect.config.reapeted";
