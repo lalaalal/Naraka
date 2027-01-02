@@ -447,15 +447,40 @@ public class ChineseLanguageProvider extends NarakaLanguageProviders {
         add(LanguageKey.mobEffect(NarakaMobEffects.CHALLENGERS_BLESSING_REDSTONE), "挑战者的祝福");
         add(LanguageKey.mobEffect(NarakaMobEffects.GOD_BLESS), "神佑");
 
-        add(LanguageKey.STIGMA_COMMAND_GET_KEY, "实体 %s 的耻辱印记值为 %d");
-        add(LanguageKey.STIGMA_COMMAND_SET_KEY, "已将 %d 个实体的耻辱印记值设为 %d");
-        add(LanguageKey.STIGMA_COMMAND_INCREASE_KEY, "已增加 %1$d 个实体的耻辱印记");
-        add(LanguageKey.STIGMA_COMMAND_REMOVE_KEY, "已移除 %1$d 个实体的耻辱印记");
-        add(LanguageKey.STIGMA_COMMAND_CONSUME_KEY, "%2$s 消耗了 %1$d 个实体的印记");
-        add(LanguageKey.STIGMA_COMMAND_DISABLE_KEY, "已禁用耻辱印记");
-        add(LanguageKey.STIGMA_COMMAND_ENABLE_KEY, "已启用耻辱印记");
+        add(LanguageKey.STIGMA_GET.successKey(), "实体 %s 的耻辱印记值为 %d");
+        add(LanguageKey.STIGMA_GET.failedKey(), "未能获取耻辱印记值");
+        add(LanguageKey.STIGMA_SET.successKey("single"), "已将 %s 的耻辱印记值设为 %d");
+        add(LanguageKey.STIGMA_SET.successKey("multiple"), "已将 %d 个实体的耻辱印记值设为 %d");
+        add(LanguageKey.STIGMA_SET.failedKey(), "未能设置耻辱印记值");
+        add(LanguageKey.STIGMA_INCREASE.successKey("single"), "已增加 %s 的耻辱印记");
+        add(LanguageKey.STIGMA_INCREASE.successKey("multiple"), "已增加 %d 个实体的耻辱印记");
+        add(LanguageKey.STIGMA_INCREASE.failedKey(), "未能增加耻辱印记");
+        add(LanguageKey.STIGMA_REMOVE.successKey("single"), "已移除 %s 的耻辱印记");
+        add(LanguageKey.STIGMA_REMOVE.successKey("multiple"), "已移除 %d 个实体的耻辱印记");
+        add(LanguageKey.STIGMA_REMOVE.failedKey(), "未能移除耻辱印记");
+        add(LanguageKey.STIGMA_CONSUME.successKey("single"), "%s 消耗了 %s 的印记");
+        add(LanguageKey.STIGMA_CONSUME.successKey("multiple"), "%s 消耗了 %d 个实体的印记");
+        add(LanguageKey.STIGMA_CONSUME.failedKey(), "未能消耗耻辱印记");
+        add(LanguageKey.STIGMA_DISABLE.successKey(), "已禁用耻辱印记");
+        add(LanguageKey.STIGMA_ENABLE.successKey(), "已启用耻辱印记");
 
-        add(LanguageKey.LOCK_HEALTH_COMMAND_LOCK_KEY, "已将 %2$s 的生命值锁定为 %1$d");
-        add(LanguageKey.LOCK_HEALTH_COMMAND_REMOVE_KEY, "已恢复 %1$s 被锁定的生命值");
+        add(LanguageKey.LOCK_HEALTH_LOCK.successKey("single"), "已锁定 %s 的 %d 点生命值");
+        add(LanguageKey.LOCK_HEALTH_LOCK.successKey("multiple"), "已锁定 %d 个实体的 %d 点生命值");
+        add(LanguageKey.LOCK_HEALTH_LOCK.failedKey(), "未能锁定生命值");
+        add(LanguageKey.LOCK_HEALTH_REMOVE.successKey("single"), "已恢复 %s 被锁定的生命值");
+        add(LanguageKey.LOCK_HEALTH_REMOVE.successKey("multiple"), "已恢复 %d 个实体被锁定的生命值");
+        add(LanguageKey.LOCK_HEALTH_REMOVE.failedKey(), "未能恢复被锁定的生命值");
+
+        add(LanguageKey.DYNAMIC_POST_EFFECT_ADD.successKey("single"), "已为 %2$s 应用后处理效果 %1$s");
+        add(LanguageKey.DYNAMIC_POST_EFFECT_ADD.successKey("multiple"), "已为 %2$d 个实体应用后处理效果 %1$s");
+        add(LanguageKey.DYNAMIC_POST_EFFECT_ADD.failedKey(), "未能应用后处理效果");
+        add(LanguageKey.DYNAMIC_POST_EFFECT_CLEAR.successKey("single"), "已清除 %s 的所有后处理效果");
+        add(LanguageKey.DYNAMIC_POST_EFFECT_CLEAR.successKey("multiple"), "已清除 %d 个实体的所有后处理效果");
+        add(LanguageKey.DYNAMIC_POST_EFFECT_CLEAR.failedKey(), "未能清除后处理效果");
+        add(LanguageKey.DYNAMIC_POST_EFFECT_REMOVE.successKey("single"), "已移除 %2$s 的后处理效果 %1$s");
+        add(LanguageKey.DYNAMIC_POST_EFFECT_REMOVE.successKey("multiple"), "已移除 %2$d 个实体的后处理效果 %1$s");
+        add(LanguageKey.DYNAMIC_POST_EFFECT_REMOVE.failedKey(), "未能移除后处理效果");
+        add(LanguageKey.DYNAMIC_POST_EFFECT_LIST.successKey(), "%s 当前生效的后处理效果：%s");
+        add(LanguageKey.DYNAMIC_POST_EFFECT_LIST.key("empty"), "%s 没有生效的后处理效果");
     }
 }

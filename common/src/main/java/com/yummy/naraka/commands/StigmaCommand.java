@@ -3,6 +3,7 @@ package com.yummy.naraka.commands;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 import com.yummy.naraka.config.NarakaConfig;
 import com.yummy.naraka.data.lang.LanguageKey;
 import com.yummy.naraka.world.entity.data.EntityDataHelper;
@@ -13,7 +14,7 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.commands.arguments.IntegerArgument;
-import net.minecraft.network.chat.Component;
+import net.minecraft.server.commands.CommandResponseTracker;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 
@@ -21,6 +22,27 @@ import java.util.Collection;
 import java.util.Set;
 
 public class StigmaCommand {
+    private static final CommandResponseTracker.MessagesWithArg<LivingEntity, Integer> RESPONSE_SET = CommandResponseTracker.messages(
+            new SimpleCommandExceptionType(LanguageKey.STIGMA_SET.failed()),
+            (entity, _, stigma) -> LanguageKey.STIGMA_SET.success("single", entity.getDisplayName(), stigma),
+            (entityCount, _, stigma) -> LanguageKey.STIGMA_SET.success("multiple", entityCount, stigma)
+    );
+    private static final CommandResponseTracker.Messages<LivingEntity> RESPONSE_INCREASE = CommandResponseTracker.messages(
+            new SimpleCommandExceptionType(LanguageKey.STIGMA_INCREASE.failed()),
+            (entity, _) -> LanguageKey.STIGMA_INCREASE.success("single", entity.getDisplayName()),
+            (entityCount, _) -> LanguageKey.STIGMA_INCREASE.success("multiple", entityCount)
+    );
+    private static final CommandResponseTracker.MessagesWithArg<LivingEntity, LivingEntity> RESPONSE_CONSUME = CommandResponseTracker.messages(
+            new SimpleCommandExceptionType(LanguageKey.STIGMA_CONSUME.failed()),
+            (entity, _, causingEntity) -> LanguageKey.STIGMA_CONSUME.success("single", causingEntity.getDisplayName(), entity.getDisplayName()),
+            (entityCount, _, causingEntity) -> LanguageKey.STIGMA_CONSUME.success("multiple", causingEntity.getDisplayName(), entityCount)
+    );
+    private static final CommandResponseTracker.Messages<LivingEntity> RESPONSE_REMOVE = CommandResponseTracker.messages(
+            new SimpleCommandExceptionType(LanguageKey.STIGMA_REMOVE.failed()),
+            (entity, _) -> LanguageKey.STIGMA_REMOVE.success("single", entity.getDisplayName()),
+            (entityCount, _) -> LanguageKey.STIGMA_REMOVE.success("multiple", entityCount)
+    );
+
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(Commands.literal("stigma")
                 .then(Commands.literal("get")
@@ -119,7 +141,7 @@ public class StigmaCommand {
                         .executes(context -> {
                             NarakaConfig.COMMON.enableStigma.set(false);
                             NarakaConfig.COMMON.saveValues();
-                            context.getSource().sendSuccess(() -> Component.translatable(LanguageKey.STIGMA_COMMAND_DISABLE_KEY), false);
+                            context.getSource().sendSuccess(LanguageKey.STIGMA_DISABLE::success, true);
                             return Command.SINGLE_SUCCESS;
                         })
                 )
@@ -127,7 +149,7 @@ public class StigmaCommand {
                         .executes(context -> {
                             NarakaConfig.COMMON.enableStigma.set(true);
                             NarakaConfig.COMMON.saveValues();
-                            context.getSource().sendSuccess(() -> Component.translatable(LanguageKey.STIGMA_COMMAND_ENABLE_KEY), false);
+                            context.getSource().sendSuccess(LanguageKey.STIGMA_ENABLE::success, true);
                             return Command.SINGLE_SUCCESS;
                         })
                 )
@@ -136,62 +158,61 @@ public class StigmaCommand {
 
     private static int getStigma(CommandSourceStack source, Entity entity) throws CommandSyntaxException {
         LivingEntity livingEntity = NarakaCommands.getLivingEntity(entity);
-        source.sendSuccess(() -> Component.translatable(LanguageKey.STIGMA_COMMAND_GET_KEY, livingEntity.getName(), StigmaHelper.get(livingEntity).value()), false);
+        source.sendSuccess(() -> LanguageKey.STIGMA_GET.success(livingEntity.getName(), StigmaHelper.get(livingEntity).value()), false);
         return Command.SINGLE_SUCCESS;
     }
 
     private static int setStigma(CommandSourceStack source, Collection<? extends Entity> targets, int value, Entity cause) throws CommandSyntaxException {
-        int count = 0;
+        CommandResponseTracker<LivingEntity> tracker = CommandResponseTracker.create();
+        LivingEntity livingCause = NarakaCommands.getLivingEntity(cause);
+
         for (Entity target : targets) {
             LivingEntity livingTarget = NarakaCommands.getLivingEntity(target);
-            LivingEntity livingCause = NarakaCommands.getLivingEntity(cause);
             EntityDataHelper.setEntityData(livingTarget, NarakaEntityDataTypes.STIGMA.get(), new Stigma(value, livingCause));
-            count += 1;
+            tracker.track(livingTarget);
         }
-        Component component = Component.translatable(LanguageKey.STIGMA_COMMAND_SET_KEY, count, value);
-        source.sendSuccess(() -> component, false);
-        return Command.SINGLE_SUCCESS;
+        return tracker.sendFeedback(source, true, RESPONSE_SET, value);
     }
 
     private static int increaseStigma(CommandSourceStack source, Collection<? extends Entity> targets, Entity cause) throws CommandSyntaxException {
-        int count = 0;
+        CommandResponseTracker<LivingEntity> tracker = CommandResponseTracker.create();
+        LivingEntity livingCause = NarakaCommands.getLivingEntity(cause);
+
         for (Entity target : targets) {
             LivingEntity livingTarget = NarakaCommands.getLivingEntity(target);
-            LivingEntity livingCause = NarakaCommands.getLivingEntity(cause);
             StigmaHelper.increaseStigma(source.getLevel(), livingTarget, livingCause);
-            count += 1;
+            tracker.track(livingTarget);
         }
-        Component component = Component.translatable(LanguageKey.STIGMA_COMMAND_INCREASE_KEY, count, cause.getName());
-        source.sendSuccess(() -> component, false);
-        return Command.SINGLE_SUCCESS;
+
+        return tracker.sendFeedback(source, true, RESPONSE_INCREASE);
     }
 
     private static int consumeStigma(CommandSourceStack source, Collection<? extends Entity> targets, Entity cause) throws CommandSyntaxException {
-        int succeed = 0;
+        CommandResponseTracker<LivingEntity> tracker = CommandResponseTracker.create();
+        LivingEntity livingCause = NarakaCommands.getLivingEntity(cause);
+
         for (Entity target : targets) {
             LivingEntity livingTarget = NarakaCommands.getLivingEntity(target);
-            LivingEntity livingCause = NarakaCommands.getLivingEntity(cause);
             Stigma stigma = StigmaHelper.get(livingTarget);
             if (stigma.value() > 0) {
                 Stigma result = stigma.consume(source.getLevel(), livingTarget, livingCause);
                 EntityDataHelper.setEntityData(livingTarget, NarakaEntityDataTypes.STIGMA.get(), result);
-                succeed += 1;
+                tracker.track(livingTarget);
             }
         }
-        Component component = Component.translatable(LanguageKey.STIGMA_COMMAND_CONSUME_KEY, succeed, cause.getName());
-        source.sendSuccess(() -> component, false);
-        return Command.SINGLE_SUCCESS;
+
+        return tracker.sendFeedback(source, true, RESPONSE_CONSUME, livingCause);
     }
 
     private static int removeStigma(CommandSourceStack source, Collection<? extends Entity> targets) throws CommandSyntaxException {
-        int count = 0;
+        CommandResponseTracker<LivingEntity> tracker = CommandResponseTracker.create();
+
         for (Entity target : targets) {
             LivingEntity livingEntity = NarakaCommands.getLivingEntity(target);
-            EntityDataHelper.setEntityData(livingEntity, NarakaEntityDataTypes.STIGMA.get(), Stigma.ZERO);
-            count += 1;
+            EntityDataHelper.removeEntityData(livingEntity, NarakaEntityDataTypes.STIGMA.get());
+            tracker.track(livingEntity);
         }
-        Component component = Component.translatable(LanguageKey.STIGMA_COMMAND_REMOVE_KEY, count);
-        source.sendSuccess(() -> component, false);
-        return Command.SINGLE_SUCCESS;
+
+        return tracker.sendFeedback(source, true, RESPONSE_REMOVE);
     }
 }

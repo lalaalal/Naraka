@@ -453,15 +453,40 @@ public class JapaneseLanguageProvider extends NarakaLanguageProviders {
         add(LanguageKey.mobEffect(NarakaMobEffects.CHALLENGERS_BLESSING_REDSTONE), "挑戦者の祝福");
         add(LanguageKey.mobEffect(NarakaMobEffects.GOD_BLESS), "神々の祝福");
 
-        add(LanguageKey.STIGMA_COMMAND_GET_KEY, "%sのスティグマは%dです");
-        add(LanguageKey.STIGMA_COMMAND_SET_KEY, "%d体のエンティティのスティグマを%dに設定しました");
-        add(LanguageKey.STIGMA_COMMAND_INCREASE_KEY, "スティグマを%1$dに設定しました");
-        add(LanguageKey.STIGMA_COMMAND_REMOVE_KEY, "%1$d体のエンティティのスティグマを解除しました");
-        add(LanguageKey.STIGMA_COMMAND_CONSUME_KEY, "%2$sが%1$dのスティグマを消費しました");
-        add(LanguageKey.STIGMA_COMMAND_DISABLE_KEY, "スティグマを無効化しました");
-        add(LanguageKey.STIGMA_COMMAND_ENABLE_KEY, "スティグマを有効化しました");
+        add(LanguageKey.STIGMA_GET.successKey(), "%sのスティグマは%dです");
+        add(LanguageKey.STIGMA_GET.failedKey(), "スティグマの取得に失敗しました");
+        add(LanguageKey.STIGMA_SET.successKey("single"), "%sのスティグマを%dに設定しました");
+        add(LanguageKey.STIGMA_SET.successKey("multiple"), "%d体のエンティティのスティグマを%dに設定しました");
+        add(LanguageKey.STIGMA_SET.failedKey(), "スティグマの設定に失敗しました");
+        add(LanguageKey.STIGMA_INCREASE.successKey("single"), "%sのスティグマを増加させました");
+        add(LanguageKey.STIGMA_INCREASE.successKey("multiple"), "%d体のエンティティのスティグマを増加させました");
+        add(LanguageKey.STIGMA_INCREASE.failedKey(), "スティグマの増加に失敗しました");
+        add(LanguageKey.STIGMA_REMOVE.successKey("single"), "%sのスティグマを解除しました");
+        add(LanguageKey.STIGMA_REMOVE.successKey("multiple"), "%d体のエンティティのスティグマを解除しました");
+        add(LanguageKey.STIGMA_REMOVE.failedKey(), "スティグマの解除に失敗しました");
+        add(LanguageKey.STIGMA_CONSUME.successKey("single"), "%sが%sのスティグマを消費しました");
+        add(LanguageKey.STIGMA_CONSUME.successKey("multiple"), "%sが%d体のエンティティのスティグマを消費しました");
+        add(LanguageKey.STIGMA_CONSUME.failedKey(), "スティグマの消費に失敗しました");
+        add(LanguageKey.STIGMA_DISABLE.successKey(), "スティグマを無効化しました");
+        add(LanguageKey.STIGMA_ENABLE.successKey(), "スティグマを有効化しました");
 
-        add(LanguageKey.LOCK_HEALTH_COMMAND_LOCK_KEY, "%2$sの体力を%1$dにロックしました");
-        add(LanguageKey.LOCK_HEALTH_COMMAND_REMOVE_KEY, "ロックされた体力を%1$sに減らしました");
+        add(LanguageKey.LOCK_HEALTH_LOCK.successKey("single"), "%sの体力を%d分ロックしました");
+        add(LanguageKey.LOCK_HEALTH_LOCK.successKey("multiple"), "%d体のエンティティの体力を%d分ロックしました");
+        add(LanguageKey.LOCK_HEALTH_LOCK.failedKey(), "体力のロックに失敗しました");
+        add(LanguageKey.LOCK_HEALTH_REMOVE.successKey("single"), "%sの体力ロックを解除しました");
+        add(LanguageKey.LOCK_HEALTH_REMOVE.successKey("multiple"), "%d体のエンティティの体力ロックを解除しました");
+        add(LanguageKey.LOCK_HEALTH_REMOVE.failedKey(), "体力ロックの解除に失敗しました");
+
+        add(LanguageKey.DYNAMIC_POST_EFFECT_ADD.successKey("single"), "%2$sにポストエフェクト%1$sを適用しました");
+        add(LanguageKey.DYNAMIC_POST_EFFECT_ADD.successKey("multiple"), "%2$d体のエンティティにポストエフェクト%1$sを適用しました");
+        add(LanguageKey.DYNAMIC_POST_EFFECT_ADD.failedKey(), "ポストエフェクトの適用に失敗しました");
+        add(LanguageKey.DYNAMIC_POST_EFFECT_CLEAR.successKey("single"), "%sのすべてのポストエフェクトを解除しました");
+        add(LanguageKey.DYNAMIC_POST_EFFECT_CLEAR.successKey("multiple"), "%d体のエンティティのすべてのポストエフェクトを解除しました");
+        add(LanguageKey.DYNAMIC_POST_EFFECT_CLEAR.failedKey(), "ポストエフェクトの全解除に失敗しました");
+        add(LanguageKey.DYNAMIC_POST_EFFECT_REMOVE.successKey("single"), "%2$sのポストエフェクト%1$sを解除しました");
+        add(LanguageKey.DYNAMIC_POST_EFFECT_REMOVE.successKey("multiple"), "%2$d体のエンティティのポストエフェクト%1$sを解除しました");
+        add(LanguageKey.DYNAMIC_POST_EFFECT_REMOVE.failedKey(), "ポストエフェクトの解除に失敗しました");
+        add(LanguageKey.DYNAMIC_POST_EFFECT_LIST.successKey(), "%sに適用中のポストエフェクト: %s");
+        add(LanguageKey.DYNAMIC_POST_EFFECT_LIST.key("empty"), "%sに適用中のポストエフェクトはありません");
     }
 }

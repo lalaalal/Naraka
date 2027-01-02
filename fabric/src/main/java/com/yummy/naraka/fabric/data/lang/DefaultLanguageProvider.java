@@ -550,18 +550,42 @@ public class DefaultLanguageProvider extends NarakaLanguageProviders {
         add(LanguageKey.skill(ChargingSkill.IDENTIFIER), "Charging");
         add(LanguageKey.skill(SwordSwingSkill.IDENTIFIER), "Sword Swing");
 
-        add(LanguageKey.STIGMA_COMMAND_GET_KEY, "Stigma for entity %s is %d");
-        add(LanguageKey.STIGMA_COMMAND_SET_KEY, "Stigma for %d entities set to %d", "%d개의 엔티티의 낙인을 %d로 설정하였습니다");
-        add(LanguageKey.STIGMA_COMMAND_INCREASE_KEY, "Increased stigma for %1$d entities", "%1$d개의 엔티티의 낙인을 증가시켰습니다");
-        add(LanguageKey.STIGMA_COMMAND_REMOVE_KEY, "Removed stigma for %1$d entities", "%1$d개의 엔티티의 낙인을 제거했습니다");
-        add(LanguageKey.STIGMA_COMMAND_CONSUME_KEY, "%2$s consumed %1$d entities' stigma", "%2$s(이)가 %1$d개의 엔티티의 낙인을 소모했습니다");
-        add(LanguageKey.STIGMA_COMMAND_DISABLE_KEY, "Disabled stigma", "낙인이 비활성화되었습니다");
-        add(LanguageKey.STIGMA_COMMAND_ENABLE_KEY, "Enabled stigma", "낙인이 활성화되었습니다");
+        add(LanguageKey.STIGMA_GET.successKey(), "Stigma for %s is %d", "%s의 낙인은 %d입니다");
+        add(LanguageKey.STIGMA_GET.failedKey(), "Failed to get stigma", "낙인 수치를 가져오지 못했습니다");
+        add(LanguageKey.STIGMA_SET.successKey("single"), "Set stigma for %s to %d", "%s의 낙인을 %d(으)로 설정했습니다");
+        add(LanguageKey.STIGMA_SET.successKey("multiple"), "Set stigma for %d entities to %d", "%d개의 엔티티의 낙인을 %d(으)로 설정했습니다");
+        add(LanguageKey.STIGMA_SET.failedKey(), "Failed to set stigma", "낙인을 설정하지 못했습니다");
+        add(LanguageKey.STIGMA_INCREASE.successKey("single"), "Increased stigma for %s", "%s의 낙인을 증가시켰습니다");
+        add(LanguageKey.STIGMA_INCREASE.successKey("multiple"), "Increased stigma for %d entities", "%d개의 엔티티의 낙인을 증가시켰습니다");
+        add(LanguageKey.STIGMA_INCREASE.failedKey(), "Failed to increase stigma", "낙인을 증가시키지 못했습니다");
+        add(LanguageKey.STIGMA_REMOVE.successKey("single"), "Removed stigma from %s", "%s의 낙인을 제거했습니다");
+        add(LanguageKey.STIGMA_REMOVE.successKey("multiple"), "Removed stigma from %d entities", "%d개의 엔티티의 낙인을 제거했습니다");
+        add(LanguageKey.STIGMA_REMOVE.failedKey(), "Failed to remove stigma", "낙인을 제거하지 못했습니다");
+        add(LanguageKey.STIGMA_CONSUME.successKey("single"), "%s consumed %s's stigma", "%s(이)가 %s의 낙인을 소모했습니다");
+        add(LanguageKey.STIGMA_CONSUME.successKey("multiple"), "%s consumed stigma from %d entities", "%s(이)가 %d개의 엔티티의 낙인을 소모했습니다");
+        add(LanguageKey.STIGMA_CONSUME.failedKey(), "Failed to consume stigma", "낙인을 소모하지 못했습니다");
+        add(LanguageKey.STIGMA_DISABLE.successKey(), "Disabled stigma", "낙인을 비활성화했습니다");
+        add(LanguageKey.STIGMA_ENABLE.successKey(), "Enabled stigma", "낙인을 활성화했습니다");
 
-        add(LanguageKey.LOCK_HEALTH_COMMAND_LOCK_KEY, "Locked %2$s health %1$d", "%2$s의 체력을 %1$d 잠궜습니다");
-        add(LanguageKey.LOCK_HEALTH_COMMAND_REMOVE_KEY, "Removed %1$s locked healths", "%1$s의 잠긴 체력을 해제했습니다");
+        add(LanguageKey.LOCK_HEALTH_LOCK.successKey("single"), "Locked %s's health by %d", "%s의 체력을 %d만큼 잠갔습니다");
+        add(LanguageKey.LOCK_HEALTH_LOCK.successKey("multiple"), "Locked health for %d entities by %d", "%d개의 엔티티의 체력을 %d만큼 잠갔습니다");
+        add(LanguageKey.LOCK_HEALTH_LOCK.failedKey(), "Failed to lock health", "체력을 잠그지 못했습니다");
+        add(LanguageKey.LOCK_HEALTH_REMOVE.successKey("single"), "Unlocked %s's health", "%s의 체력 잠금을 해제했습니다");
+        add(LanguageKey.LOCK_HEALTH_REMOVE.successKey("multiple"), "Unlocked health for %d entities", "%d개의 엔티티의 체력 잠금을 해제했습니다");
+        add(LanguageKey.LOCK_HEALTH_REMOVE.failedKey(), "Failed to unlock health", "체력 잠금을 해제하지 못했습니다");
 
-        add(LanguageKey.DYNAMIC_POST_EFFECT_SUCCESS_ADD_KEY, "Added Dynamic Post Effect %s to %d players");
+        add(LanguageKey.DYNAMIC_POST_EFFECT_ADD.successKey("single"), "Applied post effect %s to %s", "%2$s에게 포스트 이펙트 %1$s(을)를 적용했습니다");
+        add(LanguageKey.DYNAMIC_POST_EFFECT_ADD.successKey("multiple"), "Applied post effect %s to %d entities", "%2$d개의 엔티티에게 포스트 이펙트 %1$s(을)를 적용했습니다");
+        add(LanguageKey.DYNAMIC_POST_EFFECT_ADD.failedKey(), "Failed to apply post effect", "포스트 이펙트를 적용하지 못했습니다");
+        add(LanguageKey.DYNAMIC_POST_EFFECT_CLEAR.successKey("single"), "Cleared all post effects from %s", "%s의 모든 포스트 이펙트를 제거했습니다");
+        add(LanguageKey.DYNAMIC_POST_EFFECT_CLEAR.successKey("multiple"), "Cleared all post effects from %d entities", "%d개의 엔티티의 모든 포스트 이펙트를 제거했습니다");
+        add(LanguageKey.DYNAMIC_POST_EFFECT_CLEAR.failedKey(), "Failed to clear post effects", "포스트 이펙트를 모두 제거하지 못했습니다");
+        add(LanguageKey.DYNAMIC_POST_EFFECT_REMOVE.successKey("single"), "Removed post effect %s from %s", "%2$s의 포스트 이펙트 %1$s(을)를 제거했습니다");
+        add(LanguageKey.DYNAMIC_POST_EFFECT_REMOVE.successKey("multiple"), "Removed post effect %s from %d entities", "%2$d개의 엔티티의 포스트 이펙트 %1$s(을)를 제거했습니다");
+        add(LanguageKey.DYNAMIC_POST_EFFECT_REMOVE.failedKey(), "Failed to remove post effect", "포스트 이펙트를 제거하지 못했습니다");
+        add(LanguageKey.DYNAMIC_POST_EFFECT_LIST.successKey(), "Active post effects for %s: %s", "%s에게 적용된 포스트 이펙트: %s");
+        add(LanguageKey.DYNAMIC_POST_EFFECT_LIST.key("empty"), "%s has no active post effects", "%s에게 적용된 포스트 이펙트가 없습니다");
+
         add(LanguageKey.DYNAMIC_POST_EFFECT_ERROR_UNKNOWN_TYPE, "Unknown Dynamic Post Effect Type : %s");
         add(LanguageKey.DYNAMIC_POST_EFFECT_ERROR_MALFORMED_CONFIG, "Malformed Post Effect config : %s");
         add(LanguageKey.DYNAMIC_POST_EFFECT_ERROR_REPEATED_KEYS, "Repeated config key : %s");

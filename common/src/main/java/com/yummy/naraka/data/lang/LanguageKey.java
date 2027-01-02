@@ -31,21 +31,25 @@ public final class LanguageKey {
     public static final String BLESSED_KEY = "item.blessed";
     public static final String HEROBRINE_SCARF_KEY = "item.herobrine_scarf";
 
-    public static final String STIGMA_COMMAND_GET_KEY = "commands.stigma.get.success";
-    public static final String STIGMA_COMMAND_SET_KEY = "commands.stigma.set.success";
-    public static final String STIGMA_COMMAND_CONSUME_KEY = "commands.stigma.consume.success";
-    public static final String STIGMA_COMMAND_INCREASE_KEY = "commands.stigma.increase.success";
-    public static final String STIGMA_COMMAND_REMOVE_KEY = "commands.stigma.remove.success";
-    public static final String STIGMA_COMMAND_DISABLE_KEY = "commands.stigma.disable.success";
-    public static final String STIGMA_COMMAND_ENABLE_KEY = "commands.stigma.enable.success";
+    public static final CommandComponent STIGMA = CommandComponent.command("stigma");
+    public static final CommandComponent STIGMA_GET = STIGMA.sub("get");
+    public static final CommandComponent STIGMA_SET = STIGMA.sub("set");
+    public static final CommandComponent STIGMA_CONSUME = STIGMA.sub("consume");
+    public static final CommandComponent STIGMA_INCREASE = STIGMA.sub("increase");
+    public static final CommandComponent STIGMA_REMOVE = STIGMA.sub("remove");
+    public static final CommandComponent STIGMA_DISABLE = STIGMA.sub("disable");
+    public static final CommandComponent STIGMA_ENABLE = STIGMA.sub("enable");
 
-    public static final String LOCK_HEALTH_COMMAND_LOCK_KEY = "commands.lockhealth.lock.success";
-    public static final String LOCK_HEALTH_COMMAND_REMOVE_KEY = "commands.lockhealth.remove.success";
+    public static final CommandComponent LOCK_HEALTH = CommandComponent.command("lockhealth");
+    public static final CommandComponent LOCK_HEALTH_LOCK = LOCK_HEALTH.sub("lock");
+    public static final CommandComponent LOCK_HEALTH_REMOVE = LOCK_HEALTH.sub("remove");
 
-    public static final String DYNAMIC_POST_EFFECT_SUCCESS_ADD_KEY = "commands.dynamic_posteffect.add.success";
-    public static final String DYNAMIC_POST_EFFECT_SUCCESS_CLEAR_KEY = "commands.dynamic_posteffect.clear.success";
-    public static final String DYNAMIC_POST_EFFECT_SUCCESS_LIST_KEY = "commands.dynamic_posteffect.list.success";
-    public static final String DYNAMIC_POST_EFFECT_SUCCESS_REMOVE_KEY = "commands.dynamic_posteffect.remove.success";
+    public static final CommandComponent DYNAMIC_POST_EFFECT_COMMAND = CommandComponent.command("dynamic_posteffect");
+    public static final CommandComponent DYNAMIC_POST_EFFECT_ADD = DYNAMIC_POST_EFFECT_COMMAND.sub("add");
+    public static final CommandComponent DYNAMIC_POST_EFFECT_CLEAR = DYNAMIC_POST_EFFECT_COMMAND.sub("clear");
+    public static final CommandComponent DYNAMIC_POST_EFFECT_REMOVE = DYNAMIC_POST_EFFECT_COMMAND.sub("remove");
+    public static final CommandComponent DYNAMIC_POST_EFFECT_LIST = DYNAMIC_POST_EFFECT_COMMAND.sub("list");
+
     public static final String DYNAMIC_POST_EFFECT_ERROR_UNKNOWN_TYPE = "argument.dynamic_posteffect.type.unknown";
     public static final String DYNAMIC_POST_EFFECT_ERROR_MALFORMED_CONFIG = "argument.dynamic_posteffect.config.malformed";
     public static final String DYNAMIC_POST_EFFECT_ERROR_REPEATED_KEYS = "argument.dynamic_posteffect.config.reapeted";

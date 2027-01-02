@@ -5,6 +5,7 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 import com.yummy.naraka.commands.arguments.DynamicPostEffectArgument;
 import com.yummy.naraka.core.posteffects.DynamicPostEffectConfig;
+import com.yummy.naraka.data.lang.LanguageKey;
 import com.yummy.naraka.world.entity.data.DynamicPostEffectHelper;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -20,27 +21,20 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class DynamicPostEffectCommand {
-    private static final SimpleCommandExceptionType ERROR_ADD_FAILED = new SimpleCommandExceptionType(Component.translatable("commands.posteffect.add.failed"));
-    private static final SimpleCommandExceptionType ERROR_CLEAR_FAILED = new SimpleCommandExceptionType(Component.translatable("commands.posteffect.clear.failed"));
-    private static final SimpleCommandExceptionType ERROR_REMOVE_FAILED = new SimpleCommandExceptionType(
-            Component.translatable("commands.posteffect.remove.failed")
-    );
     private static final CommandResponseTracker.MessagesWithArg<ServerPlayer, Identifier> RESPONSE_ADD = CommandResponseTracker.messages(
-            ERROR_ADD_FAILED,
-            (entity, _, posteffect) -> Component.translatable("commands.posteffect.add.success.single", Component.translationArg(posteffect), entity.getDisplayName()),
-            (entityCount, _, posteffect) -> Component.translatable("commands.posteffect.add.success.multiple", Component.translationArg(posteffect), entityCount)
+            new SimpleCommandExceptionType(LanguageKey.DYNAMIC_POST_EFFECT_ADD.failed()),
+            (entity, _, id) -> LanguageKey.DYNAMIC_POST_EFFECT_ADD.success("single", Component.translationArg(id), entity.getDisplayName()),
+            (entityCount, _, id) -> LanguageKey.DYNAMIC_POST_EFFECT_ADD.success("multiple", Component.translationArg(id), entityCount)
     );
     private static final CommandResponseTracker.Messages<ServerPlayer> RESPONSE_CLEAR = CommandResponseTracker.messages(
-            ERROR_CLEAR_FAILED,
-            (entity, _) -> Component.translatable("commands.posteffect.clear.success.single", entity.getDisplayName()),
-            (entityCount, _) -> Component.translatable("commands.posteffect.clear.success.multiple", entityCount)
+            new SimpleCommandExceptionType(LanguageKey.DYNAMIC_POST_EFFECT_CLEAR.failed()),
+            (entity, _) -> LanguageKey.DYNAMIC_POST_EFFECT_CLEAR.success("single", entity.getDisplayName()),
+            (entityCount, _) -> LanguageKey.DYNAMIC_POST_EFFECT_CLEAR.success("multiple", entityCount)
     );
     private static final CommandResponseTracker.MessagesWithArg<ServerPlayer, Identifier> RESPONSE_REMOVE = CommandResponseTracker.messages(
-            ERROR_REMOVE_FAILED,
-            (entity, _, posteffect) -> Component.translatable(
-                    "commands.posteffect.remove.success.single", Component.translationArg(posteffect), entity.getDisplayName()
-            ),
-            (entityCount, _, posteffect) -> Component.translatable("commands.posteffect.remove.success.multiple", Component.translationArg(posteffect), entityCount)
+            new SimpleCommandExceptionType(LanguageKey.DYNAMIC_POST_EFFECT_REMOVE.failed()),
+            (entity, _, id) -> LanguageKey.DYNAMIC_POST_EFFECT_REMOVE.success("single", Component.translationArg(id), entity.getDisplayName()),
+            (entityCount, _, id) -> LanguageKey.DYNAMIC_POST_EFFECT_REMOVE.success("multiple", Component.translationArg(id), entityCount)
     );
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
@@ -107,11 +101,11 @@ public class DynamicPostEffectCommand {
     private static int listDynamicPostEffects(CommandSourceStack source, ServerPlayer player) {
         List<Identifier> postEffects = DynamicPostEffectHelper.getIds(player).toList();
         if (postEffects.isEmpty()) {
-            source.sendSuccess(() -> Component.translatable("commands.posteffect.list.empty", player.getDisplayName()), false);
+            source.sendSuccess(() -> LanguageKey.DYNAMIC_POST_EFFECT_LIST.component("empty", player.getDisplayName()), false);
         } else {
             String names = postEffects.stream().map(Identifier::toString)
                     .collect(Collectors.joining(", "));
-            source.sendSuccess(() -> Component.translatable("commands.posteffect.list.success", player.getDisplayName(), postEffects.size(), names), false);
+            source.sendSuccess(() -> LanguageKey.DYNAMIC_POST_EFFECT_LIST.success(player.getDisplayName(), postEffects.size(), names), false);
         }
 
         return postEffects.size();
